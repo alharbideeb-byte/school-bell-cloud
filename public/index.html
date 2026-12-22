@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B231D">
+<title>الجرس المدرسي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6b57'/%3E%3Cpath fill='%23fff' d='M32 10a4 4 0 0 1 4 4v1.5A16 16 0 0 1 48 31v10l4 6.5a2 2 0 0 1-1.7 3H13.7a2 2 0 0 1-1.7-3L16 41V31a16 16 0 0 1 12-15.5V14a4 4 0 0 1 4-4zm-6 44h12a6 6 0 0 1-12 0z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="boot.js"></script>
+<style>
+:root{--bg:#F3F5F9;--card:#fff;--ink:#0F172A;--mute:#64748B;--line:#E2E8F0;--soft:#F1F5F9;--pri:#0E7490;--pri2:#0EA5E9;--ok:#059669;--warn:#D97706;--red:#DC2626;--org:#EA580C;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+/* الهيكل */
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;padding:18px 12px;background:#0B1220;color:#CBD5E1;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#fff}
+.brand .lg{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#0EA5E9,#0E7490)}
+.brand .lg svg{width:22px;fill:#fff}
+.brand b{display:block;font-size:15px;line-height:1.3}.brand small{font-size:12px;color:#94A3B8}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-weight:500;width:100%;box-sizing:border-box}
+.nav button:hover{background:rgba(255,255,255,.06)}
+.nav button[aria-current="page"]{background:rgba(14,165,233,.16);color:#fff}
+.nav button[aria-current="page"] svg{color:#38BDF8}
+.rail .foot{margin-top:auto;font-size:12px;color:#64748B;padding:8px}
+main{padding:22px 26px 40px;min-width:0}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.head h1{margin:0;font-size:22px}
+.conn{font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:#ECFDF5;color:var(--ok)}
+.conn:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.conn.bad{background:#FEF2F2;color:var(--red)}
+.pane{display:none}.pane.on{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+.card{grid-column:span 12;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}.c5{grid-column:span 5}.c7{grid-column:span 7}
+.card>h2{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:8px}
+.card>h2 small{font-weight:400;color:var(--mute);font-size:13px}
+.card>h2 .sp{margin-inline-start:auto;display:flex;gap:6px}
+.note{color:var(--mute);font-size:13px;margin:0}
+/* عناصر */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:7px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:500;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:#0B5F75}
+.btn.red{color:var(--red);border-color:#FECACA}.btn.sm{min-height:34px;padding:4px 11px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.in{width:100%;min-height:40px;padding:7px 11px;border:1px solid var(--line);border-radius:11px;background:#fff;outline:none}
+.in:focus{border-color:var(--pri2);box-shadow:0 0 0 3px rgba(14,165,233,.15)}
+textarea.in{min-height:84px;resize:vertical}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+label.f>.in{color:var(--ink);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:120px}
+.row>.btn,.row>.tg{flex:none;min-width:0}
+.tg{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;font-size:14px}
+.tg input{position:absolute;opacity:0;pointer-events:none}
+.tg i{width:42px;height:24px;border-radius:99px;background:#CBD5E1;position:relative;transition:.2s;flex:none}
+.tg i:after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg input:checked+i{background:var(--pri2)}.tg input:checked+i:after{right:21px}
+.tg input:focus-visible+i{outline:2px solid var(--pri2);outline-offset:2px}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;padding:7px 13px;border-radius:9px;font-size:14px;font-weight:500;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;user-select:none}
+.chip input{accent-color:var(--pri2);margin:0}
+.chip.on{background:#E0F2FE;border-color:#7DD3FC}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--mute);font-weight:500}
+.dot{width:9px;height:9px;border-radius:50%;background:#CBD5E1;display:inline-block;flex:none}.dot.on{background:#10B981;box-shadow:0 0 0 4px #D1FAE5}
+/* الآن */
+.now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring{width:150px;aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}.ring .tr{stroke:var(--soft)}.ring .pg{stroke:var(--pri2);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+.ring b{font-size:30px;font-weight:600;line-height:1}.ring small{font-size:12px;color:var(--mute)}
+.now h3{margin:4px 0;font-size:26px;line-height:1.25}
+.now .meta{color:var(--mute);font-size:14px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.acts .btn{min-height:58px;flex-direction:column;gap:2px;font-size:13px}
+.acts .btn svg{width:22px;height:22px}
+.emgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hold{position:relative;overflow:hidden;min-height:64px;border-radius:14px;border:0;color:#fff;font-weight:700;font-size:16px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold.ev{background:#DC2626}.hold.sh{background:#C2410C}.hold.end{background:#0F172A;grid-column:1/-1}
+.hold small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.hold i{position:absolute;inset:0;background:rgba(255,255,255,.28);transform:scaleX(0);transform-origin:right}
+.hold.go i{transform:scaleX(1);transition:transform 3s linear}
+.ebar{grid-column:span 12;background:#DC2626;color:#fff;border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;gap:12px;font-weight:600}
+.ebar.sh{background:#C2410C}
+.list{display:grid;gap:8px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+.li .t{flex:1;min-width:0}.li .t small{display:block;color:var(--mute);font-size:12px}
+.li .num{font-weight:600}
+.net .ic{font-size:26px;width:40px;text-align:center}
+.net .st{font-size:12px;padding:3px 10px;border-radius:99px;background:#DCFCE7;color:#166534;white-space:nowrap}
+.net .st.w{background:#FEF3C7;color:#92400E}
+
+/* الجدول */
+.prow{display:grid;grid-template-columns:minmax(120px,1.4fr) 92px 92px 92px repeat(3,minmax(110px,1fr)) 64px 36px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--soft)}
+.prow.h{font-size:12px;color:var(--mute);border:0;padding-bottom:0}
+.prow .in{min-height:36px;padding:5px 8px;font-size:14px}
+.xbtn{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;color:var(--mute)}
+.xbtn:hover{background:#FEF2F2;color:var(--red)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk label{display:grid;gap:4px;font-size:12px;color:var(--mute);text-align:center}
+.wk select{font-size:13px;padding:5px}
+/* الشاشات */
+.scr{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.scr.off{background:#FAFBFC}
+.scr .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.scr .hd .nm{flex:1;min-width:160px;font-weight:600;font-size:16px}
+.scr .code{font-size:13px;color:var(--mute)}
+.scr .showing{font-size:13px;background:#F0F9FF;color:#0369A1;border-radius:10px;padding:6px 10px}
+.scrbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.scrbar .sum{display:grid;gap:2px}.scrbar .sum b{font-size:18px}
+.addgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.addopt{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}
+.addopt .step{width:28px;height:28px;border-radius:50%;background:var(--g,#0D6B57);color:#fff;display:grid;place-items:center;font-weight:700}.addopt .big{font-size:20px;font-weight:700;direction:ltr;text-align:center;background:var(--soft);padding:12px;border-radius:10px;word-break:break-all}
+.scr .main .pri{flex:1}.scr .sdiag{font-size:12px;margin:0}.scr .more{background:var(--soft);padding:8px;border-radius:12px}
+.scrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.qr{width:150px;height:150px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;flex:none}
+.qr svg{width:100%;height:100%}
+.sqr{width:104px;height:104px;background:#fff;border-radius:10px;padding:6px;flex:none}.sqr svg{width:100%;height:100%}
+.slk{display:grid;gap:8px;margin-top:4px}.slk code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;flex:1;font-size:12px}
+.lk{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:11px;padding:6px 6px 6px 10px}
+.lk code{flex:1;direction:ltr;text-align:left;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* المحتوى */
+.drop{display:grid;place-items:center;gap:6px;padding:22px;border:2px dashed #BAE6FD;border-radius:16px;background:#F0F9FF;text-align:center;cursor:pointer}
+.drop.over{background:#E0F2FE;border-color:var(--pri2)}
+.drop b{font-size:16px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.it{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.it.dis{opacity:.6}
+.it .th{aspect-ratio:16/9;background:#0B1220 center/cover;display:grid;place-items:center;color:#fff;position:relative;padding:14px;text-align:center;font-weight:600;font-size:15px}
+.it .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.it .th .ty{position:absolute;top:8px;right:8px;font-size:11px;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:99px;font-weight:500}
+.it .bd{padding:10px 12px;display:grid;gap:6px;flex:1}
+.it .bd b{font-size:14px;line-height:1.4}
+.it .bd small{color:var(--mute);font-size:12px}
+.it .ft{display:flex;gap:6px;padding:0 12px 12px;align-items:center}
+.it .ft .tg{margin-inline-end:auto}
+.up{display:grid;gap:6px}
+.upi{font-size:13px;display:grid;gap:4px}
+.upi .bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.upi .bar i{display:block;height:100%;background:var(--pri2);width:0}
+/* نوافذ */
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:16px}
+.dlg .box{background:#fff;border-radius:20px;width:min(640px,100%);max-height:92vh;overflow:auto;padding:20px;display:grid;gap:12px;box-shadow:0 30px 80px -20px rgba(0,0,0,.4)}
+.dlg .box h3{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
+.dlg .box h3 .xbtn{margin-inline-start:auto}
+.pick{display:grid;gap:6px;max-height:44vh;overflow:auto}
+.pick button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;border:1px solid var(--line)}
+.pick button[aria-pressed="true"]{border-color:var(--pri2);background:#F0F9FF}
+.toast{position:fixed;z-index:60;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:#0F172A;color:#fff;padding:10px 18px;border-radius:12px;transition:.25s;pointer-events:none;font-size:14px}
+.toast.go{opacity:1;transform:translateX(-50%)}
+.pinb{width:min(360px,100%)}
+.pinb input{font-size:26px;letter-spacing:.4em;text-align:center;direction:ltr}
+.tips{display:grid;gap:6px;max-height:420px;overflow:auto}
+.tipi{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:14px;cursor:pointer}
+.tipi input{margin-top:5px;accent-color:var(--pri2)}
+.log{max-height:300px;overflow:auto;font-size:13px}
+.mprev{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#070B14;border:1px solid var(--line)}
+.mprev iframe{position:absolute;top:0;right:0;width:1600px;height:900px;border:0;transform-origin:top right;pointer-events:none}
+.slot{display:grid;grid-template-columns:110px 110px minmax(0,1fr) 32px;gap:6px;align-items:center}
+.plit{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+.plit .n{width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;flex:none}
+.plit.on{border-color:#7DD3FC;background:#F0F9FF}.plit.on .n{background:var(--pri2);color:#fff}
+.plit .t{flex:1}
+.occ{background:linear-gradient(120deg,#FEF3C7,#FFFBEB);border-color:#FCD34D}
+.occ.live{background:linear-gradient(120deg,#FDE68A,#FEF3C7)}
+.wxc{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:99px;background:#FFF7ED;color:#C2410C;font-size:13px}
+.dr{font-size:13px}
+
+.calr{display:grid!important;grid-template-columns:minmax(150px,2fr) 120px 150px 150px minmax(0,1fr) 32px;gap:8px;align-items:center}
+.calr small{grid-column:1/-1;margin-top:-4px}
+.alr{display:grid!important;grid-template-columns:auto minmax(0,1fr) 140px 32px;gap:8px;align-items:center}
+.alr>[data-a=sound]{grid-column:1/-1;order:5}.alr .chips{grid-column:1/-1;order:6}
+@media(max-width:900px){.calr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.calr>input[data-c=title]{grid-column:1/-1}.alr{grid-template-columns:auto minmax(0,1fr) 120px 32px}}
+/* الجوال */
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;inset:auto 0 0 0;top:auto;height:auto;z-index:40;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0B1220;justify-content:space-around}
+  .rail .brand,.rail .foot{display:none}
+  .nav{display:contents}
+  .nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;width:auto;flex:1;justify-content:center;text-align:center}
+  main{padding:14px 12px 96px}
+  .c6,.c4,.c8,.c5,.c7{grid-column:span 12}
+  .now{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .prow{grid-template-columns:minmax(0,1fr) 84px 84px;gap:6px;padding:10px 0}
+  .prow.h{display:none}
+  .prow>:nth-child(1){grid-column:1/-1}
+  .prow>:nth-child(5),.prow>:nth-child(6),.prow>:nth-child(7){grid-column:span 1}
+  .prow>:nth-child(5){grid-column:1/2}.prow>:nth-child(6){grid-column:2/4}
+  .prow>:nth-child(7){grid-column:1/2}
+  .wk{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .head h1{font-size:18px}
+}
+
+/* ===== 3.0 ===== */
+.head{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);margin:-22px -26px 18px;padding:16px 26px 12px}
+.head h1{flex:1}
+.sos{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:#FEF2F2;color:var(--red);font-weight:700;font-size:14px;border:1px solid #FECACA}
+.sos:hover{background:#FEE2E2}.sos svg{width:18px;height:18px}
+.sos.live{background:var(--red);color:#fff;animation:sosp 1.2s ease-in-out infinite}
+@keyframes sosp{50%{box-shadow:0 0 0 8px rgba(220,38,38,.18)}}
+.ebar{cursor:pointer;margin-bottom:16px}
+.strip{grid-column:span 12;display:flex;gap:8px;flex-wrap:wrap}
+.pl{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:500;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.pl svg{width:16px;height:16px}
+.pl.ok svg{color:var(--ok)}.pl.warn{background:#FFFBEB;border-color:#FDE68A;color:#92400E}.pl.bad{background:#FEF2F2;border-color:#FECACA;color:#991B1B}.pl.info{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}.pl.mute{color:var(--mute)}
+.pl:hover{filter:brightness(.97)}
+.sub{grid-column:span 12;display:flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow-x:auto;scrollbar-width:none;position:sticky;top:62px;z-index:20}
+.sub::-webkit-scrollbar{display:none}
+.sub button{all:unset;cursor:pointer;flex:none;padding:8px 16px;border-radius:10px;font-weight:500;font-size:14px;color:var(--mute);white-space:nowrap}
+.sub button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg.wide{display:flex;flex-wrap:nowrap}.seg.wide button{flex:1;text-align:center;white-space:nowrap;padding:7px 6px}
+.pane[data-p="now"]{grid-auto-flow:row dense}
+.undo{position:fixed;z-index:61;bottom:90px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:#0F172A;color:#fff;padding:10px 12px 10px 18px;border-radius:14px;font-size:14px;box-shadow:0 20px 50px -15px rgba(0,0,0,.5)}
+.undo button{all:unset;cursor:pointer;color:#7DD3FC;font-weight:700;padding:4px 8px;border-radius:8px}
+.undo button:hover{background:rgba(255,255,255,.08)}
+#rest{max-height:430px;overflow:auto}
+.li.bl{border-inline-start:4px solid var(--c);background:#fff;border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);border-inline-end:1px solid var(--soft)}
+.li.bl.past{opacity:.45}.li.bl.cur{background:#F0F9FF;border-color:#7DD3FC;border-inline-start-color:var(--c)}
+.tag.now{background:var(--pri2);color:#fff}
+.tag.wait{background:#FEF3C7;color:#B45309}
+.lnkBox{background:var(--soft);border-radius:12px;padding:11px 12px;direction:ltr;text-align:left;overflow-x:auto;white-space:nowrap;font-size:13px}
+.it.pend{outline:2px solid #FBBF24;outline-offset:-2px}
+/* الحصص */
+.pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px}
+.per{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);border-inline-start:4px solid var(--c);background:#fff}
+.per:hover{background:var(--soft)}
+.per .tm{display:grid;font-weight:700;font-size:17px;line-height:1.15;min-width:52px}.per .tm small{font-weight:400;font-size:12px;color:var(--mute)}
+.per .t{flex:1;min-width:0;display:grid}.per .t b{font-size:15px}.per .t small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.per>svg{color:#CBD5E1}
+fieldset.tpl{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:8px;margin:0}
+fieldset.tpl legend{font-weight:600;padding:0 6px}
+.wk{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.wk label{background:var(--soft);border-radius:14px;padding:10px;text-align:start;gap:6px}
+.wk label b{color:var(--ink);font-size:14px}.wk label.we{background:#fff;border:1px dashed var(--line)}
+/* المنبهات */
+.alg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.alc{border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:10px;background:#fff}
+.alc.off{background:#FAFBFC}.alc.off .tm{color:var(--mute)}
+.alc .ah{display:flex;align-items:center;gap:10px}
+.alc .tm{border:0;padding:0;font-size:28px;font-weight:700;min-height:0;background:transparent;flex:1;box-shadow:none}
+.dw{display:flex;gap:5px}
+.dw button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--soft);color:var(--mute)}
+.dw button[aria-pressed="true"]{background:var(--pri);color:#fff}
+/* التقويم */
+.calw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.hh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.hh b{flex:1;text-align:center;font-size:16px}
+.hh .xbtn{font-size:22px;color:var(--ink)}
+.hg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hg .wd{text-align:center;font-size:12px;color:var(--mute);padding-bottom:2px}
+.hd{all:unset;cursor:pointer;position:relative;display:grid;place-items:center;min-height:50px;border-radius:10px;line-height:1.1;font-variant-numeric:tabular-nums}
+.hd b{font-size:15px}.hd small{font-size:10px;color:var(--mute)}
+.hd i{position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:#7C3AED}
+.k-sch{background:#F0F9FF}.k-hol{background:#DCFCE7}.k-exam{background:#EDE9FE}.k-sp{background:#FEF3C7}.k-we{background:transparent}.k-we b{color:#94A3B8}
+.hd.today{outline:2px solid var(--pri2);outline-offset:-2px}.hd:hover{filter:brightness(.95)}
+.lg{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mute)}
+.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px;background:inherit;border:1px solid var(--line)}
+.lg span{background:none!important}.lg .k-sch:before{background:#F0F9FF}.lg .k-hol:before{background:#DCFCE7}.lg .k-exam:before{background:#EDE9FE}.lg .k-sp:before{background:#FEF3C7}.lg .k-we:before{background:#fff}.lg .ev:before{background:#7C3AED;border-radius:50%;width:6px;height:6px}
+.sh3{display:block;font-size:14px;margin-bottom:8px}
+.evs{display:grid;gap:6px}
+.evr{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.evr:hover{background:var(--soft)}
+.evr i{width:6px;align-self:stretch;border-radius:9px;flex:none}
+.evr.k-hol,.evr.k-exam,.evr.k-sp,.evr.k-ev{background:#fff}
+.evr.k-hol i{background:#16A34A}.evr.k-exam i{background:#7C3AED}.evr.k-sp i{background:#D97706}.evr.k-ev i{background:#0EA5E9}
+.evr .t{flex:1;min-width:0;display:grid}.evr .t small{font-size:12px;color:var(--mute)}
+.evr>svg{color:#CBD5E1}
+.hl{font-size:12px;color:var(--pri)}
+/* الشاشات */
+#addScr.mini>.row{display:none}
+#addScr.mini>h2{margin:0}
+.sopt>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--pri)}
+/* البداية */
+.ob{display:flex;gap:12px;align-items:flex-start}.ob>span{width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.ob>div{flex:1;display:grid;gap:6px}
+@media(max-width:900px){
+  .head{margin:-14px -12px 14px;padding:12px 12px 10px}
+  .sub{top:54px}
+  .calw{grid-template-columns:minmax(0,1fr)}
+  .items{grid-template-columns:1fr 1fr;gap:8px}.it .th{font-size:13px;padding:8px}.it .bd{padding:8px 10px}.it .bd small{display:none}.it .ft{flex-wrap:wrap;padding:0 10px 10px}.it .ft .tg{width:100%}
+  .undo{bottom:84px;width:max-content;max-width:92vw}
+}
+/* ===== 3.2 — الهوية الموحّدة ===== */
+:root{--bg:#F3F5F4;--card:#fff;--ink:#0E1A16;--mute:#5B6964;--line:#E1E7E4;--soft:#EEF2F0;--pri:#0D6B57;--pri2:#0F8A6F;--pri50:#E6F3EE;--gold:#B7862C;--gold50:#F8F0DF;--ok:#12805C;--warn:#B45309;--red:#C62828;--r:20px;
+  --sh:0 1px 2px rgba(14,26,22,.04),0 10px 28px -14px rgba(14,26,22,.12);--ring:0 0 0 3px rgba(15,138,111,.18)}
+html,body{font-size:15px;letter-spacing:0;-webkit-font-smoothing:antialiased}
+::selection{background:#CDEBE1}
+:focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
+/* الهيكل: قائمة جانبية بهوية المدرسة */
+.app{grid-template-columns:248px minmax(0,1fr)}
+.rail{background:#0B231D;color:#B9CBC4;padding:20px 14px;gap:2px;border-left:1px solid #0F2D26}
+.brand{padding:2px 6px 22px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.07)}
+.brand .lg{background:var(--pri2);border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.brand b{font-size:15px;font-weight:700;letter-spacing:0}.brand small{color:#86A097}
+.nav{display:grid;gap:2px;margin-top:10px}
+.ngh{font-size:11px;color:#86A097;padding:10px 14px 2px;letter-spacing:.5px}
+@media(max-width:900px){.ngh{display:none}}
+.nav button{padding:11px 14px;border-radius:12px;color:#B9CBC4;font-size:15px;position:relative}
+.nav button:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav button[aria-current="page"]{background:rgba(255,255,255,.08);color:#fff;font-weight:600}
+.nav button[aria-current="page"]:before{content:"";position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
+.nav button[aria-current="page"] svg{color:#E3C27A}
+.rail .foot{color:#6F8A81;line-height:1.7;border-top:1px solid rgba(255,255,255,.07);padding:14px 6px 0}
+main{padding:0 32px 48px;max-width:1360px;width:100%;margin:0 auto}
+/* الرأس */
+.head{margin:0 -32px 20px;padding:18px 32px 14px;background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom:1px solid transparent}
+.head h1{font-size:24px;font-weight:700;letter-spacing:-.2px}
+.sos{border-radius:12px;padding:9px 16px;background:#fff;border:1px solid #F3C9C9;color:var(--red);box-shadow:var(--sh)}
+.sos:hover{background:#FFF5F5}
+.conn{background:var(--pri50);color:var(--ok);white-space:nowrap}
+/* البطاقات */
+.pane.on{gap:20px}
+.card{border-radius:var(--r);border:1px solid var(--line);padding:22px;box-shadow:var(--sh)}
+.card>h2{font-size:17px;font-weight:700;margin-bottom:16px;letter-spacing:-.1px}
+.card>h2 svg.i{width:22px;height:22px;padding:5px;box-sizing:content-box;border-radius:10px;background:var(--pri50);color:var(--pri)}
+.note{color:var(--mute)}
+/* الأزرار والحقول */
+.btn{min-height:42px;padding:8px 16px;border-radius:12px;border-color:var(--line);font-weight:600;transition:background .15s,border-color .15s,box-shadow .15s}
+.btn:hover{background:#F6F8F7;border-color:#CFD8D4}
+.btn.pri{background:var(--pri);border-color:var(--pri);box-shadow:0 6px 14px -8px rgba(13,107,87,.6)}.btn.pri:hover{background:#0A5A49}
+.btn.red{color:var(--red);border-color:#F1CDCD}.btn.red:hover{background:#FFF5F5}
+.btn.sm{min-height:34px;padding:5px 12px;font-size:13px;border-radius:10px}
+.in{min-height:42px;border-radius:12px;border-color:#D7DFDB;padding:8px 12px}
+.in:focus{border-color:var(--pri2);box-shadow:var(--ring)}
+.tg i{background:#C9D3CF}.tg input:checked+i{background:var(--pri2)}
+.seg{background:var(--soft);border-radius:12px}
+.seg button{color:var(--mute);border-radius:9px}
+.seg button[aria-pressed="true"]{color:var(--pri);font-weight:600;box-shadow:0 1px 2px rgba(14,26,22,.08),0 0 0 1px rgba(14,26,22,.04)}
+.chip{border-color:var(--line);padding:6px 12px}.chip.on{background:var(--pri50);border-color:#9FD3C1;color:var(--pri)}
+.chip input,.tipi input,input[type=range],input[type=checkbox]{accent-color:var(--pri2)}
+.tag{background:var(--soft);color:var(--mute)}.tag.now{background:var(--pri);color:#fff}
+.dot.on{background:#16A37C;box-shadow:0 0 0 4px #D3EFE4}
+.sub{top:66px;border-radius:14px;padding:4px;box-shadow:var(--sh)}
+.sub button{font-weight:600;color:var(--mute)}
+.sub button[aria-pressed="true"]{background:var(--pri);color:#fff}
+.pl{background:#fff;font-weight:600}
+.pl.ok svg{color:var(--ok)}
+/* بطاقة «الآن»: قلب الشاشة */
+.card.hero{background:#0B231D;border-color:#0B231D;color:#fff;padding:26px 28px;box-shadow:0 18px 40px -22px rgba(11,35,29,.7)}
+.hero .ring{width:168px}
+.hero .ring .tr{stroke:rgba(255,255,255,.1)}.hero .ring .pg{stroke:#E3C27A}
+.hero .ring b{font-size:30px;font-weight:600;color:#fff;letter-spacing:-.5px}
+.hero .ring small{max-width:120px;text-align:center;line-height:1.3}
+.hero .wxc{background:rgba(255,255,255,.1);color:#F3DDA8}.hero .ring small{color:#9FB7AE}
+.hero h3{font-size:30px;font-weight:700;color:#fff}
+.hero .meta{color:#A9C0B7}
+.hero .tag{background:rgba(255,255,255,.1);color:#E3C27A}
+.hero .chip,.hero .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+.hero .chip.on{background:rgba(227,194,122,.18);border-color:rgba(227,194,122,.5);color:#F3DDA8}
+.acts{gap:12px}
+.acts .btn{min-height:84px;border-radius:16px;gap:8px;font-size:14px;background:#fff}
+.acts .btn svg{width:24px;height:24px;color:var(--pri)}
+#aMsg{min-height:48px;background:var(--pri50);border-color:#BFE2D5;color:var(--pri)}
+#aMsg:hover{background:#DDEFE8}
+/* القوائم */
+.li{background:#F6F8F7;border-radius:12px}
+.li.bl{background:#fff;border-top:0;border-bottom:1px solid var(--soft);border-inline-end:0;border-radius:0;padding:12px 10px}
+.li.bl.cur{background:var(--pri50);border-radius:12px;border-bottom-color:transparent}
+.per,.evr,.alc,.scr,.it{border-color:var(--line);border-radius:16px}
+.per:hover,.evr:hover{background:#F6F8F7;border-color:#CFD8D4}
+.scr .showing{background:var(--pri50);color:var(--pri)}
+.drop{border-color:#A9D8C7;background:#F2FAF7}.drop.over{background:var(--pri50);border-color:var(--pri2)}
+.drop svg{color:var(--pri2)!important}
+.plit.on{border-color:#9FD3C1;background:var(--pri50)}.plit.on .n{background:var(--pri)}
+.dw button[aria-pressed="true"]{background:var(--pri)}
+.hd.today{outline-color:var(--pri2)}
+.k-sch{background:#EEF6F3}.lg .k-sch:before{background:#EEF6F3}
+.upi .bar i{background:var(--pri2)}
+.hl,.sopt>summary{color:var(--pri)}
+.ob>span{background:var(--pri)}
+/* النوافذ والتنبيهات */
+.dlg{background:rgba(11,35,29,.45);backdrop-filter:blur(3px)}
+.dlg .box{border-radius:24px;padding:24px;box-shadow:0 40px 90px -30px rgba(11,35,29,.55)}
+.dlg .box h3{font-size:19px;font-weight:700}
+.toast,.undo{background:#0B231D}.undo button{color:#E3C27A}
+.pick button[aria-pressed="true"]{border-color:var(--pri2);background:var(--pri50)}
+/* الجوال: شريط سفلي أبيض واضح */
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  main{padding:0 14px 104px}
+  .conn{display:none!important}
+  .head{margin:0 -14px 14px;padding:14px 14px 10px}
+  .head h1{font-size:20px}
+  .sub{top:58px}
+  .rail{background:#fff;border-top:1px solid var(--line);border-left:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px rgba(14,26,22,.25)}
+  .nav{display:contents}
+  .nav button{color:#6B7A74;font-size:12px;font-weight:600;gap:4px;padding:6px 2px;border-radius:14px}
+  .nav button svg{width:44px;height:28px;padding:4px 12px;box-sizing:border-box;border-radius:99px}
+  .nav button[aria-current="page"]{background:none;color:var(--pri)}
+  .nav button[aria-current="page"]:before{display:none}
+  .nav button[aria-current="page"] svg{background:var(--pri50);color:var(--pri)}
+  .card{padding:18px;border-radius:18px}
+  .card.hero{padding:22px 18px}
+  .hero .ring{width:150px}
+  .acts .btn{min-height:76px}
+}
+/* 3.3 — أزرار تجربة الأصوات */
+.perw{display:grid;border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:16px;background:#fff;overflow:hidden}
+.perw .per{border:0;border-radius:0}
+.perw .sbx{padding:0 12px 10px;padding-inline-start:76px}
+.sbx{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:4px 12px 4px 10px;border-radius:99px;background:var(--pri50);color:var(--pri);font-size:13px;font-weight:600;border:1px solid #CBE6DC;white-space:nowrap}
+.sb:hover{background:#DDEFE8}.sb svg.i{width:14px;height:14px}
+.sb.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sb.st{padding:4px 10px;background:#fff;color:var(--red);border-color:#F1CDCD}.sb.st:hover{background:#FFF5F5}
+.sbn{color:var(--mute);font-size:12px}
+#rest .li.bl{flex-wrap:wrap;row-gap:8px}
+#rest .li.bl .sbx{margin-inline-start:auto}
+.nowt{color:var(--pri);font-weight:700}
+.sr{display:flex;align-items:flex-end;gap:6px}.sr .f{flex:1;min-width:0}.sr .sb{min-height:42px}
+@media(max-width:900px){.perw .sbx{padding-inline-start:12px}#rest .li.bl .sbx{margin-inline-start:0;width:100%;padding-inline-start:56px;flex-wrap:nowrap;gap:5px}#rest .sb{padding:4px 9px 4px 8px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand"><span class="lg"><svg viewBox="0 0 24 24"><path d="M12 2a1.6 1.6 0 0 1 1.6 1.6v.6A6.5 6.5 0 0 1 18.5 10.5v4.2l1.7 2.6a.8.8 0 0 1-.7 1.2H4.5a.8.8 0 0 1-.7-1.2l1.7-2.6v-4.2a6.5 6.5 0 0 1 4.9-6.3v-.6A1.6 1.6 0 0 1 12 2zm-2.4 17.6h4.8a2.4 2.4 0 0 1-4.8 0z"/></svg></span><div><b id="rSchool"></b><small>الجرس المدرسي</small></div></div>
+    <nav class="nav" id="nav">
+      <div class="ngh">الجرس</div>
+      <button data-t="now" aria-current="page"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>اليوم</button>
+      <button data-t="sched"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg>الجدول</button>
+      <div class="ngh">الشاشات</div>
+      <button data-t="show"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>العرض</button>
+      <div class="ngh">عام</div>
+      <button data-t="more"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</button>
+    </nav>
+    <div class="foot" id="ver"></div>
+  </aside>
+  <main>
+    <div class="head"><h1 id="hTitle">اليوم</h1><span class="conn" id="conn" hidden>متصل</span><button class="sos" id="sosBtn" aria-label="الطوارئ"><svg class="i" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>طوارئ</span></button></div>
+    <div class="ebar" id="ebar" hidden></div>
+
+    <!-- اليوم -->
+    <section class="pane on" data-p="now">
+      <div class="strip" id="strip"></div>
+      <div class="card c7 hero"><div class="now">
+        <div class="ring"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="44"/><circle class="pg" id="nRing" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg><div><b id="nCd" class="num"></b><small id="nCdl"></small></div></div>
+        <div><span class="tag" id="nDay"></span><h3 id="nTitle"></h3><div class="meta" id="nMeta"></div><div class="row" style="margin-top:6px;gap:6px" id="nChips"></div></div>
+      </div></div>
+      <div class="card c5"><h2>تحكم سريع</h2>
+        <div class="acts">
+          <button class="btn" id="aBell"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>جرس يدوي</button>
+          <button class="btn" id="aStop"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>إيقاف الصوت</button>
+          <button class="btn" id="aPause"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg><span id="aPauseL">إيقاف مؤقت</span></button>
+        </div>
+        <button class="btn" id="aMsg" style="width:100%;margin-top:10px"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>إعلان عاجل على كل الشاشات</button>
+        <p class="note" id="queue" style="margin-top:10px"></p>
+      </div>
+      <div class="card c7"><h2>أجراس اليوم <small id="restN"></small></h2><div class="list" id="rest"></div></div>
+      <div class="card c5" id="adjCard"><h2>تعديل اليوم فقط <small>يعود كل شيء تلقائياً غداً</small></h2>
+        <div style="display:grid;gap:12px">
+          <div><span class="note">أجراس اليوم</span><div class="seg wide" id="shiftSeg" style="margin-top:4px"><button data-sh="-10">−10 د</button><button data-sh="-5">−5 د</button><button data-sh="0">في موعدها</button><button data-sh="5">+5 د</button><button data-sh="10">+10 د</button></div></div>
+          <label class="f">جدول اليوم<select class="in" id="todayProf"></select></label>
+        </div></div>
+      <div class="card c5"><h2>الشاشات <span class="sp"><button class="btn sm" data-go="show">إدارة</button></span></h2><div class="list" id="scrSum"></div></div>
+    </section>
+
+    <!-- الجدول والتقويم -->
+    <section class="pane" data-p="sched">
+      <div class="sub" data-sub="sched"><button data-sg="day">الحصص</button><button data-sg="week">الأسبوع</button><button data-sg="cal">التقويم</button><button data-sg="al">المنبهات</button></div>
+      <div class="card" data-g="day"><h2>الجداول <small>اختر الجدول لتعديله</small><span class="sp"><button class="btn sm" id="pAdd">جدول جديد</button></span></h2>
+        <div class="seg" id="profs"></div>
+        <div class="row" style="margin-top:12px"><label class="f">اسم الجدول<input class="in" id="pName" maxlength="40"></label>
+          <button class="btn sm" id="pDup">نسخ</button><button class="btn sm red" id="pDel">حذف</button></div>
+        <div class="row" style="margin-top:10px;gap:6px"><span class="note" style="flex:none">تحريك الجدول كله دائماً:</span><button class="btn sm" data-shift="-5">أبكر 5 د</button><button class="btn sm" data-shift="5">أبطأ 5 د</button></div>
+      </div>
+      <div class="card" data-g="day"><h2>الحصص والفترات <span class="sp"><button class="btn sm" id="tplBtn">قالب الأصوات</button><button class="btn sm pri" id="perAdd">إضافة فترة</button></span></h2>
+        <p class="note" style="margin-bottom:10px">اضغط أي فترة لتعديل وقتها وأصواتها. لتأخير يوم واحد فقط استعمل «تعديل اليوم» في صفحة «اليوم».</p>
+        <div class="pers" id="pers"></div>
+      </div>
+      <div class="card" data-g="day"><h2>وضع الاختبارات</h2>
+        <label class="tg"><input type="checkbox" id="exam"><i></i>كتم أصوات الحصص (المنبهات تبقى تعمل)</label>
+        <p class="note" style="margin-top:8px">أيام الاختبارات في التقويم تُفعّله تلقائياً.</p></div>
+      <div class="card" data-g="week"><h2>الجدول المعتاد لكل يوم</h2><div class="wk" id="wk"></div>
+        <p class="note" style="margin-top:10px">أيام نهاية الأسبوع لا يرن فيها الجرس. ويتبدل الجدول تلقائياً حسب اليوم والتقويم.</p></div>
+      <div class="card" data-g="cal"><h2>التقويم الدراسي <small>بتقويم أم القرى</small><span class="sp"><button class="btn sm pri" id="calAdd">حدث جديد</button></span></h2>
+        <div class="calw"><div class="hcal" id="hcal"></div><div><b class="sh3">الأحداث القادمة</b><div class="evs" id="cal"></div></div></div>
+        <details style="margin-top:14px"><summary class="note" style="cursor:pointer">الفصل الدراسي وترقيم الأسابيع</summary><div class="row" style="margin-top:10px"><label class="f">بداية الفصل<input class="in" type="date" id="termStart"></label><label class="f">عدد الأسابيع<input class="in" type="number" id="termWeeks" min="1" max="30"></label>
+          <label class="tg"><input type="checkbox" id="calMute"><i></i>إيقاف المنبهات في الإجازات</label></div></details></div>
+      <div class="card" data-g="al"><h2>المنبهات <small>أجراس إضافية بأوقات ثابتة</small><span class="sp"><button class="btn sm pri" id="alAdd">منبه جديد</button></span></h2><div class="alg" id="als"></div></div>
+    </section>
+
+    <!-- العرض -->
+    <section class="pane" data-p="show">
+      <div class="sub" data-sub="show"><button data-sg="scr">الشاشات</button><button data-sg="lib">المكتبة</button><button data-sg="prog">البرامج</button><button data-sg="tk">شريط الأخبار</button><button data-sg="look">المظهر والطقس</button></div>
+      <div data-g="scr" id="scrWrap" style="grid-column:span 12;display:grid;gap:14px;min-width:0">
+        <div class="scrbar"><div class="sum"><b id="scrSum">الشاشات</b><span class="note" id="scrSumSub"></span></div>
+          <div class="seg" id="scrView"><button data-v="list" aria-pressed="true">الشاشات</button><button data-v="add" aria-pressed="false">＋ إضافة شاشة</button><button data-v="net" aria-pressed="false">أجهزة الشبكة</button></div>
+          <div class="row"><button class="btn sm pri" id="allShow">اعرض على الكل…</button><button class="btn sm" id="allIdent">أظهر الرموز</button></div></div>
+      <div class="card" id="pairBox" style="display:none;border:2px solid var(--gold,#E3C27A)"><h2>شاشات تطلب الربط</h2><div id="pairList" style="display:grid;gap:8px"></div></div>
+        <div id="vList"><div class="scrs" id="scrs"></div></div>
+        <div id="vAdd" hidden><div class="card" id="addScr"><h2>إضافة شاشة</h2>
+          <div class="addgrid">
+            <div class="addopt"><span class="step">١</span><b>شاشة خارج المدرسة</b><span class="note">في متصفح الشاشة (تلفاز أو tvbox أو أندرويد) اكتب هذا العنوان مرة واحدة:</span>
+              <div class="big" id="scrTV"></div><span class="note">يظهر عليها رمز من 4 أرقام. اضغط «قبول» أمام الرمز في هذه الصفحة، وتبدأ وحدها.</span></div>
+            <div class="addopt"><span class="step">٢</span><b>شاشة داخل المدرسة</b><span class="note">امسح الرمز بالجوال أو افتح العنوان في متصفح الشاشة:</span>
+              <div class="row" style="align-items:center"><div class="qr" id="scrQR"></div><div class="lk" style="flex:1;min-width:150px"><code id="scrURL"></code><button class="btn sm" data-copy="scrURL">نسخ</button></div></div></div>
+            <div class="addopt"><span class="step">٣</span><b>تلفاز على الشبكة نفسها</b><span class="note">يبحث البرنامج عن أجهزة Cast والتلفازات وصناديق Android في شبكة المدرسة، ويعرض الجرس على Cast بضغطة.</span>
+              <button class="btn pri" data-view="net">ابحث عن الأجهزة</button></div>
+          </div>
+          <details class="sopt" style="margin-top:12px"><summary>خيارات متقدمة</summary><div style="display:grid;gap:10px;margin-top:10px">
+            <div id="scrKeyRow" hidden><span class="note">رابط موحّد بمفتاح (لا حاجة إليه إن استعملت الرمز أعلاه)</span><div class="lk"><code id="scrKeyURL"></code><button class="btn sm" data-copy="scrKeyURL">نسخ</button></div></div>
+            <div class="row"><a class="btn sm" id="scrOpen" target="_blank">افتح شاشة على هذا الجهاز</a><button class="btn sm" id="skRenew">تجديد مفتاح الشاشات الخارجية</button></div></div></details>
+        </div></div>
+        <div id="vNet" hidden>
+      <div class="card" id="netCard"><h2><svg class="i" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>تلفازات الشبكة <small>أجهزة تستقبل الإرسال فقط</small><span class="sp"><button class="btn sm pri" id="netScan">ابحث في الشبكة</button></span></h2>
+        <div class="list" id="netList"><p class="note">اضغط «ابحث في الشبكة» لتظهر الأجهزة المتصلة بشبكة المدرسة نفسها. أجهزة Google Cast يُعرض عليها الجرس بضغطة، وتعود الشاشة وحدها إذا أُطفئ التلفاز وشُغّل.</p></div></div>
+        </div>
+      </div>
+      <div class="card" data-g="lib" id="postCard"><h2><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>رابط النشر للمعلمين <small id="pPendN"></small></h2>
+        <p class="note" style="margin:0 0 10px">أرسله للمعلمين المشاركين: يضيف المعلم صورة أو فيلماً أو إعلاناً، ويختار الشاشات بعلامة ✓، دون أن يرى بقية الإعدادات أو رمز الإدارة.</p>
+        <div class="lnkBox"><code id="pLink">…</code></div>
+        <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn pri" id="pCopy">نسخ الرابط</button><a class="btn" id="pWa" target="_blank" rel="noopener">إرسال بواتساب</a><a class="btn" id="pOpen" target="_blank" rel="noopener">افتح الصفحة</a></div>
+        <p class="note" id="pHint" style="margin:8px 0 0"></p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap">
+          <label class="tg"><input type="checkbox" id="pAp"><i></i>لا يظهر منشور المعلم إلا بعد موافقتي</label>
+          <label class="tg"><input type="checkbox" id="pAuto"><i></i>ربط الشاشات الخارجية تلقائياً دون موافقتي</label>
+          <button class="btn sm" id="pRenew">تجديد الرابط</button></div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="display:flex;align-items:center;gap:8px"><svg class="i" viewBox="0 0 24 24" style="color:#229ED9"><path d="m22 3-20 8 7 2 2 7 4-5 5 4z"/><path d="m9 13 8-6"/></svg>النشر من تيليجرام</b>
+            <label class="tg"><input type="checkbox" id="tgOn"><i></i><span id="tgOnT">متوقف</span></label></div>
+          <div id="tgBody" class="note" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="card" data-g="lib"><h2>أضف إلى المكتبة</h2>
+        <label class="drop" id="drop"><svg class="i" viewBox="0 0 24 24" style="width:34px;height:34px;color:var(--pri2)"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M20 16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"/></svg><b>اختر صوراً أو أفلاماً</b><span class="note">أو اسحبها إلى هنا. كل ملف يصبح إعلاناً على الشاشات، والفيلم يُعرض بصوته على الشاشة نفسها فقط.</span>
+          <input type="file" id="files" accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.avif,.bmp,.svg,.heic,.heif,.mp4,.m4v,.mov,.webm,.mkv,.ogv,.3gp,.avi" multiple hidden></label>
+        <div class="up" id="ups" style="margin-top:10px"></div><span class="note" style="display:block;margin:12px 0 6px">أو أنشئ:</span><div class="chips" id="addBtns">
+          <button class="chip" data-add="text">إعلان نصي</button><button class="chip" data-add="ach">إنجاز</button><button class="chip" data-add="event">حدث قادم</button>
+          <button class="chip" data-add="guide">تعليمات</button><button class="chip" data-add="value">رسالة اليوم</button><button class="chip" data-add="tip">نصيحة للطلاب</button><button class="chip" data-add="honor">لوحة الشرف</button>
+        </div>
+      </div>
+      <div class="card" data-g="lib"><h2>المكتبة <small id="cCount"></small></h2>
+        <div class="seg" id="cFilter" style="margin-bottom:12px"></div>
+        <div class="items" id="items"></div>
+        <details id="tipsBox" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">النصائح الجاهزة للطلاب (<span id="tipsN"></span>)</summary><p class="note" style="margin:8px 0">30 نصيحة لطلاب المتوسطة في جدة: الدراسة، والصحة، والسلامة، والأمان الرقمي، والأخلاق، والطموح. ألغِ ما لا تريده.</p><div class="tips" id="tips"></div></details>
+      </div>
+      <div class="card c6 occ" id="occCard" data-g="prog"><h2>مناسبة الآن <small>كل الشاشات تعرض برنامجاً واحداً</small></h2><div id="occBox"></div></div>
+      <div class="card c6" data-g="prog"><h2>برامج العرض <small>مجموعات تُعرض في وقت معين أو لمناسبة</small><span class="sp"><button class="btn sm" id="plAdd">برنامج جديد</button></span></h2><div class="list" id="pls"></div>
+        <p class="note" style="margin-top:8px">اربط البرنامج بأوقات كل شاشة من بطاقتها في «الشاشات» (مثل: الصباح، الفسحة)، أو شغّله على كل الشاشات من «مناسبة الآن».</p></div>
+      <div class="card c6" data-g="look"><h2>مظهر الشاشة الرئيسية</h2>
+        <p class="note">اختر شكل الساعة في العرض الرئيسي لكل الشاشات. ويمكن تخصيص مظهر مختلف لشاشة بعينها من «إعدادات العرض على هذه الشاشة».</p>
+        <div class="seg" id="themeSeg" style="flex-wrap:wrap"></div><p class="note" id="themeNote"></p>
+      </div>
+      <div class="card c6" data-g="look"><h2>شريحة الساعة والطقس والمرور <small>TomTom أو خرائط قوقل</small></h2>
+        <div style="display:grid;gap:10px">
+          <p class="note">تعرض الساعة والحصة الحالية (بلا أوقات ولا عدّاد) مع طقس وتحذيرات جدة وصورة حركة المرور لثلاثة طرق. تُفعَّل أو تُلغى لكل شاشة من «إعدادات العرض على هذه الشاشة».</p>
+          <label class="f">الحي الذي يظهر في الطقس<input class="in" id="nwArea" maxlength="30"></label>
+          <label class="f">مفتاح خريطة المرور (TomTom أو Google)<input class="in" id="nwKey" dir="ltr" placeholder="مفتاح TomTom، أو AIza… لقوقل" autocomplete="off"></label>
+          <p class="note">بلا مفتاح تظهر خريطة Waze المجانية (تحتاج إنترنت). الأسهل بلا بطاقة دفع: سجّل في developer.tomtom.com وانسخ المفتاح (Default key) هنا. وإن كان المفتاح من Google (يبدأ بـ AIza) استُعملت خرائط قوقل. يظهر المفتاح في كود الشاشة بطبيعته، فلا تستعمل مفتاحاً له صلاحيات أخرى.</p>
+          <div id="nwSpots" style="display:grid;gap:8px"></div>
+          <p class="note">لتغيير موقع الخريطة: في خرائط قوقل اضغط بزر الفأرة الأيمن على الطريق وانسخ الإحداثيات (مثل 21.5640, 39.1960) والصقها في الخانة.</p>
+        </div></div>
+      <div class="card c6" data-g="look"><h2>الطقس وتنبيهات الأرصاد <small>المركز الوطني للأرصاد</small></h2>
+        <div style="display:grid;gap:10px">
+          <p class="note" id="wxNow"></p>
+          <label class="tg"><input type="checkbox" id="wxAl"><i></i>عرض تنبيهات المركز على الشاشات (شريط وشريحة)</label>
+          <label class="f">المحافظة في التنبيهات<input class="in" id="wxPlace" maxlength="30"></label>
+          <details><summary class="note" style="cursor:pointer">ربط حالة الطقس بواجهة المركز (بعد موافقته)</summary>
+            <div style="display:grid;gap:10px;margin-top:8px">
+              <p class="note">تنبيهات المركز تعمل الآن دون تسجيل. أما حالة الطقس من المركز فتحتاج طلب «الربط المباشر (API)» من موقعه، ويعطيك رمز مدينة جدة وعنوان الواجهة، ويصرّح لعنوان IP المدرسة. حتى ذلك تأتي الحالة من Open-Meteo.</p>
+              <label class="f">عنوان الواجهة<input class="in" id="wxURL" dir="ltr"></label>
+              <div class="row"><label class="f">رمز المدينة (ccode)<input class="in" id="wxCity" dir="ltr" placeholder="مثل 41024"></label><label class="f">اسم ترويسة المفتاح<input class="in" id="wxHdr" dir="ltr" placeholder="اختياري"></label></div>
+              <div class="row"><label class="f">المفتاح<input class="in" id="wxKey" dir="ltr" placeholder="اختياري"></label><button class="btn sm" id="wxSave">حفظ</button><button class="btn sm pri" id="wxRef">تحديث الآن</button></div>
+            </div></details>
+        </div></div>
+      <div class="card" data-g="tk"><h2>شريط الأخبار <small>يتحرك أسفل كل الشاشات</small><span class="sp"><label class="tg"><input type="checkbox" id="tkOn"><i></i></label><button class="btn sm" id="tkAdd">خبر جديد</button></span></h2>
+        <div class="list" id="tks"></div></div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section class="pane" data-p="more">
+      <div class="sub" data-sub="more"><button data-sg="school">المدرسة</button><button data-sg="alerts">التنبيهات على الشاشات</button><button data-sg="sound">الصوت</button><button data-sg="conn">الاتصال</button><button data-sg="sys">النظام</button></div>
+      <div class="card c6" data-g="school"><h2>المدرسة</h2>
+        <div style="display:grid;gap:10px">
+          <label class="f">اسم المدرسة<input class="in" id="sSchool" maxlength="60"></label>
+          <label class="f">سطر الترحيب<input class="in" id="sWel" maxlength="60"></label>
+          <label class="f">رؤية المدرسة أو شعارها<input class="in" id="sMotto" maxlength="90"></label>
+          <div class="row"><label class="btn sm">صورة خلفية للشاشات<input type="file" id="bgFile" accept="image/*" hidden></label><button class="btn sm red" id="bgDel">بلا صورة</button>
+            <label class="f">التعتيم<input type="range" id="bgDim" min="0.3" max="0.9" step="0.05"></label></div>
+        </div></div>
+      <div class="card c6" data-g="school"><h2>عن البرنامج</h2><p class="note" id="about"></p>
+          <label class="tg" style="margin-top:8px"><input type="checkbox" id="sigOn"><i></i>إظهار التوقيع على الشاشات</label></div>
+      <div class="card c6" data-g="alerts"><h2>دقائق الانتقال</h2>
+        <div style="display:grid;gap:10px">
+          <label class="tg"><input type="checkbox" id="trOn"><i></i>عدّاد الانتقال على شاشات الحصص</label>
+          <div class="row"><label class="f">أول الحصة (دقائق)<input class="in" type="number" id="trMin" min="0" max="10"></label><label class="f">قبل الحصة بعد الفسحة (دقائق)<input class="in" type="number" id="trPre" min="0" max="10"></label></div>
+          <label class="f">صوت عند انتهاء الانتقال<select class="in" id="trSnd"></select></label>
+        </div></div>
+      <div class="card c6" data-g="alerts"><h2>صلاة الظهر</h2>
+        <div style="display:grid;gap:10px">
+          <label class="tg"><input type="checkbox" id="prOn"><i></i>إعلان صلاة الظهر في أيام الدراسة</label>
+          <p class="note" id="prNow"></p>
+          <div class="row"><label class="f">الصوت<select class="in" id="prSnd"></select></label><label class="f">تعديل بالدقائق<input class="in" type="number" id="prOff" min="-10" max="30"></label></div>
+          <label class="tg"><input type="checkbox" id="prShow"><i></i>تنبيه على الشاشات 15 دقيقة</label>
+        </div></div>
+      <div class="card c6" data-g="alerts"><h2>الجرس المرئي <small>لضعاف السمع ومن في مكان صاخب</small></h2>
+        <div style="display:grid;gap:10px">
+          <label class="tg"><input type="checkbox" id="flOn"><i></i>تومض كل الشاشات مع جرس بداية الحصص ونهايتها</label>
+          <label class="tg"><input type="checkbox" id="flAl"><i></i>ومع المنبهات وصلاة الظهر</label>
+          <p class="note">لون لكل حدث: أخضر للبداية، وبرتقالي للنهاية، وسماوي للفسحة. الوميض هادئ (أبطأ من ومضة في الثانية) آمن لمن لديهم حساسية للضوء، ويتوقف تماماً في الشاشات المضبوطة على تقليل الحركة.</p>
+          <div class="row"><button class="btn sm" id="flTry">جرّب على كل الشاشات</button></div>
+        </div></div>
+      <div class="card c6" data-g="alerts"><h2>وضع الحر</h2>
+        <div style="display:grid;gap:10px">
+          <p class="note" id="htNow"></p>
+          <div class="seg" id="htMode"><button data-m="auto">تلقائي من الطقس</button><button data-m="on">مفعّل اليوم</button><button data-m="off">مغلق</button></div>
+          <label class="f">يُفعَّل تلقائياً إذا بلغت العظمى<select class="in" id="htLim"><option value="38">38°</option><option value="40">40°</option><option value="42">42°</option><option value="44">44°</option></select></label>
+          <p class="note">يعرض على الشاشات تنبيه شرب الماء والبقاء في الظل، وحرارة اليوم.</p>
+        </div></div>
+      <div class="card" data-g="sound"><h2>الأصوات</h2>
+        <div style="display:grid;gap:10px">
+          <label class="f">مستوى صوت الجرس<input type="range" id="vol" min="0.1" max="1" step="0.05"></label>
+          <div class="row"><select class="in" id="tstSnd"></select><button class="btn sm" id="tstPlay">تجربة على السماعات</button></div>
+          <div class="row"><label class="btn sm">رفع ملف صوتي<input type="file" id="sndFile" accept="audio/*" multiple hidden></label></div>
+          <div class="list" id="snds"></div>
+        </div></div>
+      <div class="card c6" data-g="conn"><h2>الربط داخل المدرسة</h2>
+        <div class="row" style="align-items:flex-start"><div class="qr" id="lQR"></div>
+          <div style="display:grid;gap:8px;flex:1;min-width:200px"><span class="note">لوحة التحكم من الجوال (على شبكة المدرسة):</span><div class="lk"><code id="lAdmin"></code><button class="btn sm" data-copy="lAdmin">نسخ</button></div>
+          <span class="note" id="pinNote"></span></div></div></div>
+      <div class="card c6" data-g="conn"><h2>الرابط الخارجي <small>للتحكم من الجوال من أي مكان</small></h2>
+        <div style="display:grid;gap:10px">
+          <div class="seg wide" id="tMode"><button data-m="off">مغلق</button><button data-m="quick">رابط مؤقت</button><button data-m="relay">رابط ثابت</button></div>
+          <p class="note" id="tNote"></p>
+          <div id="tTok" hidden style="display:grid;gap:8px"><label class="f">رمز النفق من حساب Cloudflare<input class="in" id="tToken" placeholder="الصق الرمز أو أمر التثبيت كاملاً" dir="ltr"></label>
+            <label class="f">الرابط الثابت<input class="in" id="tURL" placeholder="bell.example.com" dir="ltr"></label><button class="btn sm pri" id="tSave" style="justify-self:start">حفظ وتشغيل</button></div>
+          <details id="tRel" hidden><summary class="note" style="cursor:pointer">إعداد الرابط الثابت (مرة واحدة)</summary><div style="display:grid;gap:8px;margin-top:8px">
+            <label class="f">رابط الخدمة في Railway<input class="in" id="rURL" placeholder="bell-xxxx.up.railway.app" dir="ltr"></label>
+            <label class="f">المفتاح السري (المتغير BELL_KEY في Railway)<div class="row" style="gap:6px;flex-wrap:nowrap"><input class="in" id="rKey" dir="ltr" autocomplete="off" style="flex:1"><button class="btn sm" id="rGen" type="button">توليد</button><button class="btn sm" id="rCopy" type="button">نسخ</button></div></label>
+            <button class="btn sm pri" id="rSave" style="justify-self:start">حفظ وتشغيل</button></div></details>
+          <div id="tOn" class="row" hidden style="align-items:flex-start"><div class="qr" id="tQR"></div><div style="display:grid;gap:8px;flex:1;min-width:200px"><div class="lk"><code id="tLink"></code><button class="btn sm" data-copy="tLink">نسخ</button></div><p class="note">افتحه من الجوال من أي مكان. يُطلب رمز الدخول دائماً.</p></div></div>
+          <p class="note" id="tState"></p>
+          <details class="adv"><summary class="note" style="cursor:pointer">متقدم: نفق Cloudflare بنطاق المدرسة</summary><div style="margin-top:8px"><button class="btn sm" id="tCf">استعمل نفق Cloudflare</button></div></details>
+        </div></div>
+      <div class="card c6" data-g="conn"><h2>الإشعارات على الجوال <small>عبر تيليجرام</small></h2>
+        <div style="display:grid;gap:10px">
+          <p class="note" id="ngState"></p>
+          <span class="note">أرسل لي إشعاراً عند:</span>
+          <div class="chips" id="ngOn"></div>
+          <div class="row"><button class="btn sm" id="ngTest">رسالة تجربة</button></div>
+          <details id="ngSetup"><summary class="note" style="cursor:pointer">طريقة الإعداد</summary><div style="display:grid;gap:10px;margin-top:8px">
+          <p class="note">1) في تيليجرام افتح BotFather وأنشئ بوتاً بالأمر /newbot وانسخ الرمز. 2) الصقه هنا واضغط «حفظ». 3) أرسل أي رسالة إلى البوت، ثم اضغط «اكتشف المحادثة».</p>
+          <div class="row"><label class="f">رمز البوت<input class="in" id="ngTok" dir="ltr" placeholder="123456:ABC…"></label><button class="btn sm" id="ngSave">حفظ</button></div>
+          <div class="row"><label class="f">رقم المحادثة<input class="in" id="ngChat" dir="ltr"></label><button class="btn sm" id="ngDisc">اكتشف المحادثة</button></div></div></details>
+        </div></div>
+      <div class="card c6" data-g="sys"><h2>السجل</h2><div class="list log" id="log"></div></div>
+      <div class="card c6" data-g="sys"><h2>النسخة الاحتياطية</h2>
+        <div style="display:grid;gap:10px"><p class="note">يحفظ جهاز الجرس نسخة كل يوم تلقائياً. ويمكنك تنزيل نسخة كاملة من الجداول والتقويم والمحتوى والإعدادات، لنقلها إلى جهاز آخر أو الاحتفاظ بها.</p>
+          <div class="row"><button class="btn sm" id="bkDown">تنزيل نسخة</button><label class="btn sm">استعادة من ملف<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div></div></div>
+    </section>
+  </main>
+</div>
+
+<div class="dlg" id="sosDlg" hidden><div class="box"><h3>الطوارئ<button class="xbtn" data-close="sosDlg" aria-label="إغلاق">✕</button></h3>
+  <div><p class="note" style="margin-bottom:10px">اضغط الزر مطولاً 3 ثوانٍ. تعمل الصفارة وتتحول كل الشاشات فوراً.</p>
+        <div class="emgs" id="emgs">
+          <button class="hold ev" data-hold="evacuation"><i></i>إخلاء<small>صفارة متصاعدة وشاشات حمراء</small></button>
+          <button class="hold sh" data-hold="shelter"><i></i>احتماء<small>صفارة متقطعة: ابقوا في أماكنكم</small></button>
+          <button class="hold end" data-hold="end" hidden><i></i>إنهاء الطوارئ</button>
+        </div>
+      </div>
+  <div id="drillCard" style="border-top:1px solid var(--line);padding-top:14px"><h3 style="font-size:16px">تدريب الإخلاء <small class="note">مع تقرير الزمن</small></h3>
+        <div id="drillBox"></div>
+        <div class="list" id="drills" style="margin-top:10px"></div></div>
+</div></div>
+<div class="dlg" id="fDlg" hidden><div class="box" id="fBox"></div></div>
+<div class="undo" id="undo" hidden><span id="undoT"></span><button id="undoB">تراجع</button></div>
+<div class="dlg" id="pinDlg" hidden><form class="box pinb" id="pinForm"><h3>رمز الدخول</h3><p class="note">اكتب الرمز المكوّن من 6 أرقام. تجده في قائمة أيقونة البرنامج على جهاز الجرس.</p>
+  <input class="in" id="pinIn" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><p class="note" id="pinErr" style="color:var(--red)"></p><button class="btn pri">دخول</button></form></div>
+<div class="dlg" id="edDlg" hidden><div class="box" id="edBox"></div></div>
+<div class="dlg" id="pkDlg" hidden><div class="box">
+  <h3>اعرض الآن<button class="xbtn" id="pkX" aria-label="إغلاق">✕</button></h3>
+  <span class="note">على</span><div class="chips" id="pkTo"></div>
+  <span class="note">ماذا</span><div class="pick" id="pkItem"></div>
+  <div class="row"><label class="f">المدة<select class="in" id="pkSecs"><option value="0">مدته المعتادة (الفيلم حتى نهايته)</option><option value="30">30 ثانية</option><option value="60">دقيقة</option><option value="300">5 دقائق</option><option value="1800">نصف ساعة</option></select></label>
+  <button class="btn pri" id="pkGo">اعرض</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="core.js"></script>
+<script src="qr.js"></script>
+<script>
+'use strict';
+var TAB = 'now', SCR = (BOOT && []) || [], EMG = BOOT ? BOOT.emergency : null, myVer = BOOT ? BOOT.version : 0, EDIT = '', CF = 'all', TUN = null;
+var NAMES = { now: 'الجرس · اليوم', sched: 'الجرس · الجدول والتقويم', show: 'الشاشات والعرض', more: 'الإعدادات' }, LEGACY = { screens: ['show', 'scr'], content: ['show', 'lib'] };
+var SUB = { sched: 'day', show: 'scr', more: 'school' };
+try { Object.assign(SUB, JSON.parse(localStorage.getItem('bellSub') || '{}')) } catch (e) { }
+var I = p => `<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+var toastT = null;
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('go'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('go'), 2400) }
+var bc = null; try { bc = new BroadcastChannel('bell2') } catch (e) { }
+// المعاينة بلا برنامج: الشاشات المفتوحة في المتصفح نفسه تعرّف بنفسها
+if (LOCAL && bc) {
+  bc.onmessage = e => { if (e.data && e.data.type === 'screen') { const x = e.data.s; SCR = SCR.filter(s => s.id !== x.id).concat([x]); if (TAB === 'show' || TAB === 'now') render() } };
+  setInterval(() => { let ch = false; SCR.forEach(s => { if (s.online && Date.now() - s.seen > 12000) { s.online = false; ch = true } }); if (ch && (TAB === 'show' || TAB === 'now')) render() }, 5000);
+}
+
+// ===== الحفظ =====
+var pushT = null, LASTEDIT = 0;
+function save() {
+  LASTEDIT = Date.now();
+  if (LOCAL) { try { localStorage.setItem('bell2', JSON.stringify(S)) } catch (e) { } try { bc && bc.postMessage({ type: 'state', S }) } catch (e) { } return }
+  clearTimeout(pushT);
+  pushT = setTimeout(() => {
+    api('api/state', { method: 'PUT', headers: hdr(true), body: JSON.stringify(S) })
+      .then(r => r.ok ? r.json().then(j => { myVer = j.version; setConn(true) }) : r.json().then(j => toast(j.error || 'تعذّر الحفظ'), () => toast('تعذّر الحفظ')))
+      .catch(() => setConn(false));
+  }, 300);
+}
+function setConn(ok) { const c = $('conn'); if (LOCAL) { c.hidden = false; c.className = 'conn bad'; c.textContent = 'معاينة بلا برنامج'; return } c.hidden = false; c.classList.toggle('bad', !ok); c.textContent = ok ? 'متصل بالبرنامج' : 'انقطع الاتصال' }
+onNeedPin = function () {
+  if (onNeedPin.p) return onNeedPin.p;
+  $('pinDlg').hidden = false; $('pinErr').textContent = ''; $('pinIn').value = ''; setTimeout(() => $('pinIn').focus(), 50);
+  return onNeedPin.p = new Promise(res => {
+    $('pinForm').onsubmit = ev => {
+      ev.preventDefault(); const v = $('pinIn').value.trim();
+      fetch('api/pin-check', { method: 'POST', headers: { 'X-Bell-Pin': v } }).then(r => {
+        if (r.ok) { PIN = v; try { localStorage.setItem('bellPin', v) } catch (e) { } $('pinDlg').hidden = true; onNeedPin.p = null; res() }
+        else if (r.status === 429) $('pinErr').textContent = 'محاولات خاطئة كثيرة. حاول بعد 15 دقيقة';
+        else $('pinErr').textContent = 'الرمز غير صحيح';
+      }).catch(() => $('pinErr').textContent = 'تعذّر الاتصال بالبرنامج');
+    };
+  });
+};
+function cmd(to, c, item, secs) {
+  if (LOCAL) { try { bc && bc.postMessage({ type: 'cmd', c: { to, cmd: c, item, secs } }) } catch (e) { } return Promise.resolve({ ok: true, targets: 1 }) }
+  return post('api/screens/cmd', { to, cmd: c, item, secs }).then(r => r.ok ? r.json() : (toast('تعذّر إرسال الأمر'), null)).catch(() => { toast('تعذّر الاتصال بالبرنامج'); return null });
+}
+// يرسل الأمر ثم يعلن النتيجة: وصل لعدد من الشاشات، أو لا توجد شاشة متصلة
+function diagTxt(s) {
+  if (!s.ua && !s.online) return '';
+  const m = /Chrome\/(\d+)/.exec(s.ua || ''), v = m ? +m[1] : 0, br = /Fully/i.test(s.ua) ? 'Fully Kiosk' : /CrKey/.test(s.ua) ? 'Chromecast' : /Android/.test(s.ua) ? 'متصفح أندرويد' : 'متصفح';
+  const p = [br + (v ? ' (Chrome ' + v + (v < 70 ? ' قديم جداً: حدّث Android System WebView' : '') + ')' : '')];
+  if (s.caps) p.push(s.caps);
+  if (s.online) p.push(s.live ? 'اتصال مباشر' : 'الأوامر تصل خلال 8 ثوانٍ');
+  if (s.ack) p.push('آخر أمر نُفّذ #' + s.ack);
+  if (s.err) p.push('ملاحظة: ' + s.err.replace(/^#\d+ /, ''));
+  return p.join(' · ');
+}
+// بعد إرسال أمر لشاشة واحدة: ننتظر تأكيدها أنها نفّذته
+function waitAck(id, seq, label) {
+  const t0 = Date.now(), tick = () => { const sc = (SCR || []).find(x => x.id === id); if (sc && sc.ack >= seq) return toast(sc.err && sc.err.indexOf('#' + seq + ' ') === 0 ? '⚠ وصل الأمر للشاشة لكن: ' + sc.err.slice(String(seq).length + 2) : '✓ نفّذت الشاشة: ' + label); if (Date.now() - t0 > 20000) return toast('لم تؤكد الشاشة التنفيذ خلال 20 ثانية. افتح «المزيد ⋯ ← تحديث الشاشة» أو أعد فتحها، وانظر سطر التشخيص في بطاقتها'); setTimeout(tick, 1000) }; setTimeout(tick, 800);
+}
+function cmdSay(to, c, msg, item, secs) { return cmd(to, c, item, secs).then(j => { if (!j) return; if (j.targets === 0) return toast('لا توجد شاشة متصلة الآن، لم يصل الأمر'); if (to !== 'all' && j.seq && c !== 'reload') { toast('أُرسل الأمر… بانتظار تأكيد الشاشة'); return waitAck(to, j.seq, msg) } toast(j.targets > 1 ? msg + ' (' + j.targets + ' شاشات)' : msg) }) }
+function sndPost(url, body) { if (LOCAL) { toast('التشغيل متاح من البرنامج فقط'); return Promise.resolve() } return post(url, body).then(r => { if (r.status === 409) toast('الطوارئ مفعّلة'); return r }).catch(() => setConn(false)) }
+
+// ===== رفع الملفات على أجزاء =====
+var CHUNK = 8 << 20;
+async function upload(file, onp) {
+  let ext = (file.name.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5); if (ext.length < 2) ext = 'bin';
+  if (LOCAL) { return await new Promise((res, rej) => { if (file.size > 6e6) return rej(new Error('big')); const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file) }) }
+  const name = Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + '.' + ext;
+  let off = 0, tries = 0;
+  while (true) {
+    const end = Math.min(file.size, off + CHUNK), last = end >= file.size;
+    let r;
+    try { r = await api('api/media/' + name + '?offset=' + off + (last ? '&done=1' : ''), { method: 'PUT', headers: hdr(false), body: file.slice(off, end) }) }
+    catch (e) { if (++tries > 5) throw e; await new Promise(z => setTimeout(z, 1500 * tries)); continue }
+    if (r.status === 409) { const j = await r.json(); off = j.size; continue }
+    if (!r.ok) { if (++tries > 5) throw new Error('upload'); await new Promise(z => setTimeout(z, 1500 * tries)); continue }
+    tries = 0; off = end; onp && onp(off / file.size);
+    if (last) return 'media:' + name;
+  }
+}
+function shrink(f, max) {
+  return new Promise((res) => {
+    if (!/^image\/(jpeg|png|webp)/.test(f.type)) return res(f);
+    const im = new Image(), u = URL.createObjectURL(f);
+    im.onload = () => { const k = Math.min(1, (max || 1920) / Math.max(im.naturalWidth, im.naturalHeight)); if (k === 1 && f.size < 1.5e6) { URL.revokeObjectURL(u); return res(f) }
+      const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => res(b ? new File([b], 'img.jpg', { type: 'image/jpeg' }) : f), 'image/jpeg', 0.86) };
+    im.onerror = () => { URL.revokeObjectURL(u); res(f) }; im.src = u;
+  });
+}
+
+// ===== التبويبات =====
+function showTab(t) {
+  TAB = t; document.querySelectorAll('#nav button').forEach(b => b.dataset.t === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (t === 'more' && !TUN) loadTunnel();
+  if (t === 'more' && !NG) loadNotify(); if (t === 'more') loadWx(); if (t === 'show' && !NET) loadNet(); if (t === 'show') loadPost();
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.dataset.p === t)); $('hTitle').textContent = NAMES[t];
+  if (SUB[t]) applySub(t);
+  try { history.replaceState(null, '', '#' + t + (SUB[t] ? '/' + SUB[t] : '')) } catch (e) { }
+  render(); window.scrollTo(0, 0);
+}
+$('nav').onclick = e => { const b = e.target.closest('[data-t]'); if (b) showTab(b.dataset.t) };
+// أقسام فرعية داخل كل قسم: البطاقات تحمل data-g
+function applySub(t) {
+  const pane = document.querySelector(`.pane[data-p="${t}"]`), g = SUB[t]; if (!pane) return;
+  pane.querySelectorAll('.sub [data-sg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sg === g));
+  pane.querySelectorAll(':scope > [data-g]').forEach(c => c.hidden = c.dataset.g !== g);
+}
+function goSub(t, g) { SUB[t] = g; try { localStorage.setItem('bellSub', JSON.stringify(SUB)) } catch (e) { } if (TAB !== t) showTab(t); else { applySub(t); try { history.replaceState(null, '', '#' + t + '/' + g) } catch (e) { } render(); window.scrollTo(0, 0) } }
+document.querySelectorAll('.sub').forEach(x => x.onclick = e => { const b = e.target.closest('[data-sg]'); if (b) goSub(x.dataset.sub, b.dataset.sg) });
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { const [t, sg] = g.dataset.go.split('/'); sg ? goSub(t, sg) : showTab(t) }
+  const cl = e.target.closest('[data-close]'); if (cl) $(cl.dataset.close).hidden = true;
+  const c = e.target.closest('[data-copy]'); if (c) { const t = $(c.dataset.copy).textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('نُسخ الرابط'), () => toast(t)) }
+});
+
+// ===== الآن =====
+function sndOpts(v, none) {
+  return `<option value="">${none || 'بدون'}</option><optgroup label="نغمات">${Object.entries(TONES).map(([k, n]) => `<option value="tone:${k}"${v === 'tone:' + k ? ' selected' : ''}>${n}</option>`).join('')}</optgroup>
+  <optgroup label="أصوات المدرسة">${PACK.map(p => `<option value="${p.id}"${v === p.id ? ' selected' : ''}>${p.name}</option>`).join('')}</optgroup>
+  ${S.sounds.length ? `<optgroup label="ملفاتي">${S.sounds.map(s => `<option value="${s.id}"${v === s.id ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</optgroup>` : ''}`;
+}
+function renderNow() {
+  const d = getNow(), st = status(d), T = transInfo(st);
+  let cd = '—', cdl = '', title = st.title, frac = 0, meta = '';
+  if (st.off) { cd = st.back ? String(st.back) : '—'; cdl = st.back ? 'يوم للعودة' : ''; meta = 'لا يرن الجرس اليوم' }
+  else if (st.cur) { cd = dur(st.rem); cdl = T && T.mode === 'in' ? 'وقت الانتقال' : 'متبقٍ'; frac = st.rem / st.tot; meta = hm(SS(st.cur)) + ' – ' + hm(SE(st.cur)) + (st.nx ? ' · التالي: ' + st.nx.name + ' ' + hm(SS(st.nx)) : '') }
+  else if (st.nx) { cd = dur(st.rem); cdl = 'حتى ' + st.nx.name; frac = st.rem / st.tot; meta = 'تبدأ ' + hm(SS(st.nx)) }
+  else { const N = nextDay(d); if (N) { cd = hm(SS(N.p)); cdl = N.i === 1 ? 'أول جرس غداً' : 'أول جرس ' + F.day.format(N.d); meta = (N.i === 1 ? 'غداً ' : 'يوم ') + F.day.format(N.d) + ' · ' + N.p.name + ' · ' + (prof(profileFor(N.d)) || {}).name } }
+  if (S.paused) meta = 'الجرس متوقف مؤقتاً — لن يرن حتى تستأنفه';
+  $('nCd').textContent = cd; $('nCdl').textContent = cdl; $('nTitle').textContent = title; $('nMeta').textContent = meta;
+  $('nDay').textContent = F.day.format(d) + ' · ' + F.h.format(d) + ' · ' + st.di.label + (weekNo(d) ? ' · الأسبوع ' + weekNo(d) : '');
+  $('nRing').style.strokeDashoffset = (2 * Math.PI * 44 * (1 - Math.max(0, Math.min(1, frac)))).toFixed(1);
+  $('aPauseL').textContent = S.paused ? 'استئناف الجرس' : 'إيقاف مؤقت';
+}
+function renderNowLists() {
+  const d = getNow(), st = status(d), tp = $('todayProf'), m = S.manualProfile && S.manualProfile.date === ymd(d) ? S.manualProfile.id : '';
+  const auto = (prof(dayInfo(d).profile || S.profiles[0].id) || S.profiles[0]).name;
+  const h = `<option value="">تلقائي (${esc(auto)})</option>` + S.profiles.map(p => `<option value="${p.id}"${m === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+  if (document.activeElement !== tp && tp.innerHTML !== h) tp.innerHTML = h;
+  const rest = st.off ? [] : st.ps.filter(p => SE(p) > st.t);
+  $('restN').textContent = st.off ? '' : rest.length ? 'بقي ' + rest.length + ' من ' + st.ps.length : 'انتهت';
+  const rh0 = st.off ? `<div class="li"><span class="t">${esc(st.title)}<small>${st.back ? 'يعود الدوام بعد ' + st.back + ' يوم' : ''}</small></span></div>` : rest.length ? rest.map(p => `<div class="li"><span class="num">${hm(SS(p))}</span><span class="t">${esc(p.name)}<small>${esc(sndName(p.snd.start))}${p.snd.end ? ' · النهاية: ' + esc(sndName(p.snd.end)) : ''}</small></span>${SS(p) <= st.t ? '<span class="tag">الآن</span>' : ''}</div>`).join('') : '<div class="li"><span class="t">انتهى اليوم الدراسي</span></div>';
+  const all = st.off ? [] : st.ps, rh = st.off ? rh0 : all.length ? all.map(p => { const past = SE(p) <= st.t, cur = SS(p) <= st.t && st.t < SE(p); return `<div class="li bl${past ? ' past' : ''}${cur ? ' cur' : ''}" style="--c:${TC[p.type] || '#64748B'}"><span class="num">${hm(SS(p))}</span><span class="t">${esc(p.name)}<small>حتى ${hm(SE(p))}${cur ? ' · <b class="nowt">الآن</b>' : ''}</small></span>${sndBtns(p)}</div>` }).join('') : rh0;
+  if ($('rest').dataset.h !== rh) { $('rest').dataset.h = rh; $('rest').innerHTML = rh; const c = $('rest').querySelector('.cur'); if (c && $('rest').scrollHeight > $('rest').clientHeight) $('rest').scrollTop = c.offsetTop - $('rest').offsetTop - 40 }
+  const L = screensList(), sh = L.length ? L.map(s => `<div class="li"><span class="dot${s.online ? ' on' : ''}"></span><span class="t">${esc(s.name || 'شاشة جديدة ' + s.id)}<small>${s.online ? esc(s.showing || 'متصلة') : 'غير متصلة'}</small></span></div>`).join('') : '<div class="li"><span class="t">لا شاشات بعد<small>أضف شاشة من تبويب «الشاشات»</small></span></div>';
+  if ($('scrSum').innerHTML !== sh) $('scrSum').innerHTML = sh;
+  renderAdj();
+}
+$('rest').addEventListener('click', sndClick);
+$('todayProf').onchange = e => { S.manualProfile = e.target.value ? { date: ymd(getNow()), id: e.target.value } : null; save(); toast(e.target.value ? 'تغيّر جدول اليوم فقط' : 'عاد الجدول التلقائي') };
+$('aBell').onclick = () => sndPost('api/bell').then(r => r && r.ok && toast('رنّ الجرس'));
+$('aStop').onclick = () => sndPost('api/stop').then(r => r && r.ok && toast('توقف الصوت'));
+$('aPause').onclick = () => { S.paused = !S.paused; S.pauseAt = S.paused ? Date.now() : 0; save(); toast(S.paused ? 'الجرس متوقف مؤقتاً' : 'عاد الجرس للعمل'); renderNow() };
+// الضغط المطوّل للطوارئ
+(function () {
+  let t = null, el = null;
+  const cancel = () => { clearTimeout(t); if (el) el.classList.remove('go'); el = null };
+  $('emgs').addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-hold]'); if (!b) return; e.preventDefault(); cancel(); el = b; b.classList.add('go');
+    t = setTimeout(() => { const k = b.dataset.hold; cancel(); if (LOCAL) { setEmg(k === 'end' ? null : { type: k, by: 'المعاينة', startedAt: Date.now() }); try { bc.postMessage({ type: 'emergency', e: EMG }) } catch (x) { } return }
+      post('api/emergency/' + k, { by: 'لوحة التحكم' }).then(r => { if (!r.ok) toast('تعذّر التنفيذ') }) }, 3000);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('emgs').addEventListener(ev, cancel));
+  $('emgs').addEventListener('contextmenu', e => e.preventDefault());
+})();
+function setEmg(e) {
+  const was = EMG; EMG = e; if (typeof renderDrill === 'function' && $('drillBox')) renderDrill(); const b = $('ebar'); $('sosBtn').classList.toggle('live', !!e);
+  if ((!!was !== !!e) && !(e && e.drill)) $('sosDlg').hidden = true;
+  document.querySelectorAll('[data-hold="evacuation"],[data-hold="shelter"]').forEach(x => x.hidden = !!e); document.querySelector('[data-hold="end"]').hidden = !e;
+  if (!e) { b.hidden = true; return }
+  b.hidden = false; b.classList.toggle('sh', e.type === 'shelter');
+  b.innerHTML = `${I('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')} ${e.drill ? 'تدريب ' : ''}${e.type === 'shelter' ? 'الاحتماء' : 'الإخلاء'} مفعّل منذ ${new Date(e.startedAt).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' })} — ${esc(e.by || '')}`;
+}
+
+// ===== الجدول =====
+var PSEL = S.profiles[0].id;
+function renderSched() {
+  if (!prof(PSEL)) PSEL = S.profiles[0].id;
+  const P = prof(PSEL);
+  $('profs').innerHTML = S.profiles.map(p => `<button data-pf="${p.id}" aria-pressed="${p.id === PSEL}">${esc(p.name)}</button>`).join('');
+  $('pName').value = P.name; $('pDel').disabled = S.profiles.length < 2;
+  const ps = [...P.periods].sort((a, b) => SS(a) - SS(b));
+  renderPers();
+  const wd = [0, 1, 2, 3, 4, 5, 6];
+  $('wk').innerHTML = wd.map(i => `<label class="${S.weekend.includes(i) ? 'we' : ''}"><b>${DAYS[i]}</b><select class="in" data-wd="${i}"><option value="weekend"${S.weekend.includes(i) ? ' selected' : ''}>عطلة</option>${S.profiles.map(p => `<option value="${p.id}"${!S.weekend.includes(i) && (S.weekMap[i] || S.profiles[0].id) === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>`).join('');
+  $('exam').checked = !!S.exam;
+}
+$('profs').onclick = e => { const b = e.target.closest('[data-pf]'); if (b) { PSEL = b.dataset.pf; renderSched() } };
+$('pName').oninput = e => { prof(PSEL).name = e.target.value; save(); document.querySelector(`[data-pf="${PSEL}"]`).textContent = e.target.value };
+$('pAdd').onclick = () => { const id = 'p' + uid(); S.profiles.push({ id, name: 'جدول جديد', periods: [] }); PSEL = id; save(); renderSched(); $('pName').select() };
+$('pDup').onclick = () => { const P = prof(PSEL), id = 'p' + uid(); S.profiles.push({ id, name: P.name + ' (نسخة)', periods: JSON.parse(JSON.stringify(P.periods)) }); PSEL = id; save(); renderSched(); toast('نُسخ الجدول') };
+$('pDel').onclick = () => { if (S.profiles.length < 2) return; const id = PSEL, nm = prof(id).name; PSEL = S.profiles.find(p => p.id !== id).id; undoable('حُذف الجدول «' + nm + '»', () => { S.profiles = S.profiles.filter(p => p.id !== id); Object.keys(S.weekMap).forEach(k => { if (S.weekMap[k] === id) delete S.weekMap[k] }) }) };
+$('perAdd').onclick = () => { const P = prof(PSEL), last = [...P.periods].sort((a, b) => SS(b) - SS(a))[0], s = last ? last.end : '07:30', e = hm(toS(s) + 45 * 60);
+  const n = { id: 'p' + uid(), name: 'فترة جديدة', type: 'les', start: s, end: e, snd: Object.assign({ start: 'tone:classic', end: '', warn: '', warnMin: 0 }, (S.sndTpl || {}).les || {}) }; P.periods.push(n); save(); renderSched(); openPer(n.id) };
+$('tplBtn').onclick = () => openTpl();
+document.querySelectorAll('[data-shift]').forEach(b => b.onclick = () => { const m = +b.dataset.shift; prof(PSEL).periods.forEach(p => { p.start = hm(toS(p.start) + m * 60); p.end = hm(toS(p.end) + m * 60) }); save(); renderSched(); toast((m > 0 ? 'تأخّر' : 'تقدّم') + ' الجدول ' + Math.abs(m) + ' دقائق') });
+$('wk').addEventListener('change', e => { const i = +e.target.dataset.wd, v = e.target.value; S.weekend = S.weekend.filter(x => x !== i); if (v === 'weekend') { S.weekend.push(i); delete S.weekMap[i] } else S.weekMap[i] = v; save(); renderSched(); toast('حُفظ: ' + DAYS[i]) });
+$('exam').onchange = e => { S.exam = e.target.checked; save() };
+
+// ===== الشاشات =====
+function screensList() {
+  const ids = new Set([...SCR.map(s => s.id), ...Object.keys(S.screens)]);
+  return [...ids].map(id => { const c = SCR.find(s => s.id === id) || { id, online: false }, cf = S.screens[id]; return Object.assign({}, c, { name: cf ? cf.name : '', cf }) })
+    .sort((a, b) => (b.online - a.online) || (a.name || 'ي').localeCompare(b.name || 'ي', 'ar'));
+}
+function host() { if (LOCAL) return location.host || 'localhost'; if (!/^(localhost|127\.|\[?::1)/i.test(location.hostname)) return location.host; const u = BOOT.urls && BOOT.urls[0]; return u ? u.replace(/^https?:\/\//, '') : location.host }
+var SVIEW = '';
+function setView(v) { SVIEW = v; [['list', 'vList'], ['add', 'vAdd'], ['net', 'vNet']].forEach(([k, id]) => $(id).hidden = k !== v); document.querySelectorAll('#scrView [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); if (v === 'net' && !NET && !LOCAL && !$('netScan').disabled) $('netScan').click() }
+$('scrView').onclick = e => { const b = e.target.closest('[data-v]'); if (b) setView(b.dataset.v) };
+document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view) });
+function renderScreens() {
+  loadSK();
+  const L0 = screensList(), on0 = L0.filter(s => s.online).length;
+  $('scrSum').textContent = L0.length ? on0 + ' من ' + L0.length + (L0.length > 10 ? ' شاشة متصلة' : L0.length > 2 ? ' شاشات متصلة' : ' شاشة متصلة') : 'لا شاشات بعد';
+  $('scrSumSub').textContent = L0.length ? (on0 === L0.length ? 'كلها تعمل' : (L0.length - on0) + ' غير متصلة') : 'أضف أول شاشة من «إضافة شاشة»';
+  if (!SVIEW) setView(L0.length ? 'list' : 'add');
+  const bx = scrBases(); $('scrTV').textContent = (bx.ext || 'http://' + host()).replace(/^https?:\/\//, '') + '/tv';
+  const su = 'http://' + host() + '/tv'; $('scrURL').textContent = su; $('scrOpen').href = LOCAL ? 'screen.html' : 'screen';
+  $('scrKeyRow').hidden = !(bx.ext && SKEY); if (bx.ext && SKEY) $('scrKeyURL').textContent = bx.ext + '/s/' + SKEY;
+  if ($('scrQR').dataset.u !== su && window.bellQR) { $('scrQR').dataset.u = su; $('scrQR').innerHTML = bellQR(su) }
+  const L = screensList();
+  if (!L.length) { $('scrs').innerHTML = ''; return }
+  // لا نعيد رسم بطاقة يكتب فيها المستخدم
+  const a = document.activeElement, typing = a && a.closest && a.closest('#scrs') && a.matches('input,select');
+  const key = JSON.stringify(L.map(s => [s.id, s.online, s.cf])) + SKEY + ((TUN && TUN.url) || '') + S.playlists.map(p => p.id + p.name).join();
+  if (typing || key === renderScreens.key) { L.forEach(s => { const dg = document.querySelector(`.scr[data-sid="${s.id}"] .sdiag`); if (dg) dg.textContent = diagTxt(s); const el = document.querySelector(`.scr[data-sid="${s.id}"] .showing`); if (el) el.textContent = (s.online ? 'يعرض الآن: ' + (s.showing || '—') : 'غير متصلة') + (s.ip ? ' · ' + s.ip : '') + (s.size ? ' · ' + s.size : '') }); return }
+  renderScreens.key = key;
+  $('scrs').innerHTML = L.map(s => {
+    const c = s.cf || SCREEN_DEF(), named = !!s.cf;
+    return `<div class="scr${s.online ? '' : ' off'}" data-sid="${s.id}">
+    <div class="hd"><span class="dot${s.online ? ' on' : ''}"></span><input class="in nm" data-f="name" value="${esc(c.name)}" placeholder="${named ? '' : 'سمِّ هذه الشاشة: مثل بهو المدخل'}" aria-label="اسم الشاشة"><span class="code num">الرمز ${s.id}</span></div>
+    <div class="showing">${s.online ? 'يعرض الآن: ' + esc(s.showing || '—') : 'غير متصلة' + (s.seen ? ' منذ ' + new Date(s.seen).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) : '')}${s.ip ? ' · ' + esc(s.ip) : ''}${s.size ? ' · ' + esc(s.size) : ''}</div>
+    <div class="note sdiag">${diagTxt(s)}</div>
+    <div class="row main"><button class="btn sm pri" data-sc="show">اعرض…</button>${s.online && !LOCAL ? '<button class="btn sm" data-sc="preview">معاينة</button>' : ''}<button class="btn sm" data-sc="clear">العرض المعتاد</button><button class="btn sm" data-sc="mm" aria-label="المزيد">⋯</button></div>
+    <div class="row more" hidden><button class="btn sm" data-sc="identify">تعريف</button><button class="btn sm" data-sc="reload">تحديث الشاشة</button><button class="btn sm" data-sc="unmute">تفعيل الصوت</button><button class="btn sm red" data-sc="forget">حذف</button></div>
+    ${s.online && !LOCAL ? `<div class="mprev" data-prev hidden></div>` : ''}
+    <details class="sopt"><summary>إعدادات العرض على هذه الشاشة</summary><div style="display:grid;gap:12px;margin-top:10px"><label class="f">مظهر الساعة<select class="in" data-f="theme"><option value="">حسب الإعداد العام</option>${THEMES.map(([k, n]) => `<option value="${k}"${c.theme === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label><div class="seg" data-f="layout"><button data-v="main" aria-pressed="${c.layout !== 'show'}">شاشة الحصص</button><button data-v="show" aria-pressed="${c.layout === 'show'}">محطة عرض كاملة</button></div>
+    <p class="note">${c.layout === 'show' ? 'تعرض الشرائح والإعلانات بالتناوب طوال الوقت، مع الساعة والحصة الحالية.' : 'تعرض الحصة الحالية وعدّادها وجدول اليوم، وتتخللها الإعلانات.'}</p>
+    
+    <div class="chips">${SHOWS.filter(([k]) => c.layout === 'show' || (k !== 'welcome' && k !== 'schedule')).map(([k, l]) => { const on = k === 'cal' ? c.show[k] !== false : c.show[k]; return `<label class="chip${on ? ' on' : ''}"><input type="checkbox" data-show="${k}"${on ? ' checked' : ''}>${l}</label>` }).join('')}</div>
+    <div class="row">${c.layout === 'show' ? '' : `<label class="f">الإعلانات كل<select class="in" data-f="adsEvery">${[1, 2, 3, 5, 10, 15].map(n => `<option value="${n}"${+c.adsEvery === n ? ' selected' : ''}>${n} د</option>`).join('')}</select></label>
+      <label class="f">متى<select class="in" data-f="adsWhen"><option value="breaks"${c.adsWhen === 'breaks' ? ' selected' : ''}>خارج الحصص</option><option value="always"${c.adsWhen === 'always' ? ' selected' : ''}>دائماً</option><option value="never"${c.adsWhen === 'never' ? ' selected' : ''}>لا إعلانات</option></select></label>`}
+      <label class="f">مدة الشريحة<select class="in" data-f="every">${[8, 12, 15, 20, 30].map(n => `<option value="${n}"${+c.every === n ? ' selected' : ''}>${n} ث</option>`).join('')}</select></label>
+      <label class="f">الحركة<select class="in" data-f="trans">${[['mix', 'متنوعة'], ['fade', 'تلاشٍ'], ['slide', 'انزلاق'], ['zoom', 'تقريب'], ['wipe', 'مسح']].map(([v, l]) => `<option value="${v}"${c.trans === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
+    <label class="f">صوت الأفلام على هذه الشاشة<input type="range" min="0" max="1" step="0.05" data-f="vol" value="${c.vol}"></label>
+    <details${(c.slots || []).length ? ' open' : ''}><summary style="cursor:pointer;font-size:14px;font-weight:600">برامج حسب الوقت (${(c.slots || []).length})</summary><div style="display:grid;gap:6px;margin-top:8px">
+      ${(c.slots || []).map((x, i) => `<div class="slot" data-slot="${i}"><input class="in num" type="time" data-sl="from" value="${x.from || ''}"><input class="in num" type="time" data-sl="to" value="${x.to || ''}"><select class="in" data-sl="pl">${S.playlists.map(p => `<option value="${p.id}"${x.pl === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select><button class="xbtn" data-slx aria-label="حذف">✕</button></div>`).join('')}
+      ${S.playlists.length ? '<button class="btn sm" data-sladd style="justify-self:start">إضافة وقت</button>' : '<span class="note">أنشئ برنامج عرض أولاً من «البرامج».</span>'}</div></details><label class="f">اسم المدرسة على هذه الشاشة<input class="in" data-f="school" value="${esc(c.school || '')}" placeholder="${esc(S.school)} (الافتراضي)" maxlength="60"></label>
+      <label class="f">الشعار على هذه الشاشة<input class="in" data-f="motto" value="${esc(c.motto || '')}" placeholder="${esc(S.motto || '') || 'الافتراضي'}" maxlength="80"></label></div></details>
+
+    <details class="sopt"><summary>الرابط والتشغيل التلقائي</summary><div class="slk" style="margin-top:10px">
+      <div class="row"><button class="btn sm" data-sc="copylink">نسخ رابط داخل المدرسة</button>${scrBases().ext ? '<button class="btn sm" data-sc="copyext">نسخ رابط خارجي</button>' : ''}</div>
+      <div class="row" style="align-items:center"><div class="sqr" data-qr="${esc(scrLink(s.id, scrBases().ext ? 'ext' : 'in'))}"></div><span class="note">امسح الرمز لفتح هذه الشاشة مباشرة.</span></div>
+      <details class="sopt"><summary>تشغيل كيوسك (ملء الشاشة تلقائياً)</summary><div class="row" style="margin-top:10px">
+        <button class="btn sm" data-sc="kwin">ويندوز</button><button class="btn sm" data-sc="kwinauto">ويندوز + عند بدء التشغيل</button><button class="btn sm" data-sc="klin">لينكس / Raspberry</button><button class="btn sm" data-sc="kand">أندرويد / تلفزيون</button></div>
+        <p class="note">يعمل مع Chrome أو Edge. الملف خاص بهذه الشاشة ويفتح رابطها مباشرة.</p></details></div></details>
+  </div>` }).join('');
+  document.querySelectorAll('.sqr[data-qr]').forEach(e => { if (window.bellQR) e.innerHTML = bellQR(e.dataset.qr) });
+  PREV.forEach(id => { const pv = document.querySelector(`.scr[data-sid="${id}"] [data-prev]`); if (pv) mountPrev(pv, id); else PREV.delete(id) });
+}
+var PREV = new Set();
+function mountPrev(pv, id) { pv.hidden = false; pv.innerHTML = `<iframe src="screen?mirror=${id}" title="معاينة" tabindex="-1"></iframe>`; requestAnimationFrame(() => { const f = pv.querySelector('iframe'); f.style.transform = `scale(${pv.clientWidth / 1600})` }) }
+
+// ===== 3.5: رابط مخصص لكل شاشة وملفات الكيوسك =====
+function scrBases() { const inn = 'http://' + host(), ext = TUN && TUN.url && /^https:/.test(TUN.url) ? TUN.url.replace(/\/+$/, '') : (!LOCAL && !/^(localhost|127\.|192\.168\.|10\.|172\.)/.test(location.hostname) ? location.origin : ''); return { inn, ext } }
+var PAIRN = '';
+function pollPair() { if (LOCAL || !$('pairBox') || !$('scrWrap').offsetParent) return; api('api/pair/list', { headers: hdr(false) }).then(r => r.ok ? r.json() : null).then(j => { if (!j) return; const L = j.pending || [], h = L.map(x => `<div class="li"><span class="t">شاشة جديدة · الرمز <b dir="ltr" style="font-size:22px;letter-spacing:.15em">${esc(x.code)}</b><small>${esc(x.ip)} · منذ ${x.age} ث</small></span><button class="btn sm pri" data-pa="${x.id}">قبول</button><button class="btn sm" data-pr="${x.id}">رفض</button></div>`).join(''); if (h !== PAIRN) { PAIRN = h; $('pairList').innerHTML = h; $('pairBox').style.display = L.length ? '' : 'none' } }).catch(() => { }) }
+setInterval(pollPair, 3000);
+document.addEventListener('click', e => { const a = e.target.closest('[data-pa],[data-pr]'); if (!a) return; const ok = !!a.dataset.pa; post(ok ? 'api/pair/approve' : 'api/pair/reject', { id: a.dataset.pa || a.dataset.pr }).then(r => r.json().then(j => { toast(r.ok ? (ok ? 'تم الربط، تبدأ الشاشة خلال ثوانٍ' : 'رُفض الطلب') : (j.error || 'تعذّر')); PAIRN = ''; pollPair() })) });
+var SKEY = ''; function loadSK() { if (LOCAL || SKEY) return; api('api/info', { headers: hdr(false) }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.screenKey) { SKEY = j.screenKey; renderScreens.key = ''; renderScreens() } }).catch(() => { }) }
+function scrLink(id, w) { const b = scrBases(), ext = w === 'ext' && b.ext; return (ext ? b.ext : b.inn) + '/screen?id=' + id + '&kiosk=1' + (ext && SKEY ? '&k=' + SKEY : '') }
+function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 500) }
+function kioskFile(id, kind, ext) {
+  const url = scrLink(id, ext ? 'ext' : 'in');
+  if (kind === 'win' || kind === 'winauto') {
+    const fl = '--kiosk --user-data-dir="%LOCALAPPDATA%\\BellScreen' + id + '" --no-first-run --no-default-browser-check --autoplay-policy=no-user-gesture-required --disable-session-crashed-bubble --disable-infobars --noerrdialogs --overscroll-history-navigation=0 --disable-features=TranslateUI';
+    const t = ['@echo off', 'chcp 65001 >nul', 'set "URL=' + url + '"', 'set "B="',
+      'for %%P in ("%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe" "%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe" "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe" "%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe") do if exist %%P if not defined B set "B=%%~P"',
+      'if not defined B (echo Chrome or Edge not found. Install Google Chrome first. & pause & exit /b 1)']
+    if (kind === 'winauto') t.push('copy /y "%~f0" "%AppData%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Bell-Screen-' + id + '.bat" >nul')
+    t.push('rem منع نوم الجهاز وانطفاء الشاشة', 'powercfg /change monitor-timeout-ac 0 >nul 2>&1', 'powercfg /change standby-timeout-ac 0 >nul 2>&1', 'powercfg /change hibernate-timeout-ac 0 >nul 2>&1',
+      'rem إن أُغلق المتصفح لأي سبب يُعاد فتحه بعد 5 ثوانٍ', ':loop', 'start "" /wait "%B%" ' + fl + ' "%URL%"', 'timeout /t 5 /nobreak >nul', 'goto loop');
+    return t.join('\r\n') + '\r\n'
+  }
+  if (kind === 'lin') return ['#!/bin/sh', 'URL="' + url + '"', 'B=$(command -v chromium-browser || command -v chromium || command -v google-chrome || command -v google-chrome-stable)', '[ -z "$B" ] && { echo "Chrome/Chromium not found"; exit 1; }',
+    'if [ "$1" = "autostart" ]; then mkdir -p ~/.config/autostart; printf "[Desktop Entry]\\nType=Application\\nName=Bell Screen ' + id + '\\nExec=sh %s\\n" "$(readlink -f "$0")" > ~/.config/autostart/bell-screen-' + id + '.desktop; echo "autostart enabled"; fi',
+    'xset s off -dpms s noblank 2>/dev/null',
+    'while true; do "$B" --kiosk --noerrdialogs --disable-infobars --no-first-run --autoplay-policy=no-user-gesture-required --disable-session-crashed-bubble --user-data-dir="$HOME/.bell-screen-' + id + '" "$URL"; sleep 5; done', ''].join('\n')
+  return ''
+}
+function scrCfg(id) { if (!S.screens[id]) S.screens[id] = SCREEN_DEF(); return S.screens[id] }
+$('scrs').addEventListener('input', e => { const s = e.target.closest('[data-sid]'); if (!s) return; const f = e.target.dataset.f; if (f === 'name' || f === 'vol' || f === 'school' || f === 'motto') { scrCfg(s.dataset.sid)[f] = f === 'vol' ? +e.target.value : e.target.value; save() } });
+$('scrs').addEventListener('change', e => {
+  const s = e.target.closest('[data-sid]'); if (!s) return; const c = scrCfg(s.dataset.sid), f = e.target.dataset.f, k = e.target.dataset.show;
+  const sl = e.target.dataset.sl; if (sl) { const i = +e.target.closest('[data-slot]').dataset.slot; c.slots[i][sl] = e.target.value; save(); return }
+  if (k) { c.show[k] = e.target.checked; e.target.parentElement.classList.toggle('on', e.target.checked) }
+  else if (f && f !== 'name' && f !== 'vol' && f !== 'school' && f !== 'motto') c[f] = f === 'adsEvery' || f === 'every' ? +e.target.value : e.target.value;
+  save();
+});
+$('scrs').addEventListener('click', e => {
+  const s = e.target.closest('[data-sid]'); if (!s) return; const id = s.dataset.sid;
+  const lb = e.target.closest('[data-f="layout"] [data-v]'); if (lb) { scrCfg(id).layout = lb.dataset.v; save(); renderScreens(); return }
+  if (e.target.closest('[data-sladd]')) { const c = scrCfg(id); c.slots = c.slots || []; c.slots.push({ from: '10:10', to: '10:35', pl: S.playlists[0].id }); save(); renderScreens(); return }
+  if (e.target.closest('[data-slx]')) { const c = scrCfg(id); c.slots.splice(+e.target.closest('[data-slot]').dataset.slot, 1); save(); renderScreens(); return }
+  const b = e.target.closest('[data-sc]'); if (!b) return; const a = b.dataset.sc;
+  if (a === 'copylink' || a === 'copyext') { const u = scrLink(id, a === 'copyext' ? 'ext' : 'in'); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('نُسخ رابط الشاشة')).catch(() => { prompt('انسخ الرابط', u) }); return }
+  if (a === 'kwin' || a === 'kwinauto' || a === 'klin') { const ext = !!scrBases().ext && confirm('هل ستعمل هذه الشاشة خارج شبكة المدرسة؟\nموافق = رابط خارجي، إلغاء = رابط داخل المدرسة'); dl(a === 'klin' ? 'bell-screen-' + id + '.sh' : 'Bell-Screen-' + id + '.bat', kioskFile(id, a === 'klin' ? 'lin' : a === 'kwin' ? 'win' : 'winauto', ext)); toast(a === 'klin' ? 'شغّله: sh bell-screen-' + id + '.sh' : 'شغّل الملف على جهاز الشاشة'); return }
+  if (a === 'kand') { const u = scrLink(id, scrBases().ext && confirm('هل ستعمل هذه الشاشة خارج شبكة المدرسة؟') ? 'ext' : 'in'); alert('أندرويد وتلفزيون أندرويد:\n1) ثبّت Fully Kiosk Browser (أو افتح Chrome).\n2) ضع هذا الرابط كصفحة البداية:\n' + u + '\n3) في إعدادات Fully فعّل:\n• Device Management ← Keep Screen On\n• Device Management ← Launch on Boot\n• Advanced ← Restart App after Crash\n• Screensaver: أوقفه\n4) في إعدادات الجهاز نفسه: شاشة التوقف (Daydream/Screensaver) = أبداً، والسكون (Sleep) = أبداً.\n\nالصفحة نفسها تمنع انطفاء الشاشة، وإن نام الجهاز ثم عاد تتحدث وحدها.'); return }
+  if (a === 'mm') { const m = s.querySelector('.more'); m.hidden = !m.hidden; return }
+  if (a === 'show') return openPick(id, null);
+  if (a === 'preview') { const pv = s.querySelector('[data-prev]'); if (!pv) return; if (!pv.hidden) { pv.hidden = true; pv.innerHTML = ''; PREV.delete(id); return } PREV.add(id); mountPrev(pv, id); return }
+  if (a === 'forget') { if (!confirm('حذف هذه الشاشة من القائمة؟ إن كانت متصلة ستعود «شاشة جديدة».')) return; delete S.screens[id]; save(); if (!LOCAL) post('api/screens/forget?id=' + id); SCR = SCR.filter(x => x.id !== id || x.online); renderScreens(); return }
+  cmdSay(id, a, { identify: 'يظهر الرمز على الشاشة', clear: 'عادت للعرض المعتاد', reload: 'تُحدَّث الشاشة', unmute: 'طُلب تفعيل الصوت' }[a]);
+});
+$('skRenew').onclick = () => { if (LOCAL) return toast('متاح من البرنامج فقط'); if (!confirm('سيتوقف عرض الشاشات الخارجية حتى تنسخ لها الروابط الجديدة. متابعة؟')) return; post('api/screenkey/renew').then(r => r.json()).then(j => { SKEY = j.screenKey || ''; renderScreens.key = ''; renderScreens(); toast('جُدّد المفتاح، انسخ روابط الشاشات الخارجية من جديد') }).catch(() => toast('تعذّر التجديد')) };
+$('allIdent').onclick = () => cmdSay('all', 'identify', 'تظهر الرموز على الشاشات');
+$('allShow').onclick = () => openPick('all', null);
+
+// نافذة «اعرض الآن»
+var PK = { to: 'all', item: '' };
+function itemTitle(m) { return m.type === 'honor' ? (m.title || 'لوحة الشرف') + (m.name ? ': ' + m.name : '') : m.title || (m.text || '').split('\n')[0] || CTYPES[m.type].l }
+function openPick(to, item) {
+  PK = { to: to || 'all', item: item || '' };
+  const L = screensList().filter(s => s.online || s.cf);
+  $('pkTo').innerHTML = `<button class="chip${PK.to === 'all' ? ' on' : ''}" data-to="all">كل الشاشات</button>` + L.map(s => `<button class="chip${PK.to === s.id ? ' on' : ''}" data-to="${s.id}"><span class="dot${s.online ? ' on' : ''}"></span>${esc(s.name || 'شاشة ' + s.id)}</button>`).join('');
+  const items = S.content.filter(m => m.type !== 'tip' || m.text);
+  const auto = Object.entries(AUTO).filter(([k]) => ['@now', '@welcome', '@schedule', '@value', '@events', '@cal', '@guide', '@tip', '@weather'].includes(k)).map(([k, l]) => `<button data-it="${k}" aria-pressed="${PK.item === k}"><span class="tag">شريحة جاهزة</span>${esc(l)}</button>`).join('');
+  $('pkItem').innerHTML = auto + items.map(m => `<button data-it="${m.id}" aria-pressed="${PK.item === m.id}"><span class="tag">${CTYPES[m.type].l}</span>${esc(itemTitle(m))}</button>`).join('') || '<p class="note">لا محتوى بعد. أضفه من تبويب «المحتوى».</p>';
+  $('pkDlg').hidden = false;
+}
+$('pkTo').onclick = e => { const b = e.target.closest('[data-to]'); if (!b) return; PK.to = b.dataset.to; $('pkTo').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)) };
+$('pkItem').onclick = e => { const b = e.target.closest('[data-it]'); if (!b) return; PK.item = b.dataset.it; $('pkItem').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)) };
+$('pkX').onclick = () => $('pkDlg').hidden = true;
+$('pkDlg').onclick = e => { if (e.target.id === 'pkDlg') $('pkDlg').hidden = true };
+$('pkGo').onclick = () => { if (!PK.item) return toast('اختر ما تريد عرضه'); const m = S.content.find(x => x.id === PK.item); if (m && !m.on) { m.on = true; save() } cmd(PK.to, 'show', PK.item, +$('pkSecs').value).then(j => { if (!j) return; $('pkDlg').hidden = true; if (j.targets === 0) return toast('لا توجد شاشة متصلة الآن، لم يصل الأمر'); if (PK.to !== 'all' && j.seq) { toast('أُرسل… بانتظار تأكيد الشاشة'); return waitAck(PK.to, j.seq, 'العرض بدأ') } toast('يُعرض الآن' + (j.targets > 1 ? ' على ' + j.targets + ' شاشات' : '')) }) };
+
+// ===== المحتوى =====
+var CFILT = [['all', 'الكل'], ['ad', 'الإعلانات'], ['ach', 'الإنجازات'], ['honor', 'لوحة الشرف'], ['event', 'الأحداث'], ['guide', 'التعليمات'], ['value', 'رسالة اليوم'], ['tip', 'نصائحي']];
+function scrNames(m) { if (m.screens === 'all' || !Array.isArray(m.screens)) return 'كل الشاشات'; const n = m.screens.map(id => (S.screens[id] && S.screens[id].name) || id); return n.length ? n.join('، ') : 'لا شاشة' }
+function sched(m) { const p = []; if (m.from || m.to) p.push((m.from ? F.gs.format(dOf(m.from)) : '…') + ' – ' + (m.to ? F.gs.format(dOf(m.to)) : '…')); if (m.days && m.days.length) p.push(m.days.map(d => DAYS[d].replace('ال', '')).join('، ')); if (m.tFrom || m.tTo) p.push((m.tFrom || '…') + '–' + (m.tTo || '…')); return p.join(' · ') }
+function renderContent() {
+  $('cFilter').innerHTML = CFILT.map(([k, l]) => `<button data-cf="${k}" aria-pressed="${CF === k}">${l}</button>`).join('');
+  const L = S.content.filter(m => !m.urgent && CTYPES[m.type] && (CF === 'all' || CTYPES[m.type].g === CF)).sort((a, b) => !!b.pending - !!a.pending);
+  $('cCount').textContent = S.content.filter(m => !m.urgent).length + ' عنصر';
+  $('items').innerHTML = L.map(m => {
+    const u = mediaURL(m.src || m.img), t = CTYPES[m.type];
+    const th = m.type === 'video' ? `<video src="${esc(u)}#t=1" muted preload="metadata"></video>` : '';
+    const bg = m.type === 'image' || ((m.type === 'ach' || m.type === 'honor') && u) ? `background-image:url(&quot;${esc(u)}&quot;)` : `background:${m.color || ({ ach: '#B45309', honor: '#A16207', event: '#6D28D9', guide: '#BE123C', value: '#047857', tip: '#0369A1', text: '#0E7490' })[m.type] || '#0B1220'}`;
+    return `<div class="it${m.pending ? ' pend' : m.on ? '' : ' dis'}" data-id="${m.id}"><div class="th" style="${bg}">${th}<span class="ty">${t.l}${m.type === 'value' ? ' · ' + VKINDS[m.kind || 'value'] : ''}</span>${m.type !== 'image' && m.type !== 'video' && !((m.type === 'ach' || m.type === 'honor') && u) ? esc(itemTitle(m)).slice(0, 80) : ''}</div>
+      <div class="bd"><b>${esc(itemTitle(m))}</b><small>${m.who ? 'من: ' + esc(m.who) + ' · ' : ''}${esc(scrNames(m))}${sched(m) ? ' · ' + esc(sched(m)) : ''}${m.type === 'event' && m.date ? ' · ' + F.g.format(dOf(m.date)) : ''}</small></div>
+      <div class="ft">${m.pending ? `<span class="tag wait">بانتظار موافقتك</span><button class="btn sm pri" data-ap>موافقة</button><button class="btn sm" data-rj>رفض</button>` : `<label class="tg"><input type="checkbox" data-on${m.on ? ' checked' : ''}><i></i>${m.on ? 'يُعرض' : 'متوقف'}</label><button class="btn sm" data-ed>تعديل</button><button class="btn sm" data-now>اعرض الآن</button>`}</div></div>`
+  }).join('') || '<p class="note">لا شيء هنا بعد.</p>';
+  const off = new Set(S.tipsOff); $('tipsN').textContent = (TIPS.length - off.size) + ' من ' + TIPS.length + ' مفعّلة';
+  if ($('tipsBox').open) $('tips').innerHTML = Object.entries(TIP_CAT).map(([k, c]) => `<b style="color:${c.c};font-size:13px;margin-top:6px">${c.l}</b>` + TIPS.filter(t => t.cat === k).map(t => `<label class="tipi"><input type="checkbox" data-tip="${t.id}"${off.has(t.id) ? '' : ' checked'}><span>${esc(t.text)}</span></label>`).join('')).join('');
+}
+$('tipsBox').ontoggle = renderContent;
+$('tips').onchange = e => { const id = e.target.dataset.tip; if (!id) return; const o = new Set(S.tipsOff); e.target.checked ? o.delete(id) : o.add(id); S.tipsOff = [...o]; save(); $('tipsN').textContent = (TIPS.length - o.size) + ' من ' + TIPS.length + ' مفعّلة' };
+$('cFilter').onclick = e => { const b = e.target.closest('[data-cf]'); if (b) { CF = b.dataset.cf; renderContent() } };
+$('items').addEventListener('change', e => { if (!e.target.hasAttribute('data-on')) return; const m = S.content.find(x => x.id === e.target.closest('[data-id]').dataset.id); m.on = e.target.checked; save(); renderContent() });
+$('items').addEventListener('click', e => { const c = e.target.closest('[data-id]'); if (!c) return; if (e.target.closest('[data-ed]')) openEditor(c.dataset.id); if (e.target.closest('[data-now]')) openPick('all', c.dataset.id);
+  const m = S.content.find(x => x.id === c.dataset.id); if (!m) return;
+  if (e.target.closest('[data-ap]')) { m.on = true; delete m.pending; save(); render(); toast('ظهر المنشور على الشاشات') }
+  if (e.target.closest('[data-rj]')) undoable('رُفض المنشور وحُذف', () => { S.content = S.content.filter(x => x.id !== m.id) }) });
+$('addBtns').onclick = e => { const b = e.target.closest('[data-add]'); if (!b) return; const t = b.dataset.add, m = newItem(t); S.content.unshift(m); save(); CF = 'all'; renderContent(); openEditor(m.id, true) };
+function newItem(type, o) { return Object.assign({ id: 'c' + uid(), type, title: '', text: '', on: true, days: [], from: '', to: '', tFrom: '', tTo: '', screens: 'all', dur: 0 }, type === 'text' ? { color: '#38BDF8', dur: 15 } : {}, type === 'value' ? { kind: 'value' } : {}, type === 'tip' ? { cat: 'study' } : {}, type === 'event' ? { date: ymd(getNow()) } : {}, type === 'honor' ? { title: 'الفصل المثالي', name: '', to: ymd(new Date(getNow().getTime() + 6 * 864e5)) } : {}, o || {}) }
+// رفع صور وأفلام
+var drop = $('drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over') }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over') }));
+drop.addEventListener('drop', e => addFiles([...e.dataTransfer.files]));
+$('files').onchange = e => { addFiles([...e.target.files]); e.target.value = '' };
+async function addFiles(files) {
+  for (const f0 of files) {
+    const vid = /^video\//.test(f0.type), img = /^image\//.test(f0.type); if (!vid && !img) { toast('نوع غير مدعوم: ' + f0.name); continue }
+    const row = document.createElement('div'); row.className = 'upi'; row.innerHTML = `<span>${esc(f0.name)} <small class="note"></small></span><div class="bar"><i></i></div>`; $('ups').prepend(row);
+    const bar = row.querySelector('i'), lb = row.querySelector('small');
+    try {
+      const f = img ? await shrink(f0) : f0;
+      lb.textContent = (f.size / 1048576).toFixed(1) + ' ميغابايت';
+      const src = await upload(f, p => { bar.style.width = (p * 100) + '%' });
+      bar.style.width = '100%'; lb.textContent = 'تم';
+      const m = newItem(vid ? 'video' : 'image', { src, title: f0.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 60), dur: img ? 12 : 0 });
+      S.content.unshift(m); save(); CF = 'all'; renderContent();
+      setTimeout(() => row.remove(), 4000);
+    } catch (err) { lb.textContent = LOCAL ? 'في المعاينة: الملفات حتى 6 ميغابايت فقط' : 'تعذّر الرفع'; bar.style.background = 'var(--red)' }
+  }
+}
+// محرّر العنصر
+function openEditor(id, isNew) {
+  const m = S.content.find(x => x.id === id); if (!m) return; EDIT = id;
+  const t = m.type, scrL = screensList(), sel = m.screens === 'all' ? null : new Set(m.screens || []);
+  const f = (k, l, extra) => `<label class="f">${l}<input class="in" data-k="${k}" value="${esc(m[k] || '')}" ${extra || ''}></label>`;
+  let h = `<h3>${isNew ? 'إضافة ' : 'تعديل '}${CTYPES[t].l}<button class="xbtn" data-x aria-label="إغلاق">✕</button></h3>`;
+  if (t === 'image' || t === 'video') h += `<div style="border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9">${t === 'image' ? `<img src="${esc(mediaURL(m.src))}" style="width:100%;height:100%;object-fit:contain">` : `<video src="${esc(mediaURL(m.src))}" controls style="width:100%;height:100%"></video>`}</div>`;
+  if (t === 'value') h += `<div class="seg" data-seg="kind">${Object.entries(VKINDS).map(([k, l]) => `<button data-v="${k}" aria-pressed="${(m.kind || 'value') === k}">${l}</button>`).join('')}</div>`;
+  if (t === 'tip') h += `<label class="f">الفئة<select class="in" data-k="cat">${Object.entries(TIP_CAT).map(([k, c]) => `<option value="${k}"${m.cat === k ? ' selected' : ''}>${c.l}</option>`).join('')}</select></label>`;
+  if (t === 'honor') h += `<label class="f">الفئة<input class="in" data-k="title" value="${esc(m.title)}" list="honorCats" maxlength="40"></label><datalist id="honorCats"><option>الفصل المثالي</option><option>طالب الأسبوع</option><option>الأكثر انضباطاً</option><option>الفصل الأنظف</option><option>المبادر</option><option>المعلم المتميز</option></datalist>` + f('name', 'الاسم أو الفصل', 'maxlength="50" placeholder="مثل: 2/3، أو اسم الطالب بموافقة وليّ أمره"');
+  else if (t !== 'tip') h += f('title', t === 'image' || t === 'video' ? 'عنوان يظهر أسفل العرض (اختياري)' : 'العنوان', 'maxlength="90"');
+  if (t !== 'image' && t !== 'video') h += `<label class="f">${t === 'guide' || t === 'text' ? 'النص (كل سطر نقطة)' : t === 'tip' ? 'النصيحة' : t === 'honor' ? 'سبب التكريم' : 'التفاصيل'}<textarea class="in" data-k="text" maxlength="500">${esc(m.text)}</textarea></label>`;
+  if (t === 'ach' || t === 'honor') h += `<div class="row"><label class="btn sm">${m.img ? 'تغيير الصورة' : 'إضافة صورة'}<input type="file" accept="image/*" data-img hidden></label>${m.img ? '<button class="btn sm red" data-noimg>بلا صورة</button>' : ''}${t === 'ach' ? f('date', 'التاريخ', 'type="date"') : ''}</div>`;
+  if (t === 'event') h += f('date', 'تاريخ الحدث', 'type="date"');
+  if (t === 'text') h += `<label class="f">اللون<input type="color" class="in" data-k="color" value="${m.color || '#38BDF8'}" style="padding:2px;height:40px"></label>`;
+  if (t === 'image' || t === 'text' || t === 'video') h += `<div class="row"><label class="f">مدة العرض بالثواني${t === 'video' ? ' (0 = الفيلم كاملاً)' : ''}<input class="in" type="number" min="0" max="900" data-k="dur" value="${m.dur || 0}"></label>${t === 'video' ? `<label class="tg"><input type="checkbox" data-k="mute"${m.mute ? ' checked' : ''}><i></i>بلا صوت</label>` : ''}</div>`;
+  if (t === 'image' || t === 'video') h += `<label class="f">مقاس العرض على الشاشة<select class="in" data-k="fit">${[['contain', 'كاملة بلا قص (الأنسب)'], ['cover', 'تملأ الشاشة مع قص الأطراف'], ['fill', 'تمديد لملء الشاشة']].map(([v, l]) => `<option value="${v}"${(m.fit || 'contain') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
+  h += `<span class="note">يظهر على</span><div class="chips" data-scr><label class="chip${sel ? '' : ' on'}"><input type="checkbox" data-all${sel ? '' : ' checked'}>كل الشاشات</label>${scrL.map(s => `<label class="chip${sel && sel.has(s.id) ? ' on' : ''}"><input type="checkbox" data-sid="${s.id}"${sel && sel.has(s.id) ? ' checked' : ''}>${esc(s.name || 'شاشة ' + s.id)}</label>`).join('')}</div>`;
+  if (t !== 'tip') h += `<details${m.from || m.to || m.tFrom || m.tTo || (m.days && m.days.length) ? ' open' : ''}><summary style="cursor:pointer;font-size:14px;font-weight:600">جدولة العرض (اختياري)</summary><div style="display:grid;gap:10px;margin-top:10px">
+    <div class="row">${f('from', 'من تاريخ', 'type="date"')}${f('to', 'إلى تاريخ', 'type="date"')}</div><div class="row">${f('tFrom', 'من الساعة', 'type="time"')}${f('tTo', 'إلى الساعة', 'type="time"')}</div>
+    <div class="chips" data-days>${[0, 1, 2, 3, 4, 5, 6].map(i => `<label class="chip${(m.days || []).includes(i) ? ' on' : ''}"><input type="checkbox" data-day="${i}"${(m.days || []).includes(i) ? ' checked' : ''}>${DAYS[i]}</label>`).join('')}</div><span class="note">بلا أيام محددة: كل الأيام.</span></div></details>`;
+  h += `<div class="row"><button class="btn red" data-delit>حذف</button><button class="btn" data-shownow>اعرض الآن</button><button class="btn pri" data-x>تم</button></div>`;
+  $('edBox').innerHTML = h; $('edDlg').hidden = false;
+  if (isNew) setTimeout(() => { const x = $('edBox').querySelector('[data-k="title"],[data-k="text"]'); x && x.focus() }, 50);
+}
+function edItem() { return S.content.find(x => x.id === EDIT) }
+$('edBox').addEventListener('input', e => { const m = edItem(), k = e.target.dataset.k; if (!m || !k || e.target.type === 'checkbox') return; m[k] = k === 'dur' ? Math.max(0, +e.target.value || 0) : e.target.value; save() });
+$('edBox').addEventListener('change', async e => {
+  const m = edItem(), t = e.target; if (!m) return;
+  if (t.dataset.k === 'mute') { m.mute = t.checked; save() }
+  if (t.dataset.k === 'cat') { m.cat = t.value; save() }
+  if (t.hasAttribute('data-all') || t.dataset.sid) {
+    const box = t.closest('[data-scr]');
+    if (t.hasAttribute('data-all')) { if (t.checked) { m.screens = 'all'; box.querySelectorAll('[data-sid]').forEach(x => { x.checked = false; x.parentElement.classList.remove('on') }) } else { t.checked = true; return } }
+    else { const ids = [...box.querySelectorAll('[data-sid]:checked')].map(x => x.dataset.sid); m.screens = ids.length ? ids : 'all'; const al = box.querySelector('[data-all]'); al.checked = !ids.length; al.parentElement.classList.toggle('on', !ids.length) }
+    t.parentElement.classList.toggle('on', t.checked); save();
+  }
+  if (t.dataset.day) { m.days = [...t.closest('[data-days]').querySelectorAll('[data-day]:checked')].map(x => +x.dataset.day); t.parentElement.classList.toggle('on', t.checked); save() }
+  if (t.hasAttribute('data-img')) { const f = t.files[0]; if (!f) return; try { m.img = await upload(await shrink(f, 1600)); save(); openEditor(m.id) } catch (err) { toast('تعذّر رفع الصورة') } }
+});
+$('edBox').addEventListener('click', e => {
+  const m = edItem(); if (!m) return;
+  const sb = e.target.closest('[data-seg] [data-v]'); if (sb) { m.kind = sb.dataset.v; save(); sb.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === sb)) }
+  if (e.target.closest('[data-noimg]')) { m.img = ''; save(); openEditor(m.id) }
+  if (e.target.closest('[data-delit]')) { closeEd(); undoable('حُذف «' + itemTitle(m) + '»', () => { S.content = S.content.filter(x => x !== m) }) }
+  if (e.target.closest('[data-shownow]')) { closeEd(); openPick('all', m.id) }
+  if (e.target.closest('[data-x]')) closeEd();
+});
+function closeEd() { $('edDlg').hidden = true; EDIT = ''; if (PLED) { PLED = ''; renderPls(); renderOcc(); return } renderContent() }
+$('edDlg').onclick = e => { if (e.target.id === 'edDlg') closeEd() };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('edDlg').hidden) closeEd(); $('pkDlg').hidden = true } });
+
+// ===== الإعدادات =====
+
+// ===== 3.6: إعداد شريحة المرور =====
+function renderNowCfg() {
+  const n = S.now || (S.now = { area: 'البساتين', key: '', spots: NOW_SPOTS.map(x => Object.assign({}, x)) }); if (!$('nwArea')) return;
+  const k = el => document.activeElement === el;
+  if (!k($('nwArea'))) $('nwArea').value = n.area || ''; if (!k($('nwKey'))) $('nwKey').value = n.key || '';
+  if (!$('nwSpots').contains(document.activeElement)) $('nwSpots').innerHTML = n.spots.map((x, i) => `<div class="row" data-sp="${i}" style="align-items:center"><input class="in" data-sf="n" value="${esc(x.n)}" maxlength="40" style="flex:1" aria-label="اسم الطريق"><input class="in" data-sf="ll" dir="ltr" value="${esc(x.lat + ', ' + x.lng)}" style="flex:1.2" aria-label="الإحداثيات"><select class="in" data-sf="z" aria-label="التقريب">${[13, 14, 15, 16, 17].map(z => `<option value="${z}"${+x.z === z ? ' selected' : ''}>تقريب ${z}</option>`).join('')}</select></div>`).join('');
+}
+$('nwArea').oninput = e => { S.now.area = e.target.value; save() };
+$('nwKey').oninput = e => { S.now.key = e.target.value.trim(); save() };
+$('nwSpots').addEventListener('input', e => { const r = e.target.closest('[data-sp]'); if (!r) return; const sp = S.now.spots[+r.dataset.sp], f = e.target.dataset.sf;
+  if (f === 'n') sp.n = e.target.value; else if (f === 'z') sp.z = +e.target.value; else if (f === 'll') { const m = e.target.value.match(/(-?\d+(?:\.\d+)?)\s*[,،\s]\s*(-?\d+(?:\.\d+)?)/); if (!m) return; sp.lat = +m[1]; sp.lng = +m[2] } save() });
+function renderMore() {
+  renderNowCfg();
+  const a = document.activeElement, keep = el => a === el;
+  renderThemes(); if (!keep($('sSchool'))) $('sSchool').value = S.school; if (!keep($('sWel'))) $('sWel').value = S.welTitle; if (!keep($('sMotto'))) $('sMotto').value = S.motto || '';
+  $('bgDim').value = S.bg.dim || 0.65; $('bgDel').disabled = !S.bg.img;
+  $('vol').value = S.volume; $('tstSnd').innerHTML = sndOpts($('tstSnd').value || 'tone:classic').replace('<option value="">بدون</option>', '');
+  $('snds').innerHTML = S.sounds.map(s => `<div class="li" data-sd="${s.id}"><span class="t">${esc(s.name)}</span><button class="btn sm" data-play>تشغيل</button><button class="xbtn" data-rm aria-label="حذف">✕</button></div>`).join('') || '<p class="note">لم تُرفع ملفات صوتية. حزمة أصوات المدرسة والنغمات متاحة دائماً.</p>';
+  const T = S.trans; $('trOn').checked = !!T.on; $('trMin').value = T.min; $('trPre').value = T.pre; $('trSnd').innerHTML = sndOpts(T.snd);
+  const lu = 'http://' + host() + '/'; $('lAdmin').textContent = lu; if ($('lQR').dataset.u !== lu && window.bellQR) { $('lQR').dataset.u = lu; $('lQR').innerHTML = bellQR(lu) }
+  $('sigOn').checked = S.sig !== false; $('flOn').checked = S.flash.on !== false; $('flAl').checked = S.flash.alarm !== false; $('ver').innerHTML = 'الإصدار ' + esc((BOOT && BOOT.app) || '2.2') + '<br>برمجة وتطوير: عبدالعزيز المستادي'; $('about').textContent = 'الجرس المدرسي ' + ((BOOT && BOOT.app) || '2.0') + ' — جرس خفيف بمدير شاشات. البيانات محفوظة في جهاز الجرس، ونسخة احتياطية يومية لآخر 30 يوماً. برمجة وتطوير: عبدالعزيز المستادي.';
+  renderTunnel(); loadLog(); renderNotify(); renderPrayerHeat(); renderWx();
+}
+function renderThemes() { const t = S.theme || 'aez2'; $('themeSeg').innerHTML = THEMES.map(([k, n]) => `<button data-th="${k}" aria-pressed="${k === t}">${n}</button>`).join(''); $('themeNote').textContent = (THEMES.find(x => x[0] === t) || [])[2] || '' }
+$('themeSeg').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (!b) return; S.theme = b.dataset.th; save(); renderThemes() });
+$('sSchool').oninput = e => { S.school = e.target.value; save(); $('rSchool').textContent = S.school };
+$('sWel').oninput = e => { S.welTitle = e.target.value; save() };
+$('sMotto').oninput = e => { S.motto = e.target.value; save() };
+$('bgFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { S.bg.img = await upload(await shrink(f, 1920)); save(); renderMore(); toast('أُضيفت الصورة للشاشات') } catch (x) { toast('تعذّر رفع الصورة') } };
+$('bgDel').onclick = () => { S.bg.img = ''; save(); renderMore() };
+$('bgDim').oninput = e => { S.bg.dim = +e.target.value; save() };
+$('vol').onchange = e => { S.volume = +e.target.value; save() };
+$('tstPlay').onclick = () => sndPost('api/play', { id: $('tstSnd').value, label: 'تجربة' }).then(r => r && r.ok && toast('يُشغَّل على السماعات'));
+$('sndFile').onchange = async e => { for (const f of [...e.target.files]) { try { const id = await upload(f); S.sounds.push({ id, name: f.name.replace(/\.[^.]+$/, '') }); save(); renderMore(); toast('رُفع ' + f.name) } catch (x) { toast('تعذّر رفع ' + f.name) } } e.target.value = '' };
+$('snds').onclick = e => { const r = e.target.closest('[data-sd]'); if (!r) return; if (e.target.closest('[data-play]')) sndPost('api/play', { id: r.dataset.sd, label: 'تجربة' }); if (e.target.closest('[data-rm]')) undoable('حُذف الصوت', () => { S.sounds = S.sounds.filter(s => s.id !== r.dataset.sd) }) };
+$('trOn').onchange = e => { S.trans.on = e.target.checked; save() };
+$('trMin').onchange = e => { S.trans.min = Math.max(0, Math.min(10, +e.target.value || 0)); save() };
+$('trPre').onchange = e => { S.trans.pre = Math.max(0, Math.min(10, +e.target.value || 0)); save() };
+$('trSnd').onchange = e => { S.trans.snd = e.target.value; save() };
+// النفق
+function loadTunnel() { if (LOCAL) return; api('api/tunnel', { headers: hdr(false) }).then(r => r.ok ? r.json() : null).then(j => { if (j) { TUN = j; renderTunnel() } }).catch(() => { }) }
+function renderTunnel() {
+  const T = TUN || { mode: 'off', state: 'off' };
+  document.querySelectorAll('#tMode [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === T.mode));
+  $('tNote').textContent = { off: 'التحكم من شبكة المدرسة فقط.', quick: 'رابط مجاني يعمل فوراً، لكنه يتغيّر إذا أُعيد تشغيل جهاز الجرس، ويصلك الجديد على الإشعارات.', relay: 'رابط لا يتغيّر عبر استضافة المدرسة في Railway. يُضبط مرة واحدة ثم يعمل وحده.', token: 'رابط لا يتغيّر عبر نطاق المدرسة في Cloudflare. أنشئ نفقاً من Networking ← Tunnels يوجّه إلى http://localhost:' + ((BOOT && BOOT.port) || 8080) + '، والصق أمر التثبيت والرابط هنا.' }[T.mode];
+  $('tRel').hidden = T.mode !== 'relay'; if (T.mode === 'relay' && !$('tRel').dataset.init) { $('tRel').dataset.init = 1; $('tRel').open = !(T.hasKey && T.relay) } if (T.mode === 'relay' && document.activeElement !== $('rURL')) $('rURL').value = T.relay || '';
+  $('rKey').placeholder = T.hasKey ? '✓ محفوظ — «توليد» لتغييره' : 'اضغط «توليد» ثم انسخه إلى Railway';
+  $('tTok').hidden = T.mode !== 'token'; if (T.mode === 'token' && document.activeElement !== $('tURL')) $('tURL').value = T.fixedURL || '';
+  $('tToken').placeholder = T.hasToken ? 'الرمز محفوظ — الصق رمزاً جديداً لتغييره' : 'الصق الرمز أو أمر التثبيت كاملاً';
+  const on = T.state === 'on' && T.url; $('tOn').hidden = !on;
+  if (on) { $('tLink').textContent = T.url; if ($('tQR').dataset.u !== T.url) { $('tQR').dataset.u = T.url; $('tQR').innerHTML = bellQR(T.url) } }
+  $('tState').textContent = LOCAL ? 'متاح من البرنامج فقط.' : { off: '', starting: 'جارٍ فتح النفق…', downloading: 'تنزيل أداة النفق لأول مرة (نحو 20 ميغابايت)…', on: on ? '' : 'يعمل', error: T.msg || 'تعذّر تشغيل الرابط الخارجي' }[T.state]
+    .replace('جارٍ فتح النفق…', T.mode === 'relay' ? 'جارٍ الاتصال بالوسيط…' : 'جارٍ فتح النفق…') || T.msg || '';
+}
+function putTunnel(body) { if (LOCAL) return toast('متاح من البرنامج فقط'); api('api/tunnel', { method: 'PUT', headers: hdr(true), body: JSON.stringify(body) }).then(r => r.json().then(j => { if (!r.ok) return toast(j.error || 'تعذّر'); TUN = j; renderTunnel() })) }
+$('tMode').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const m = b.dataset.m; if (m === 'token' || m === 'relay') { TUN = Object.assign({}, TUN, { mode: m }); renderTunnel(); if (m === 'token' ? !(TUN && TUN.hasToken) : !(TUN && TUN.hasKey && TUN.relay)) return } putTunnel({ mode: m }) };
+$('rGen').onclick = () => { const a = new Uint8Array(18); crypto.getRandomValues(a); $('rKey').value = btoa(String.fromCharCode(...a)).replace(/[+/=]/g, c => ({ '+': 'x', '/': 'y', '=': '' })[c]); $('rKey').select() };
+$('rCopy').onclick = () => { const v = $('rKey').value.trim(); if (!v) return toast(TUN && TUN.hasKey ? 'المفتاح المحفوظ لا يُعرض؛ ولّد مفتاحاً جديداً إن أردت' : 'ولّد مفتاحاً أولاً'); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('نُسخ المفتاح'), () => { $('rKey').select(); document.execCommand('copy'); toast('نُسخ المفتاح') }) };
+$('rSave').onclick = () => { const k = $('rKey').value.trim(), u = $('rURL').value.trim(); if (!u) return toast('اكتب رابط الوسيط'); if (k && k.length < 16) return toast('المفتاح قصير: 16 حرفاً على الأقل'); if (!k && !(TUN && TUN.hasKey)) return toast('ولّد مفتاحاً وضعه في Railway أولاً'); putTunnel(Object.assign({ mode: 'relay', relay: u }, k ? { key: k } : {})); $('rKey').value = '' };
+$('tCf').onclick = () => { TUN = Object.assign({}, TUN, { mode: 'token' }); renderTunnel(); if (TUN.hasToken) putTunnel({ mode: 'token' }) };
+$('tSave').onclick = () => { const v = $('tToken').value.trim(); putTunnel(Object.assign({ mode: 'token', url: $('tURL').value }, v ? { token: v } : {})); $('tToken').value = '' };
+function loadLog() { if (LOCAL) return; fetch('api/log').then(r => r.json()).then(L => { $('log').innerHTML = (L || []).slice(0, 40).map(x => `<div class="li"><span class="num">${new Date(x.at).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' })}</span><span class="t">${esc(x.text)}</span></div>`).join('') || '<p class="note">لا شيء بعد.</p>' }).catch(() => { }) }
+function loadPin() { if (LOCAL || !BOOT.local) { $('pinNote').textContent = 'رمز الدخول يظهر على جهاز الجرس فقط.'; return } fetch('api/info').then(r => r.json()).then(j => { $('pinNote').innerHTML = 'رمز الدخول للتعديل من الجوال: <b class="num" style="font-size:18px;letter-spacing:.15em">' + esc(j.pin || '') + '</b><span class="row" style="gap:6px;margin-top:6px"><input class="in" id="pinNew" inputmode="numeric" maxlength="6" placeholder="رمز ثابت جديد (6 أرقام)" style="max-width:200px;direction:ltr"><button class="btn sm" id="pinSet">حفظ</button><span id="pinMsg"></span></span>';
+    $('pinSet').onclick = () => { const v = $('pinNew').value.trim(); fetch('api/pin-set', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: v }) }).then(r => r.json().then(x => { $('pinMsg').textContent = r.ok ? 'تم الحفظ' : (x.error || 'تعذّر'); if (r.ok) { PIN = v; try { localStorage.setItem('bellPin', v) } catch (e) { } loadPin() } })).catch(() => $('pinMsg').textContent = 'تعذّر الاتصال') } }).catch(() => { }) }
+
+
+// ===== 2.1: الطقس والظهر والحر =====
+function chipsNow() {
+  const d = getNow(), st = status(d), L = [];
+  if (S.prayer.on && !st.off) L.push(`<span class="tag">🕌 الظهر ${hm(dhuhrSec(d))}</span>`);
+  if (WEATHER && WEATHER.src) L.push(`<span class="wxc">${wxIcon(WEATHER.code, WEATHER.cond, wxNight())} ${heatActive() ? 'وضع الحر · ' : ''}${Math.round(WEATHER.temp)}° · العظمى ${Math.round(WEATHER.max)}°</span>`);
+  wxAlerts(d).forEach(a => L.push(`<span class="tag" style="background:${WXL[a.level].c};color:#fff">⚠ ${esc(WXL[a.level].l)}: ${esc(a.event)} ${esc(wxSpan(a, d))}</span>`));
+  const ex = examSoon(d); if (ex) L.push(`<span class="tag">📝 ${esc(ex.title)}: ${ex.days ? 'بعد ' + ex.days + ' يوم' : 'اليوم'}</span>`);
+  const O = occasionLive(d); if (O) L.push(`<span class="tag" style="background:#FEF3C7;color:#92400E">✨ ${esc(O.title || 'مناسبة')}</span>`);
+  const h = L.join(''); if ($('nChips').innerHTML !== h) $('nChips').innerHTML = h;
+}
+// ===== تدريب الإخلاء =====
+var DRILLS = [];
+function loadDrills() { if (LOCAL) return; fetch('api/drills').then(r => r.json()).then(l => { DRILLS = l || []; renderDrill() }).catch(() => { }) }
+var mmss = ms => dur(Math.max(0, ms / 1000));
+function renderDrill() {
+  const e = EMG, box = $('drillBox');
+  let h;
+  if (e) {
+    const el = Date.now() + SRV_OFF - e.startedAt;
+    h = `<div class="li" style="background:${e.drill ? '#FEF3C7' : '#FEE2E2'}"><span class="t"><b>${e.drill ? 'تدريب ' : ''}${e.type === 'shelter' ? 'الاحتماء' : 'الإخلاء'} جارٍ</b><small>منذ ${mmss(el)}${e.markedAt ? ' · اكتمل الإخلاء في ' + mmss(e.markedAt - e.startedAt) : ''}</small></span>${e.markedAt ? '' : '<button class="btn sm pri" id="drMark">اكتمل الإخلاء ✓</button>'}</div><p class="note" style="margin-top:6px">اضغط «اكتمل الإخلاء» حين يصل الجميع إلى نقطة التجمع، ثم أنهِ الإنذار من زر «إنهاء الطوارئ».</p>`;
+  } else h = `<button class="btn" id="drStart" style="width:100%">ابدأ تدريب إخلاء</button><p class="note" style="margin-top:6px">تعمل الصفارة وتظهر الشاشات بعبارة «تدريب»، ويُحسب الزمن حتى تضغط «اكتمل الإخلاء».</p>`;
+  if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h }
+  const dh = DRILLS.slice(0, 6).map(r => `<div class="li dr"><span class="t">${r.drill ? 'تدريب' : 'طوارئ'} ${r.type === 'shelter' ? 'احتماء' : 'إخلاء'}<small>${new Date(r.start).toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long' })} · ${new Date(r.start).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' })}</small></span><b class="num">${r.marked ? mmss(r.marked - r.start) : '—'}</b></div>`).join('') || '<p class="note">لا تدريبات مسجّلة بعد.</p>';
+  if ($('drills').dataset.h !== dh) { $('drills').dataset.h = dh; $('drills').innerHTML = dh }
+}
+$('drillBox').addEventListener('click', e => {
+  if (e.target.id === 'drStart') { if (!confirm('بدء تدريب إخلاء الآن؟ ستعمل الصفارة في المدرسة.')) return; if (LOCAL) return toast('متاح من البرنامج فقط'); post('api/emergency/evacuation', { by: 'لوحة التحكم', drill: true }) }
+  if (e.target.id === 'drMark') post('api/emergency/mark').then(r => r.ok && toast('سُجّل زمن الإخلاء'));
+});
+// ===== وضع المناسبات وقوائم العرض =====
+function renderOcc() {
+  const O = occasionLive(getNow()), box = $('occBox'); $('occCard').classList.toggle('live', !!O);
+  if (!S.playlists.length) { box.innerHTML = '<p class="note">أنشئ برنامج عرض أولاً (مثل «اليوم الوطني»)، وضع فيه صور المناسبة وأفلامها.</p>'; return }
+  if (O) { const pl = S.playlists.find(p => p.id === O.pl); box.innerHTML = `<div class="li" style="background:#fff"><span class="t"><b>${esc(O.title || pl.name)}</b><small>${O.until ? 'حتى ' + new Date(O.until).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) : 'حتى تنهيه'} · ${esc(pl.name)}</small></span><button class="btn sm red" id="occEnd">إنهاء</button></div>`; return }
+  box.innerHTML = `<div style="display:grid;gap:10px"><label class="f">عنوان المناسبة<input class="in" id="occT" placeholder="مثل: احتفال اليوم الوطني" maxlength="60"></label>
+    <div class="row"><label class="f">البرنامج<select class="in" id="occPl">${S.playlists.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>
+    <label class="f">حتى الساعة<input class="in" type="time" id="occU"></label></div><button class="btn pri" id="occGo">ابدأ على كل الشاشات</button></div>`;
+}
+$('occBox').addEventListener('click', e => {
+  if (e.target.id === 'occEnd') { S.occasion = null; save(); renderOcc(); toast('عادت الشاشات لعرضها المعتاد') }
+  if (e.target.id === 'occGo') { const u = $('occU').value; let until = 0; if (u) { const d = getNow(), [h, m] = u.split(':').map(Number), x = new Date(d); x.setHours(h, m, 0, 0); if (x <= d) x.setDate(x.getDate() + 1); until = x.getTime() - SRV_OFF }
+    S.occasion = { pl: $('occPl').value, title: $('occT').value.trim(), until, screens: 'all' }; save(); renderOcc(); toast('بدأت المناسبة على كل الشاشات') }
+});
+function renderPls() {
+  $('pls').innerHTML = S.playlists.map(p => `<div class="li" data-pl="${p.id}"><span class="t">${esc(p.name)}<small>${p.items.length} عنصر</small></span><button class="btn sm" data-ple>تعديل</button><button class="xbtn" data-plx aria-label="حذف">✕</button></div>`).join('') || '<p class="note">لا قوائم بعد.</p>';
+}
+$('plAdd').onclick = () => { const p = { id: 'l' + uid(), name: 'برنامج جديد', items: ['@welcome', '@schedule'] }; S.playlists.push(p); save(); renderPls(); renderOcc(); openPl(p.id) };
+$('pls').onclick = e => { const r = e.target.closest('[data-pl]'); if (!r) return; const id = r.dataset.pl;
+  if (e.target.closest('[data-ple]')) openPl(id);
+  if (e.target.closest('[data-plx]')) undoable('حُذف البرنامج', () => { S.playlists = S.playlists.filter(p => p.id !== id); Object.values(S.screens).forEach(c => c.slots = (c.slots || []).filter(x => x.pl !== id)); if (S.occasion && S.occasion.pl === id) S.occasion = null }) };
+var PLED = '';
+function openPl(id) {
+  PLED = id; const p = S.playlists.find(x => x.id === id); EDIT = '';
+  const all = [...Object.entries(AUTO).map(([k, l]) => ({ id: k, l, t: 'تلقائي' })), ...S.content.filter(m => m.type !== 'tip').map(m => ({ id: m.id, l: itemTitle(m), t: CTYPES[m.type].l }))];
+  const sel = p.items, row = x => { const i = sel.indexOf(x.id); return `<div class="plit${i >= 0 ? ' on' : ''}" data-pi="${x.id}"><span class="n">${i >= 0 ? i + 1 : ''}</span><span class="t">${esc(x.l)} <span class="tag">${x.t}</span></span>${i >= 0 ? '<button class="xbtn" data-up aria-label="أعلى">▲</button>' : ''}</div>` };
+  $('edBox').innerHTML = `<h3>برنامج عرض<button class="xbtn" data-plclose aria-label="إغلاق">✕</button></h3><label class="f">الاسم<input class="in" id="plName" value="${esc(p.name)}" maxlength="40"></label>
+    <span class="note">اضغط العناصر بالترتيب الذي تريده. الرقم ترتيب العرض.</span><div class="pick" id="plItems">${[...all.filter(x => sel.includes(x.id)).sort((a, b) => sel.indexOf(a.id) - sel.indexOf(b.id)), ...all.filter(x => !sel.includes(x.id))].map(row).join('')}</div>
+    <div class="row"><button class="btn pri" data-plclose>تم</button></div>`;
+  $('edDlg').hidden = false;
+}
+$('edBox').addEventListener('click', e => {
+  if (!PLED) return; const p = S.playlists.find(x => x.id === PLED); if (!p) return;
+  if (e.target.closest('[data-plclose]')) { PLED = ''; $('edDlg').hidden = true; renderPls(); renderOcc(); return }
+  const it = e.target.closest('[data-pi]'); if (!it) return; const id = it.dataset.pi, i = p.items.indexOf(id);
+  if (e.target.closest('[data-up]')) { if (i > 0) { p.items.splice(i, 1); p.items.splice(i - 1, 0, id) } }
+  else if (i >= 0) p.items.splice(i, 1); else p.items.push(id);
+  save(); openPl(PLED);
+});
+$('edBox').addEventListener('input', e => { if (PLED && e.target.id === 'plName') { S.playlists.find(x => x.id === PLED).name = e.target.value; save() } });
+// ===== شريط الأخبار =====
+function renderTicker() {
+  $('tkOn').checked = S.ticker.on !== false;
+  $('tks').innerHTML = S.ticker.items.map(x => `<div class="li" data-tk="${x.id}"><label class="tg"><input type="checkbox" data-tko${x.on ? ' checked' : ''}><i></i></label><input class="in" data-tkt value="${esc(x.text)}" placeholder="نص الخبر" maxlength="140" style="flex:1"><input class="in num" type="date" data-tku value="${x.until || ''}" title="يظهر حتى" style="width:150px"><button class="xbtn" data-tkx aria-label="حذف">✕</button></div>`).join('') || '<p class="note">مثل: «اجتماع أولياء الأمور يوم الخميس بعد صلاة العصر».</p>';
+}
+$('tkOn').onchange = e => { S.ticker.on = e.target.checked; save() };
+$('tkAdd').onclick = () => { S.ticker.items.unshift({ id: 'k' + uid(), text: '', on: true, until: '' }); save(); renderTicker(); setTimeout(() => { const x = $('tks').querySelector('[data-tkt]'); x && x.focus() }, 30) };
+$('tks').addEventListener('input', e => { const r = e.target.closest('[data-tk]'); if (!r || !e.target.hasAttribute('data-tkt')) return; S.ticker.items.find(x => x.id === r.dataset.tk).text = e.target.value; save() });
+$('tks').addEventListener('change', e => { const r = e.target.closest('[data-tk]'); if (!r) return; const x = S.ticker.items.find(y => y.id === r.dataset.tk); if (e.target.hasAttribute('data-tko')) x.on = e.target.checked; if (e.target.hasAttribute('data-tku')) x.until = e.target.value; save() });
+$('tks').addEventListener('click', e => { if (!e.target.closest('[data-tkx]')) return; const id = e.target.closest('[data-tk]').dataset.tk; undoable('حُذف الخبر', () => { S.ticker.items = S.ticker.items.filter(x => x.id !== id) }) });
+// ===== تيليجرام والصلاة والحر =====
+var NG = null, NGK = { emergency: 'الطوارئ', drill: 'التدريبات', wxalert: 'تنبيهات الأرصاد', screens: 'انقطاع شاشة', tunnel: 'الرابط الخارجي', post: 'منشورات تنتظر موافقتي' };
+function loadNotify() { if (LOCAL) return; api('api/notify', { headers: hdr(false) }).then(r => r.ok ? r.json() : null).then(j => { if (j) { NG = j; renderNotify() } }).catch(() => { }) }
+function renderNotify() { const N = NG || { on: {} }; const ok = N.token && N.chat; $('ngState').innerHTML = ok ? '<b style="color:var(--ok)">● مفعّلة</b> — تصل الرسائل إلى تيليجرام.' : 'غير مفعّلة بعد. افتح «طريقة الإعداد» أدناه (5 دقائق).'; if (!$('ngSetup').dataset.init && NG) { $('ngSetup').dataset.init = 1; $('ngSetup').open = !ok } $('ngTok').placeholder = N.token ? 'محفوظ ' + N.token : '123456:ABC…'; if (document.activeElement !== $('ngChat')) $('ngChat').value = N.chat || '';
+  $('ngOn').innerHTML = Object.entries(NGK).map(([k, l]) => `<label class="chip${N.on[k] ? ' on' : ''}"><input type="checkbox" data-ng="${k}"${N.on[k] ? ' checked' : ''}>${l}</label>`).join('') }
+function putNotify(b) { if (LOCAL) return Promise.resolve(toast('متاح من البرنامج فقط')); return api('api/notify', { method: 'PUT', headers: hdr(true), body: JSON.stringify(b) }).then(r => r.json()).then(j => { NG = j; renderNotify() }) }
+$('ngSave').onclick = () => { const t = $('ngTok').value.trim(); if (!t) return toast('الصق رمز البوت'); putNotify({ token: t }).then(() => { $('ngTok').value = ''; toast('حُفظ الرمز') }) };
+$('ngChat').onchange = e => putNotify({ chat: e.target.value.trim() });
+$('ngOn').onchange = e => { const k = e.target.dataset.ng; if (k) putNotify({ on: { [k]: e.target.checked } }) };
+$('ngDisc').onclick = () => { if (LOCAL) return toast('متاح من البرنامج فقط'); post('api/notify/discover').then(r => r.json().then(j => { if (!r.ok) return toast(j.error || 'تعذّر'); toast('وجدتُ المحادثة: ' + (j.name || j.chat)); loadNotify() })) };
+$('ngTest').onclick = () => { if (LOCAL) return toast('متاح من البرنامج فقط'); post('api/notify/test').then(r => r.json().then(j => toast(r.ok ? 'أُرسلت رسالة التجربة' : j.error || 'تعذّر'))) };
+function renderPrayerHeat() {
+  const P = S.prayer, d = getNow(); $('prOn').checked = !!P.on; $('prShow').checked = P.show !== false; $('prOff').value = P.offset || 0; $('prSnd').innerHTML = sndOpts(P.snd);
+  $('prNow').textContent = 'الظهر اليوم في موقع المدرسة: ' + hm(dhuhrSec(d)) + ' (محسوب بزوال الشمس لجدة، ويطابق تقويم أم القرى بفارق دقيقة على الأكثر).';
+  document.querySelectorAll('#htMode [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.heat.mode)); $('htLim').value = String(S.heat.limit);
+  $('htNow').innerHTML = WEATHER ? `الآن ${Math.round(WEATHER.temp)}° (المحسوسة ${Math.round(WEATHER.feels)}°، الرطوبة ${Math.round(WEATHER.hum)}٪)، والعظمى ${Math.round(WEATHER.max)}°. ${heatActive() ? '<b style="color:#C2410C">وضع الحر مفعّل.</b>' : ''}` : 'حالة الطقس تظهر حين يتصل جهاز الجرس بالإنترنت.';
+}
+$('prOn').onchange = e => { S.prayer.on = e.target.checked; save(); toast(e.target.checked ? 'سيُعلَن الظهر في أيام الدراسة' : 'أُوقف إعلان الظهر') };
+$('prShow').onchange = e => { S.prayer.show = e.target.checked; save() };
+$('prOff').onchange = e => { S.prayer.offset = Math.max(-10, Math.min(30, +e.target.value || 0)); save(); renderPrayerHeat() };
+$('prSnd').onchange = e => { S.prayer.snd = e.target.value; save() };
+$('htMode').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; S.heat.mode = b.dataset.m; save(); renderPrayerHeat() };
+$('htLim').onchange = e => { S.heat.limit = +e.target.value; save(); renderPrayerHeat() };
+
+// ===== شاشات الشبكة (Google Cast والتلفازات) =====
+var NET = null;
+const NETK = { cast: ['📺', 'Google Cast'], tv: ['🖥️', 'تلفاز ذكي'], airplay: ['🍎', 'AirPlay'], host: ['🔌', 'جهاز على الشبكة'], box: ['📦', 'صندوق تلفاز / جهاز Android'] };
+function scrName(id) { return (S.screens[id] && S.screens[id].name) || ('الشاشة ' + id) }
+function renderNet() {
+  if (!NET) return;
+  const L = NET.devices || [], links = NET.links || [], seen = new Set(L.map(d => d.id));
+  const su = 'http://' + host() + '/tv';
+  const row = (d, missing) => { const k = NETK[d.kind] || NETK.tv, ln = links.find(x => x.id === d.id), on = (typeof SCR !== 'undefined' ? SCR : []).find(x => x.online && (x.ip === d.ip || (ln && x.id === ln.screen)));
+    d = Object.assign({}, d, { screen: on ? on.id : '' });
+    let st = '', act = '';
+    if (d.screen) st = `<span class="st">متصلة: ${esc(scrName(d.screen))}</span>`;
+    else if (ln) st = `<span class="st w">${ln.err ? 'تعذّر: ' + esc(ln.err) : 'مربوطة بشاشة «' + esc(scrName(ln.screen)) + '»' + (ln.keep ? ' · تعود تلقائياً' : '')}</span>`;
+    if (d.kind === 'cast') act = ln ? `<button class="btn sm" data-nre>أعد العرض</button><button class="btn sm" data-nstop>إيقاف</button>` : `<button class="btn sm pri" data-ngo>اعرض الجرس عليها</button>`;
+    else if (!d.screen) act = `<button class="btn sm" data-ncopy>انسخ الرابط</button>`;
+    if (d.screen) act += `<button class="btn sm pri" data-nsend="${esc(d.screen)}">إرسال</button>`;
+    const sub = [d.model, d.maker, d.ip].filter(Boolean).map(esc).join(' · ') + (missing ? ' · لم يظهر في آخر بحث' : '') + (d.kind !== 'cast' && !d.screen ? `<br>افتح متصفح التلفاز واكتب: <b dir="ltr">${esc(su)}</b>` : '');
+    return `<div class="li net" data-nid="${esc(d.id)}"><span class="ic" title="${k[1]}">${k[0]}</span><span class="t">${esc(d.name || k[1])}<small>${sub}</small></span>${st}${act}</div>` };
+  const isOn = d => (typeof SCR !== 'undefined' ? SCR : []).some(x => x.online && x.ip === d.ip), canSend = d => d.kind === 'cast' || isOn(d) || links.some(x => x.id === d.id);
+  const main = L.filter(canSend), rest = L.filter(d => !canSend(d)), hosts = rest;
+  let h = main.map(d => row(d)).join('') + (hosts.length ? `<details class="sopt" style="margin-top:8px"><summary>أجهزة لا تستقبل أمراً من الجرس (${hosts.length})</summary><p class="note" style="margin:8px 0">لا يمكن الإرسال إليها قبل أن تفتح رابط الشاشة مرة واحدة: <b dir="ltr">${esc(su)}</b>. بعدها تنتقل إلى القائمة أعلاه بزر «إرسال».</p>${hosts.map(d => `<div class="li net"><span class="ic">🔌</span><span class="t">${esc(d.name || 'جهاز')}<small dir="ltr" style="text-align:right">${esc(d.ip)}${d.mac ? ' · ' + esc(d.mac) : ''}</small></span></div>`).join('')}</details>` : '') + links.filter(l => !seen.has(l.id)).map(l => row({ id: l.id, name: l.name, ip: l.ip, kind: 'cast' }, true)).join('');
+  if (!h) h = '<p class="note">لم يُعثر على أجهزة. تأكد أن التلفاز وجهاز الجرس على الشبكة نفسها (وليس شبكة الضيوف)، وأن التلفاز يعمل.</p>';
+  $('netList').innerHTML = h + (NET.at ? `<p class="note" style="margin-top:6px">آخر بحث ${new Date(NET.at).toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit' })}. أجهزة AirPlay والتلفازات الأخرى لا تستقبل العرض مباشرة: افتح الرابط في متصفحها.</p>` : '');
+}
+function loadNet() { if (LOCAL) return; api('api/cast', { headers: hdr(false) }).then(r => r.ok ? r.json() : null).then(j => { if (j && (j.links || []).length) { NET = j; renderNet() } }).catch(() => { }) }
+function netDo(path, body, msg) { return post(path, body).then(r => r.json().then(j => { if (!r.ok) { toast(j.error || 'تعذّر'); return } NET = j; renderNet(); if (msg) toast(msg) })) }
+$('netScan').onclick = () => {
+  if (LOCAL) { NET = { at: Date.now(), links: [], devices: [{ id: 'd1', name: 'تلفاز الساحة (مثال)', model: 'Google TV Streamer', ip: '192.168.1.41', kind: 'cast' }, { id: 'd2', name: 'Samsung TV (مثال)', maker: 'Samsung', ip: '192.168.1.52', kind: 'tv' }] }; renderNet(); return toast('هذه أجهزة للمعاينة؛ البحث الحقيقي من البرنامج') }
+  const b = $('netScan'); b.disabled = true; b.textContent = 'جارٍ البحث… (حتى 15 ثانية)';
+  post('api/cast/scan').then(r => r.json().then(j => { if (!r.ok) return toast(j.error || 'تعذّر'); NET = j; renderNet(); toast((j.devices || []).length ? 'وُجد ' + j.devices.length + ' جهاز' : 'لم يُعثر على أجهزة') })).finally(() => { b.disabled = false; b.textContent = 'ابحث مجدداً' });
+};
+$('netList').onclick = e => { const r = e.target.closest('[data-nid]'); if (!r || !NET) return; const id = r.dataset.nid, d = (NET.devices || []).find(x => x.id === id) || {}, ln = (NET.links || []).find(x => x.id === id);
+  const sn = e.target.closest('[data-nsend]'); if (sn) return openPick(sn.dataset.nsend, null);
+  if (e.target.closest('[data-ncopy]')) { navigator.clipboard && navigator.clipboard.writeText('http://' + host() + '/tv'); toast('نُسخ العنوان') }
+  if (e.target.closest('[data-ngo]')) {
+    if (LOCAL) return toast('متاح من البرنامج فقط');
+    const name = prompt('اسم هذه الشاشة في لوحة التحكم:', d.name || 'شاشة'); if (name === null) return;
+    let sid; do { sid = String(1000 + Math.floor(Math.random() * 9000)) } while (S.screens[sid]);
+    S.screens[sid] = Object.assign(SCREEN_DEF(), { name: name.trim() || d.name || 'شاشة' }); save();
+    toast('جارٍ فتح الجرس على ' + (d.name || 'الجهاز') + '…');
+    netDo('api/cast/start', { id, screen: sid }, 'ظهر الجرس على «' + (name || d.name) + '». تتحكم بها من بطاقتها أدناه.');
+  }
+  if (e.target.closest('[data-nre]') && ln) netDo('api/cast/start', { id, screen: ln.screen }, 'أُعيد العرض');
+  if (e.target.closest('[data-nstop]') && ln) { if (!confirm('إيقاف عرض الجرس على هذا الجهاز؟')) return; netDo('api/cast/stop', { id }, 'أُوقف العرض') }
+};
+
+// ===== الطقس وتنبيهات الأرصاد =====
+var WXC = null;
+function loadWx() { if (LOCAL) return; api('api/weather/conf', { headers: hdr(false) }).then(r => r.ok ? r.json() : null).then(j => { if (j) { WXC = j; renderWx() } }).catch(() => { }) }
+function renderWx() {
+  const C = WXC || {}, W = WEATHER, d = getNow(), A = wxAlerts(d);
+  $('wxAl').checked = S.wx.alerts !== false;
+  const f = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v || '' };
+  f('wxPlace', C.place || 'جدة'); f('wxURL', C.url); f('wxCity', C.city); f('wxHdr', C.header);
+  $('wxKey').placeholder = C.key ? 'محفوظ ' + C.key : 'اختياري';
+  let h = W && W.src ? `${wxIcon(W.code, W.cond, wxNight())} الآن ${Math.round(W.temp)}°${W.cond ? ' · ' + esc(W.cond) : ''}. المصدر: <b>${wxSrc()}</b>${W.at ? '، آخر تحديث ' + wxT(W.at) : ''}.` : 'حالة الطقس تظهر حين يتصل جهاز الجرس بالإنترنت.';
+  h += '<br>' + (A.length ? A.map(a => `<b style="color:${WXL[a.level].c}">⚠ ${esc(WXL[a.level].l)}: ${esc(a.event)} ${esc(wxSpan(a, d))}</b>`).join('<br>') : W && W.alertAt ? `لا تنبيهات سارية لـ${esc(W.place || 'جدة')} (آخر فحص ${wxT(W.alertAt)}).` : 'تُفحص تنبيهات المركز كل 10 دقائق.');
+  if (C.ncmErr) h += `<br><span style="color:#B45309">ربط المركز: ${esc(C.ncmErr)}</span>`;
+  if (C.alErr) h += `<br><span style="color:#B45309">${esc(C.alErr)}</span>`;
+  $('wxNow').innerHTML = h;
+}
+function putWx(b) { if (LOCAL) return Promise.resolve(toast('متاح من البرنامج فقط')); return api('api/weather/conf', { method: 'PUT', headers: hdr(true), body: JSON.stringify(b) }).then(r => r.json().then(j => { if (!r.ok) return toast(j.error || 'تعذّر'); WXC = j; renderWx(); setTimeout(loadWx, 4000) })) }
+$('flOn').onchange = e => { S.flash.on = e.target.checked; save() };
+$('flAl').onchange = e => { S.flash.alarm = e.target.checked; save() };
+$('flTry').onclick = () => { if (LOCAL) return toast('متاح من البرنامج فقط'); post('api/screens/cmd', { to: 'all', cmd: 'flash' }).then(r => toast(r.ok ? 'أُرسلت التجربة إلى الشاشات' : 'تعذّر')) };
+$('sigOn').onchange = e => { S.sig = e.target.checked; save() };
+$('wxAl').onchange = e => { S.wx.alerts = e.target.checked; save() };
+$('wxPlace').onchange = e => putWx({ place: e.target.value.trim() });
+$('wxSave').onclick = () => { const b = { url: $('wxURL').value.trim(), city: $('wxCity').value.trim(), header: $('wxHdr').value.trim() }, k = $('wxKey').value.trim(); if (k) b.key = k; putWx(b).then(() => { $('wxKey').value = ''; toast('حُفظ. جارٍ التجربة…') }) };
+$('wxRef').onclick = () => { if (LOCAL) return toast('متاح من البرنامج فقط'); post('api/weather/refresh').then(r => r.json().then(j => { if (!r.ok) return toast(j.error || 'تعذّر'); WXC = j; renderWx(); toast(j.ncmErr ? 'المركز: ' + j.ncmErr : 'حُدّث الطقس والتنبيهات') })) };
+
+// ===== 3.0: التراجع بدل نوافذ التأكيد =====
+var undoTm = null;
+function undoable(msg, fn) {
+  const snap = JSON.stringify(S); fn(); save(); render();
+  $('undoT').textContent = msg; $('undo').hidden = false; clearTimeout(undoTm); undoTm = setTimeout(() => $('undo').hidden = true, 7000);
+  $('undoB').onclick = () => { S = JSON.parse(snap); normalize(); save(); render(); $('undo').hidden = true; toast('تمت الاستعادة') };
+}
+
+// ===== رابط النشر للمعلمين =====
+var POST = null;
+function postBase() { return (TUN && TUN.state === 'on' && TUN.url ? TUN.url : location.origin).replace(/\/+$/, '') }
+function loadPost() { if (LOCAL) return renderPost(); if (!TUN) loadTunnel(); api('api/postcfg', { headers: hdr(false) }).then(r => r.ok ? r.json() : null).then(j => { if (j) { POST = j; renderPost() } }).catch(() => { }) }
+function renderPost() {
+  const pn = S.content.filter(m => m.pending).length; $('pPendN').textContent = pn ? pn + ' بانتظار موافقتك' : '';
+  if (LOCAL || !POST) { $('pLink').textContent = LOCAL ? 'يظهر الرابط حين تفتح لوحة التحكم من البرنامج' : '…'; return }
+  const u = postBase() + '/post?k=' + POST.code; $('pLink').textContent = u; $('pOpen').href = u;
+  $('pWa').href = 'https://wa.me/?text=' + encodeURIComponent('رابط النشر على شاشات ' + (S.school || 'المدرسة') + ':\n' + u);
+  $('pAp').checked = !!POST.approve; $('pAuto').checked = !!POST.pairAuto; renderTgPost();
+  const ext = TUN && TUN.state === 'on' && TUN.url;
+  $('pHint').textContent = ext ? 'يعمل من أي مكان، من الجوال أو الكمبيوتر.' : 'هذا الرابط يعمل داخل شبكة المدرسة فقط. شغّل «الرابط الخارجي» من الإعدادات ← الاتصال ليعمل من أي مكان.';
+}
+$('pCopy').onclick = () => { const t = $('pLink').textContent; if (!POST) return; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('نُسخ الرابط'), () => toast(t)) };
+function putPost(b) { if (LOCAL) return toast('متاح من البرنامج فقط'); api('api/postcfg', { method: 'PUT', headers: hdr(true), body: JSON.stringify(b) }).then(r => r.ok ? r.json() : null).then(j => { if (j) { POST = j; renderPost() } }) }
+function renderTgPost() {
+  const T = POST && POST.tg; if (!T) { $('tgBody').textContent = ''; return }
+  $('tgOn').checked = !!T.on; $('tgOnT').textContent = T.on ? (T.live ? 'يعمل' : 'يتصل…') : 'متوقف';
+  if (!T.ready) { $('tgBody').innerHTML = 'أعدّ بوت الإشعارات أولاً من <a href="#more/conn">الإعدادات ← الاتصال</a>، ثم ارجع هنا.'; return }
+  if (!T.on) { $('tgBody').textContent = 'يرسل المعلم صورة أو فيلماً أو إعلاناً إلى البوت، فيرد البوت بأسماء الشاشات ليختار منها بعلامة ✅ ثم «انشر».'; return }
+  const bot = T.bot ? '@' + T.bot : 'البوت', cmd = '/link ' + POST.code;
+  $('tgBody').innerHTML = `<ol style="margin:4px 0 8px;padding-inline-start:20px;line-height:1.9">
+    <li>أنشئ في تيليجرام <b>مجموعة خاصة</b> للمعلمين، وأضف إليها <b dir="ltr">${esc(bot)}</b> واجعله <b>مشرفاً</b> ليرى الصور.</li>
+    <li>أرسل في المجموعة هذا الأمر مرة واحدة: <code dir="ltr" style="background:var(--soft);padding:2px 8px;border-radius:8px">${esc(cmd)}</code> <button class="btn sm" id="tgCopy">نسخ</button></li>
+    <li>يرسل المعلم صورة أو فيلماً (حتى 20 ميغابايت) أو رسالة تبدأ بكلمة «إعلان»، ويختار الشاشات من الأزرار.</li></ol>
+    ${T.chats ? `مربوط: ${T.chats} ${T.chats === 1 ? 'محادثة' : 'محادثات'} · <button class="btn sm" id="tgClear">إلغاء ربطها</button>` : 'لم تُربط أي مجموعة بعد.'} محادثة الإشعارات الخاصة بك تنشر مباشرة دون موافقة.`;
+  const c = $('tgCopy'); if (c) c.onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(cmd) : Promise.reject()).then(() => toast('نُسخ الأمر'), () => toast(cmd));
+  const x = $('tgClear'); if (x) x.onclick = () => { if (confirm('إلغاء ربط كل محادثات تيليجرام؟ لن تُقبل منها منشورات حتى تُربط من جديد.')) putPost({ tgClear: true }) };
+}
+$('tgOn').onchange = () => { putPost({ tgOn: $('tgOn').checked }); toast($('tgOn').checked ? 'البوت يستقبل المنشورات' : 'أوقف النشر من تيليجرام') };
+$('pAuto').onchange = () => { putPost({ pairAuto: $('pAuto').checked }); toast($('pAuto').checked ? 'الشاشة الجديدة تتصل مباشرة بالرابط' : 'ستحتاج كل شاشة جديدة إلى اعتمادك بالرمز') };
+$('pAp').onchange = () => { putPost({ approve: $('pAp').checked }); toast($('pAp').checked ? 'ستصلك المنشورات للموافقة أولاً' : 'تظهر المنشورات مباشرة') };
+$('pRenew').onclick = () => { if (!confirm('سيتوقف الرابط القديم عند كل المعلمين، وترسل لهم الرابط الجديد. متابعة؟')) return; putPost({ renew: true }); toast('جُدّد الرابط') };
+// ===== 3.0: شريط حالة النظام =====
+var IC = {
+  scr: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/>',
+  chev: '<path d="M15 18l-6-6 6-6"/>'
+};
+function pill(cls, ic, text, go) { return `<button class="pl ${cls}"${go ? ` data-go="${go}"` : ''}>${I(IC[ic])}<span>${text}</span></button>` }
+function renderStrip() {
+  const d = getNow(), L = screensList(), on = L.filter(s => s.online).length, out = [];
+  if (S.paused) out.push(pill('warn', 'pause', 'الجرس متوقف مؤقتاً'));
+  const sh = dayShift(d); if (sh) out.push(pill('info', 'clock', 'أجراس اليوم ' + (sh > 0 ? 'مؤخّرة ' : 'مقدّمة ') + Math.abs(sh) + ' د'));
+  out.push(L.length ? pill(on === L.length ? 'ok' : on ? 'warn' : 'bad', 'scr', on === L.length ? 'كل الشاشات متصلة (' + on + ')' : on + ' من ' + L.length + ' شاشات متصلة', 'show/scr') : pill('mute', 'scr', 'لا شاشات بعد · أضف شاشة', 'show/scr'));
+  const pn = S.content.filter(m => m.pending).length; if (pn) out.push(pill('warn', 'bell', pn + (pn === 1 ? ' منشور ينتظر موافقتك' : ' منشورات تنتظر موافقتك'), 'show/lib'));
+  if (!LOCAL && TUN) out.push(TUN.mode === 'off' ? pill('mute', 'web', 'الرابط الخارجي مغلق', 'more/conn') : TUN.state === 'on' ? pill('ok', 'web', 'الرابط الخارجي يعمل', 'more/conn') : pill('warn', 'web', TUN.state === 'error' ? 'الرابط الخارجي متوقف' : 'الرابط الخارجي يبدأ…', 'more/conn'));
+  if (!LOCAL && NG) out.push(NG.token && NG.chat ? pill('ok', 'bell', 'الإشعارات على الجوال مفعّلة', 'more/conn') : pill('mute', 'bell', 'الإشعارات على الجوال غير مفعّلة', 'more/conn'));
+  const h = out.join(''); if ($('strip').innerHTML !== h) $('strip').innerHTML = h;
+}
+// ===== 3.0: تعديل اليوم فقط =====
+function renderAdj() { const sh = dayShift(getNow()); document.querySelectorAll('#shiftSeg [data-sh]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.sh === sh)) }
+$('shiftSeg').onclick = e => { const b = e.target.closest('[data-sh]'); if (!b) return; const m = +b.dataset.sh; S.todayShift = m ? { date: ymd(getNow()), min: m } : null; save(); render(); toast(m ? 'أجراس اليوم ' + (m > 0 ? 'تأخّرت ' : 'تقدّمت ') + Math.abs(m) + ' دقائق، وتعود غداً' : 'عادت أجراس اليوم إلى موعدها') };
+// أول جرس في يوم الدراسة القادم
+function nextDay(d) { for (let i = 1; i < 40; i++) { const n = new Date(d); n.setDate(n.getDate() + i); n.setHours(12, 0, 0, 0); if (dayInfo(n).off) continue; const ps = periodsFor(n); if (ps.length) return { d: n, i, p: ps[0] } } return null }
+// ===== 3.0: الطوارئ من أي قسم =====
+function openSos() { $('sosDlg').hidden = false; renderDrill() }
+$('sosBtn').onclick = openSos; $('ebar').onclick = openSos;
+// ===== 3.0: إعلان عاجل =====
+$('aMsg').onclick = () => {
+  $('fBox').innerHTML = `<h3>إعلان عاجل على كل الشاشات<button class="xbtn" data-close="fDlg" aria-label="إغلاق">✕</button></h3>
+  <label class="f">النص<textarea class="in" id="umT" maxlength="240" placeholder="مثل: على جميع الطلاب التوجه إلى الصالة الرياضية"></textarea></label>
+  <div class="row"><label class="f">المدة<select class="in" id="umS"><option value="60">دقيقة</option><option value="180" selected>3 دقائق</option><option value="600">10 دقائق</option><option value="1800">نصف ساعة</option></select></label>
+  <div class="f"><span>اللون</span><div class="seg" id="umC"><button data-c="#B91C1C" aria-pressed="true">أحمر</button><button data-c="#0E7490" aria-pressed="false">أزرق</button><button data-c="#047857" aria-pressed="false">أخضر</button></div></div></div>
+  <button class="btn pri" id="umGo">اعرض الآن</button>`;
+  $('fDlg').hidden = false; setTimeout(() => $('umT').focus(), 50);
+};
+$('fBox').addEventListener('click', e => {
+  const c = e.target.closest('#umC [data-c]'); if (c) $('umC').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === c));
+  if (e.target.id !== 'umGo') return;
+  const t = $('umT').value.trim(); if (!t) return toast('اكتب نص الإعلان');
+  const secs = +$('umS').value || 180, col = $('umC').querySelector('[aria-pressed="true"]').dataset.c, ln = t.split('\n');
+  S.content = S.content.filter(x => !(x.urgent && x.at < Date.now() - 864e5));
+  const m = newItem('text', { title: ln[0].slice(0, 80), text: ln.slice(1).join('\n'), color: col, on: false, urgent: true, at: Date.now() });
+  S.content.unshift(m); save(); $('fDlg').hidden = true; toast('يُرسل إلى الشاشات…');
+  setTimeout(() => cmd('all', 'show', m.id, secs).then(() => toast('ظهر الإعلان على كل الشاشات')), 1500);
+});
+// ===== 3.0: النسخة الاحتياطية =====
+$('bkDown').onclick = () => { const b = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'bell-backup-' + ymd(getNow()) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); toast('نُزّلت النسخة') };
+$('bkFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; f.text().then(t => { const x = JSON.parse(t); if (!x || !Array.isArray(x.profiles) || !x.profiles.length) throw 0; undoable('استُعيدت النسخة الاحتياطية', () => { S = x; normalize() }) }).catch(() => toast('الملف ليس نسخة صالحة من الجرس')) };
+
+
+// ===== 3.3: تجربة أصوات كل فترة (تشغيل/إيقاف) =====
+var SVG_PLAY = '<svg viewBox="0 0 24 24" class="i"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>', SVG_STOP = '<svg viewBox="0 0 24 24" class="i"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></svg>';
+function sndBtns(p) {
+  const L = [['start', 'البداية'], ['end', 'النهاية'], ['warn', 'التنبيه']].filter(([k]) => p.snd && p.snd[k] && (k !== 'warn' || p.snd.warnMin));
+  if (!L.length) return '<span class="sbx"><small class="sbn">بلا أصوات</small></span>';
+  return '<span class="sbx">' + L.map(([k, l]) => `<button type="button" class="sb" data-snd="${esc(p.snd[k])}" data-l="${esc(p.name + ' — ' + l)}" title="${esc(sndName(p.snd[k]))}">${SVG_PLAY}${l}</button>`).join('') + `<button type="button" class="sb st" data-sstop aria-label="إيقاف الصوت" title="إيقاف">${SVG_STOP}</button></span>`;
+}
+function sndClick(e) {
+  const b = e.target.closest('[data-snd],[data-sstop]'); if (!b) return false;
+  e.preventDefault(); e.stopPropagation();
+  if (b.hasAttribute('data-sstop')) { sndPost('api/stop').then(r => r && r.ok && toast('توقف الصوت')); document.querySelectorAll('.sb.on').forEach(x => x.classList.remove('on')); return true }
+  document.querySelectorAll('.sb.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 15000);
+  sndPost('api/play', { id: b.dataset.snd, label: 'تجربة: ' + b.dataset.l }).then(r => r && r.ok && toast('يُشغَّل على السماعات: ' + b.dataset.l));
+  return true;
+}
+// ===== 3.1: الحصص بطاقات + نافذة تعديل =====
+var TC = { les: '#0EA5E9', brk: '#10B981', pray: '#14B8A6', act: '#8B5CF6' };
+var mins = p => Math.round((toS(p.end) - toS(p.start)) / 60);
+function renderPers() {
+  const P = prof(PSEL), ps = [...P.periods].sort((a, b) => SS(a) - SS(b));
+  $('pers').innerHTML = ps.map(p => `<div class="perw" style="--c:${TC[p.type] || '#64748B'}"><button class="per" data-id="${p.id}" style="--c:${TC[p.type] || '#64748B'}"><span class="tm num">${p.start}<small>${p.end}</small></span><span class="t"><b>${esc(p.name)}</b><small>${TYPES[p.type] || ''} · ${mins(p)} دقيقة · ${p.snd.start ? esc(sndName(p.snd.start)) : 'بلا صوت بداية'}${p.snd.warn && p.snd.warnMin ? ' · تنبيه قبل ' + p.snd.warnMin + ' د' : ''}</small></span>${I(IC.chev)}</button>${sndBtns(p)}</div>`).join('') || '<p class="note">لا فترات في هذا الجدول بعد. اضغط «إضافة فترة».</p>';
+}
+function openPer(id) {
+  const p = prof(PSEL).periods.find(x => x.id === id); if (!p) return;
+  $('fBox').innerHTML = `<h3>تعديل الفترة<button class="xbtn" data-close="fDlg" aria-label="إغلاق">✕</button></h3><div class="pe" data-pe="${id}" style="display:grid;gap:12px">
+    <label class="f">الاسم<input class="in" data-k="name" value="${esc(p.name)}" maxlength="40"></label>
+    <div class="seg wide" data-ktype>${Object.entries(TYPES).map(([k, l]) => `<button data-v="${k}" aria-pressed="${p.type === k}">${l}</button>`).join('')}</div>
+    <div class="row"><label class="f">البداية<input class="in num" type="time" data-k="start" value="${p.start}"></label><label class="f">النهاية<input class="in num" type="time" data-k="end" value="${p.end}"></label></div>
+    <b style="font-size:14px">الأصوات</b>
+    <div class="sr"><label class="f">عند البداية<select class="in" data-s="start">${sndOpts(p.snd.start, 'بلا صوت')}</select></label><button type="button" class="sb" data-tp="start" data-l="${esc(p.name)} — البداية">${SVG_PLAY}تشغيل</button><button type="button" class="sb st" data-sstop aria-label="إيقاف">${SVG_STOP}</button></div>
+    <div class="sr"><label class="f">عند النهاية<select class="in" data-s="end">${sndOpts(p.snd.end, 'بلا صوت')}</select></label><button type="button" class="sb" data-tp="end" data-l="${esc(p.name)} — النهاية">${SVG_PLAY}تشغيل</button><button type="button" class="sb st" data-sstop aria-label="إيقاف">${SVG_STOP}</button></div>
+    <div class="row"><label class="f">تنبيه قبل النهاية<select class="in" data-s="warn">${sndOpts(p.snd.warn, 'بلا تنبيه')}</select></label><label class="f" style="max-width:130px">قبلها بـ (دقائق)<input class="in num" type="number" min="0" max="30" data-s="warnMin" value="${p.snd.warnMin || 0}"></label></div>
+    <div class="row"><button class="btn sm red" data-perdel>${I(IC.trash)}حذف</button><button class="btn sm" data-perdup>نسخ الفترة</button><button class="btn pri" data-close="fDlg">تم</button></div></div>`;
+  $('fDlg').hidden = false;
+}
+$('pers').onclick = e => { if (sndClick(e)) return; const b = e.target.closest('[data-id]'); if (b) openPer(b.dataset.id) };
+$('fBox').addEventListener('click', e => {
+  const t = e.target.closest('[data-tp]'); if (t) { const v = t.closest('.sr').querySelector('select').value; if (!v) { toast('اختر صوتاً أولاً'); return } t.dataset.snd = v; }
+  sndClick(e);
+});
+$('fBox').addEventListener('change', e => {
+  const r = e.target.closest('[data-pe]'); if (!r) return; const P = prof(PSEL), p = P.periods.find(x => x.id === r.dataset.pe); if (!p) return;
+  const k = e.target.dataset.k, s = e.target.dataset.s;
+  if (k) { if ((k === 'start' || k === 'end') && !e.target.value) return; p[k] = e.target.value; p.off = 0 }
+  if (s) p.snd[s] = s === 'warnMin' ? Math.max(0, +e.target.value || 0) : e.target.value;
+  save(); renderPers();
+});
+$('fBox').addEventListener('click', e => {
+  const r = e.target.closest('[data-pe]'); if (!r) return; const P = prof(PSEL), p = P.periods.find(x => x.id === r.dataset.pe); if (!p) return;
+  const t = e.target.closest('[data-ktype] [data-v]'); if (t) { p.type = t.dataset.v; r.querySelectorAll('[data-ktype] [data-v]').forEach(b => b.setAttribute('aria-pressed', b === t)); save(); renderPers() }
+  if (e.target.closest('[data-perdel]')) { $('fDlg').hidden = true; undoable('حُذفت «' + p.name + '»', () => { P.periods = P.periods.filter(x => x !== p) }) }
+  if (e.target.closest('[data-perdup]')) { const n = JSON.parse(JSON.stringify(p)); n.id = 'p' + uid(); n.name = p.name + ' (نسخة)'; n.start = p.end; n.end = hm(toS(p.end) + mins(p) * 60); P.periods.push(n); save(); renderPers(); openPer(n.id) }
+});
+// قالب الأصوات: يُضبط مرة لكل نوع، ويُطبَّق على فترات الجدول (والإبقاء على صوت كل فترة اختيار متاح)
+function tplOpts(v, none) { return `<option value="*"${v === '*' || v == null ? ' selected' : ''}>كما هو في كل فترة</option>` + sndOpts(v === '*' ? null : v, none) }
+function openTpl() {
+  const P = prof(PSEL), T = S.sndTpl || {};
+  $('fBox').innerHTML = `<h3>قالب الأصوات<button class="xbtn" data-close="fDlg" aria-label="إغلاق">✕</button></h3>
+    <p class="note">اختر أصوات كل نوع من الفترات مرة واحدة، ثم طبّقها على «${esc(P.name)}». «كما هو في كل فترة» يُبقي الصوت الخاص بكل فترة (مثل «بداية الحصة الثالثة»). الفترات الجديدة تأخذ القالب تلقائياً.</p>
+    ${Object.entries(TYPES).map(([k, l]) => { const t = T[k] || {}; return `<fieldset class="tpl" data-tt="${k}"><legend>${l}</legend><div class="row"><label class="f">البداية<select class="in" data-s="start">${tplOpts(t.start, 'بلا صوت')}</select></label><label class="f">النهاية<select class="in" data-s="end">${tplOpts(t.end, 'بلا صوت')}</select></label></div><div class="row"><label class="f">تنبيه قبل النهاية<select class="in" data-s="warn">${tplOpts(t.warn, 'بلا تنبيه')}</select></label><label class="f" style="max-width:120px">دقائق<input class="in num" type="number" min="0" max="30" data-s="warnMin" value="${t.warnMin != null ? t.warnMin : ''}" placeholder="كما هو"></label></div></fieldset>` }).join('')}
+    <div class="row"><button class="btn pri" id="tplApply">احفظ وطبّق على «${esc(P.name)}»</button></div>`;
+  $('fDlg').hidden = false;
+}
+$('fBox').addEventListener('click', e => {
+  if (e.target.id !== 'tplApply') return; const P = prof(PSEL), T = {};
+  $('fBox').querySelectorAll('[data-tt]').forEach(f => { const o = {}; f.querySelectorAll('[data-s]').forEach(i => { const v = i.value; if (i.dataset.s === 'warnMin') { if (v !== '') o.warnMin = Math.max(0, +v || 0) } else if (v !== '*') o[i.dataset.s] = v }); T[f.dataset.tt] = o });
+  let n = 0; $('fDlg').hidden = true;
+  undoable('حُفظ القالب وطُبّق', () => { S.sndTpl = T; P.periods.forEach(p => { const t = T[p.type]; if (t && Object.keys(t).length) { Object.assign(p.snd, t); n++ } }) });
+  $('undoT').textContent = 'طُبّق القالب على ' + n + ' فترة';
+});
+
+// ===== 3.1: المنبهات بطاقات =====
+var DL = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'];
+function renderAlarms() {
+  $('als').innerHTML = S.alarms.map(x => `<div class="alc${x.on !== false ? '' : ' off'}" data-al="${x.id}"><div class="ah"><input class="in tm num" type="time" step="${/:00$/.test(x.time) ? 60 : 1}" data-a="time" value="${x.time}" aria-label="الوقت"><label class="tg"><input type="checkbox" data-a="on"${x.on !== false ? ' checked' : ''}><i></i></label></div>
+    <input class="in" data-a="label" value="${esc(x.label)}" placeholder="اسم المنبه" maxlength="50">
+    <div class="dw">${[0, 1, 2, 3, 4, 5, 6].map(i => `<button data-aday="${i}" aria-pressed="${(x.days || []).includes(i)}" title="${DAYS[i]}">${DL[i]}</button>`).join('')}</div>
+    <div class="row" style="flex-wrap:nowrap"><select class="in" data-a="sound" aria-label="الصوت">${sndOpts(x.sound)}</select><button class="xbtn" data-rm aria-label="حذف">${I(IC.trash)}</button></div></div>`).join('') || '<p class="note">لا منبهات. أضف منبهاً لتذكير المناوبة الصباحية أو نهاية دوام المعلمين.</p>';
+}
+$('alAdd').onclick = () => { S.alarms.push({ id: 'a' + uid(), label: 'منبه جديد', time: '07:00:00', days: [0, 1, 2, 3, 4], sound: 'tone:short', times: 1, on: true }); save(); renderAlarms(); const l = $('als').querySelector('.alc:last-child [data-a="label"]'); l && l.select() };
+$('als').addEventListener('change', e => { const r = e.target.closest('[data-al]'); if (!r) return; const x = S.alarms.find(a => a.id === r.dataset.al), k = e.target.dataset.a; if (!x || !k) return;
+  if (k === 'on') { x.on = e.target.checked; r.classList.toggle('off', !x.on) } else if (k === 'time') { if (!e.target.value) return; x.time = e.target.value.length === 5 ? e.target.value + ':00' : e.target.value } else x[k] = e.target.value; save() });
+$('als').addEventListener('click', e => { const r = e.target.closest('[data-al]'); if (!r) return; const x = S.alarms.find(a => a.id === r.dataset.al); if (!x) return;
+  const d = e.target.closest('[data-aday]'); if (d) { const i = +d.dataset.aday, D = x.days || []; x.days = D.includes(i) ? D.filter(y => y !== i) : [...D, i].sort(); d.setAttribute('aria-pressed', x.days.includes(i)); save(); return }
+  if (e.target.closest('[data-rm]')) undoable('حُذف المنبه «' + x.label + '»', () => { S.alarms = S.alarms.filter(a => a !== x) }) });
+
+// ===== 3.1: التقويم الهجري =====
+var HP = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' });
+var HM = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { month: 'long', year: 'numeric' });
+var HDM = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long' });
+function hDay(d) { const p = HP.formatToParts(d).find(x => x.type === 'day'); return p ? +p.value : 0 }
+function hStart(d) { const x = new Date(d); x.setHours(12, 0, 0, 0); for (let i = 0; i < 32 && hDay(x) !== 1; i++) x.setDate(x.getDate() - 1); return x }
+var HOFF = 0;
+function hRange(e) { const a = dOf(e.from), b = dOf(e.to || e.from); return HDM.format(a) + (e.to && e.to !== e.from ? ' – ' + HDM.format(b) : '') }
+function renderCal() {
+  let st = hStart(getNow());
+  for (let k = 0; k < Math.abs(HOFF); k++) { const n = new Date(st); n.setDate(n.getDate() + (HOFF > 0 ? 30 : -1)); st = hStart(n) }
+  const days = [], x = new Date(st); do { days.push(new Date(x)); x.setDate(x.getDate() + 1) } while (hDay(x) !== 1 && days.length < 31);
+  const td = ymd(getNow()), evOn = ds => S.cal.filter(e => e.from && e.from <= ds && ds <= (e.to || e.from));
+  const cells = Array(st.getDay()).fill('<span></span>').concat(days.map(d => { const ds = ymd(d), di = dayInfo(d), ev = evOn(ds), k = di.off ? (di.kind === 'holiday' ? 'hol' : 'we') : di.exam ? 'exam' : di.kind === 'special' ? 'sp' : 'sch';
+    return `<button class="hd k-${k}${ds === td ? ' today' : ''}" data-day="${ds}" title="${esc(ev.map(e => e.title).join('، ') || di.label)}"><b>${hDay(d)}</b><small>${d.getDate()}/${d.getMonth() + 1}</small>${ev.some(e => e.kind === 'event') ? '<i></i>' : ''}</button>` }));
+  $('hcal').innerHTML = `<div class="hh"><button class="xbtn" data-hm="-1" aria-label="الشهر السابق">›</button><b>${HM.format(st)}</b><button class="xbtn" data-hm="1" aria-label="الشهر التالي">‹</button>${HOFF ? '<button class="btn sm" data-hm="0">اليوم</button>' : ''}</div>
+    <div class="hg">${DL.map(l => `<span class="wd">${l}</span>`).join('')}${cells.join('')}</div>
+    <div class="lg"><span class="k-sch">دراسة</span><span class="k-hol">إجازة</span><span class="k-exam">اختبارات</span><span class="k-sp">جدول خاص</span><span class="k-we">نهاية أسبوع</span><span class="ev">مناسبة</span></div>`;
+  const L = [...S.cal].sort((a, b) => a.from < b.from ? -1 : 1), up = L.filter(e => (e.to || e.from) >= td), past = L.filter(e => (e.to || e.from) < td);
+  const row = e => `<button class="evr k-${{ holiday: 'hol', exam: 'exam', special: 'sp', event: 'ev' }[e.kind] || 'ev'}" data-cl="${e.id}"><i></i><span class="t"><b>${esc(e.title)}</b><small>${KINDS[e.kind] || ''} · ${hRange(e)} · ${F.gs.format(dOf(e.from))}${e.to && e.to !== e.from ? ' – ' + F.gs.format(dOf(e.to)) : ''}</small></span>${I(IC.chev)}</button>`;
+  $('cal').innerHTML = (up.map(row).join('') || '<p class="note">لا أحداث قادمة.</p>') + (past.length ? `<details><summary class="note" style="cursor:pointer;margin-top:6px">أحداث مضت (${past.length})</summary><div class="evs" style="margin-top:8px;opacity:.65">${past.reverse().map(row).join('')}</div></details>` : '');
+  $('termStart').value = (S.term && S.term.start) || ''; $('termWeeks').value = (S.term && S.term.weeks) || 18; $('calMute').checked = S.calMute !== false;
+}
+function openCal(id) {
+  const e = S.cal.find(c => c.id === id); if (!e) return; const hl = v => v ? HDM.format(dOf(v)) + ' ' + HM.format(dOf(v)).split(' ').pop() + ' هـ' : '';
+  $('fBox').innerHTML = `<h3>حدث في التقويم<button class="xbtn" data-close="fDlg" aria-label="إغلاق">✕</button></h3><div data-ce="${id}" style="display:grid;gap:12px">
+    <label class="f">العنوان<input class="in" data-c="title" value="${esc(e.title)}" maxlength="60"></label>
+    <div class="seg wide" data-ckind>${Object.entries(KINDS).map(([k, l]) => `<button data-v="${k}" aria-pressed="${e.kind === k}">${l}</button>`).join('')}</div>
+    <div class="row"><label class="f">من<input class="in num" type="date" data-c="from" value="${e.from}"><small class="hl" data-hl="from">${hl(e.from)}</small></label><label class="f">إلى<input class="in num" type="date" data-c="to" value="${e.to || ''}"><small class="hl" data-hl="to">${hl(e.to)}</small></label></div>
+    ${e.kind === 'special' || e.kind === 'exam' ? `<label class="f">الجدول في هذه الأيام<select class="in" data-c="profile"><option value="">الجدول المعتاد</option>${S.profiles.map(p => `<option value="${p.id}"${e.profile === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>` : ''}
+    <p class="note">${{ holiday: 'لا يرن الجرس، وتعرض الشاشات عدد الأيام حتى العودة.', exam: 'تُكتم أصوات الحصص ويُستعمل جدول الاختبارات، والمنبهات تبقى.', special: 'يُستعمل الجدول المختار بدل المعتاد، مثل رمضان.', event: 'للعرض فقط على الشاشات، ولا يغيّر الجرس.' }[e.kind] || ''}</p>
+    <div class="row"><button class="btn sm red" data-cdel>${I(IC.trash)}حذف</button><button class="btn pri" data-close="fDlg">تم</button></div></div>`;
+  $('fDlg').hidden = false;
+}
+$('hcal').onclick = e => {
+  const m = e.target.closest('[data-hm]'); if (m) { HOFF = +m.dataset.hm ? HOFF + +m.dataset.hm : 0; renderCal(); return }
+  const d = e.target.closest('[data-day]'); if (!d) return; const ds = d.dataset.day, ev = S.cal.find(c => c.from <= ds && ds <= (c.to || c.from));
+  if (ev) return openCal(ev.id); const n = { id: 'c' + uid(), title: 'حدث جديد', kind: 'event', from: ds, to: ds, profile: '' }; S.cal.push(n); save(); renderCal(); openCal(n.id);
+};
+$('cal').onclick = e => { const b = e.target.closest('[data-cl]'); if (b) openCal(b.dataset.cl) };
+$('calAdd').onclick = () => { const d = ymd(getNow()), n = { id: 'c' + uid(), title: 'حدث جديد', kind: 'event', from: d, to: d, profile: '' }; S.cal.push(n); save(); renderCal(); openCal(n.id) };
+$('fBox').addEventListener('change', ev => { const r = ev.target.closest('[data-ce]'); if (!r) return; const x = S.cal.find(c => c.id === r.dataset.ce), k = ev.target.dataset.c; if (!x || !k) return;
+  x[k] = ev.target.value; if (k === 'from' && (!x.to || x.to < x.from)) { x.to = x.from; r.querySelector('[data-c="to"]').value = x.to }
+  r.querySelectorAll('[data-hl]').forEach(s => { const v = x[s.dataset.hl]; s.textContent = v ? HDM.format(dOf(v)) + ' ' + HM.format(dOf(v)).split(' ').pop() + ' هـ' : '' });
+  save(); renderCal() });
+$('fBox').addEventListener('input', ev => { const r = ev.target.closest('[data-ce]'); if (!r || ev.target.dataset.c !== 'title') return; S.cal.find(c => c.id === r.dataset.ce).title = ev.target.value; save() });
+$('fBox').addEventListener('click', ev => { const r = ev.target.closest('[data-ce]'); if (!r) return; const x = S.cal.find(c => c.id === r.dataset.ce); if (!x) return;
+  const k = ev.target.closest('[data-ckind] [data-v]'); if (k) { x.kind = k.dataset.v; save(); renderCal(); openCal(x.id) }
+  if (ev.target.closest('[data-cdel]')) { $('fDlg').hidden = true; undoable('حُذف «' + x.title + '»', () => { S.cal = S.cal.filter(c => c !== x) }) } });
+$('termStart').onchange = e => { S.term = Object.assign({ weeks: 18 }, S.term, { start: e.target.value }); save() };
+$('termWeeks').onchange = e => { S.term = Object.assign({ start: '' }, S.term, { weeks: +e.target.value || 18 }); save() };
+$('calMute').onchange = e => { S.calMute = e.target.checked; save() };
+$('fDlg').addEventListener('click', e => { if (e.target === $('fDlg')) $('fDlg').hidden = true });
+$('sosDlg').addEventListener('click', e => { if (e.target === $('sosDlg')) $('sosDlg').hidden = true });
+
+// ===== 3.3: معالج البداية (تثبيت جديد فقط) =====
+function maybeOnboard() {
+  // يظهر مرة واحدة فقط في التثبيت الجديد (الحالة الافتراضية لم تُحفظ بعد بصيغة 2)، ولا يظهر لمدرسة تعمل
+  if (S.onb || LOCAL || !BOOT.local || !MIGRATED || Object.keys(S.screens).length) return;
+  $('fBox').innerHTML = `<h3>أهلاً بك في الجرس المدرسي</h3><p class="note">ثلاث خطوات ويصبح الجرس جاهزاً. يمكنك العودة لأي منها لاحقاً.</p>
+    <div class="ob"><span>1</span><div><b>اسم المدرسة</b><input class="in" id="obName" value="${esc(S.school)}" maxlength="60"></div></div>
+    <div class="ob"><span>2</span><div><b>راجع الجدول</b><p class="note">الجدول الشتوي للمرحلة المتوسطة جاهز. عدّل الأوقات إن اختلفت.</p><button class="btn sm" data-ob="sched/day">افتح الجدول</button></div></div>
+    <div class="ob"><span>3</span><div><b>أضف أول شاشة</b><p class="note">افتح رابط الشاشات في متصفح التلفاز.</p><button class="btn sm" data-ob="show/scr">أضف شاشة</button></div></div>
+    <button class="btn pri" data-ob="">ابدأ</button>`;
+  $('fDlg').hidden = false;
+}
+$('fBox').addEventListener('click', e => { const b = e.target.closest('[data-ob]'); if (!b) return; const n = $('obName'); if (n && n.value.trim()) S.school = n.value.trim(); S.onb = true; save(); $('fDlg').hidden = true; if (b.dataset.ob) { const [t, g] = b.dataset.ob.split('/'); goSub(t, g) } else render() });
+
+// ===== الرسم والتحديث =====
+function render() {
+  $('rSchool').textContent = S.school;
+  if (TAB === 'now') { renderNow(); renderNowLists(); chipsNow(); renderStrip() }
+  if (!$('sosDlg').hidden) renderDrill();
+  if (TAB === 'sched') { renderSched(); renderAlarms(); renderCal() }
+  if (TAB === 'show') { renderScreens(); renderOcc(); renderPls(); renderNet(); renderContent(); renderTicker(); renderPost() }
+  if (TAB === 'more') renderMore();
+}
+function typing() { const a = document.activeElement; return a && a.matches && a.matches('input:not([type=checkbox]):not([type=range]),textarea,select') }
+function reloadState() {
+  return fetch('api/state', { cache: 'no-store' }).then(r => r.json()).then(j => { if (!j.state) return; S = j.state; normalize(); if (!typing() && $('edDlg').hidden) render() }).catch(() => { });
+}
+var es = connect({
+  state: v => { if (!v || v.version === myVer) return; if (Date.now() - LASTEDIT < 2500) { setTimeout(() => { if (v.version > myVer) { myVer = v.version; reloadState() } }, 2600); return } myVer = v.version; reloadState() },
+  emergency: e => setEmg(e),
+  queue: q => { $('queue').textContent = q && q.current ? 'يُشغَّل الآن: ' + (/^(pack:|tone:)/.test(q.current) || (S.sounds || []).some(x => x.id === q.current) ? sndName(q.current) : q.current) + (q.pending ? ' · في الانتظار: ' + q.pending : '') : '' },
+  screens: L => { SCR = L || []; { let add = false; SCR.forEach(x => { if (x.online && /^\d{4}$/.test(x.id) && !S.screens[x.id]) { S.screens[x.id] = SCREEN_DEF(); add = true } }); if (add) save() } if (TAB === 'show') { renderScreens(); renderNet() } if (TAB === 'now') { renderNowLists(); renderStrip() } },
+  tunnel: t => { TUN = t; if (TAB === 'more') renderTunnel(); if (TAB === 'now') renderStrip() },
+  weather: w => { WEATHER = w; if (TAB === 'more') { renderPrayerHeat(); renderWx() } if (TAB === 'now') chipsNow() },
+  drills: l => { DRILLS = l || []; renderDrill() },
+  fired: f => { if (f && f.label) toast(f.label) }
+});
+if (es) { es.onopen = () => setConn(true); es.onerror = () => setConn(false) }
+if (!LOCAL) fetch('api/screens').then(r => r.json()).then(L => { SCR = L || []; render() }).catch(() => { });
+// الحالة الأولى تأتي بصيغة الإصدار السابق: نحفظها بالصيغة الجديدة مرة واحدة
+if (!LOCAL && MIGRATED) save();
+setConn(true); setEmg(EMG); loadPin(); setTimeout(maybeOnboard, 800);
+function route() {
+  let hs = (location.hash || '').slice(1).split('/');
+  if (LEGACY[hs[0]]) hs = LEGACY[hs[0]];
+  if (NAMES[hs[0]] && hs[1] && document.querySelector(`.pane[data-p="${hs[0]}"] [data-sg="${hs[1]}"]`)) SUB[hs[0]] = hs[1];
+  showTab(NAMES[hs[0]] ? hs[0] : 'now');
+}
+route(); window.addEventListener('hashchange', route);
+if (!LOCAL) { loadTunnel(); loadNotify() }
+setInterval(() => { if (TAB === 'now') renderNow(); if (EMG && !$('sosDlg').hidden) renderDrill() }, 1000);
+loadDrills();
+setInterval(() => { if (TAB === 'now') renderNowLists() }, 15000);
+</script>
+</body>
+</html>

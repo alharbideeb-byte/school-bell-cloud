@@ -187,7 +187,13 @@ const server = Bun.serve({
 
     // ---- صفحات ----
     if (m === "GET" || m === "HEAD") {
-      if (p === "/" ) return file("index.html", "text/html; charset=utf-8");
+      if (p === "/") {
+        const ua = req.headers.get("user-agent") || "";
+        const tv = /TV|Bravia|AFT|CrKey|Tizen|webOS|X96|H96|SmartTV|HbbTV/i.test(ua) || (/Android/i.test(ua) && !/Mobile|Tablet/i.test(ua));
+        if (tv && !u.searchParams.has("admin")) return new Response(null, { status: 302, headers: { location: "/screen?kiosk=1" } });
+        return file("index.html", "text/html; charset=utf-8");
+      }
+      if (p === "/t" || p === "/1") return new Response(null, { status: 302, headers: { location: "/screen?kiosk=1" } });
       if (p === "/screen" || p === "/display" || p === "/welcome") return file("screen.html", "text/html; charset=utf-8");
       if (p === "/post") return file("post.html", "text/html; charset=utf-8");
       if (p === "/tv" || p.startsWith("/s/")) return new Response(null, { status: 302, headers: { location: "/screen?kiosk=1" } });

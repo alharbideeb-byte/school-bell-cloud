@@ -122,6 +122,19 @@ if (!(await store.get("mig:exam1448d"))) {
   } catch (e) { console.error("exam migration d failed", e); }
 }
 
+// ترقية لمرة واحدة: إعلان جدول الاختبارات على الشاشات
+if (!(await store.get("mig:examAd1448"))) {
+  try {
+    const st = JSON.parse(stateRaw);
+    const item = { id: "adExam1448", kind: "text", type: "text", title: "جدول اختبارات نهاية الفترة الأولى ١٤٤٨هـ", color: "#E3C27A", dur: 25, on: true, days: [0, 1, 2, 3, 4], from: "2026-12-27", to: "2027-01-06", tFrom: "", tTo: "", screens: "all",
+      text: "الأحد ٢٥/٧ — رياضيات — ٧:٣٠ إلى ١٠:٠٠\nالاثنين ٢٦/٧ — لغتي — ٧:٣٠ إلى ٩:٣٠\nالثلاثاء ٢٧/٧ — علوم — ٧:٣٠ إلى ١٠:٠٠\nالأربعاء ٢٨/٧ — لغة إنجليزية — ٧:٣٠ إلى ٩:٣٠\nدخول اللجان ٧:١٥ والاختبار يبدأ ٧:٣٠ تماماً\nأحضر قلم حبر وقلم رصاص HB2 وأدواتك" };
+    const key = Array.isArray(st.content) ? "content" : "ads";
+    st[key] = (st[key] || []).filter((x: any) => x.id !== item.id).concat([item]);
+    await saveState(JSON.stringify(st));
+    await store.set("mig:examAd1448", "1");
+  } catch (e) { console.error("exam ad migration failed", e); }
+}
+
 async function editContent(fn: (l: any[]) => any[]) {
   const st = JSON.parse(stateRaw);
   st.content = fn(Array.isArray(st.content) ? st.content : []);

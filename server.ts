@@ -96,6 +96,22 @@ if (!(await store.get("mig:exam1448b"))) {
   } catch (e) { console.error("exam migration b failed", e); }
 }
 
+// ترقية لمرة واحدة: العلوم ساعتان ونصف (الثلاثاء 5 يناير 2027)
+if (!(await store.get("mig:exam1448c"))) {
+  try {
+    const st = JSON.parse(stateRaw);
+    const m = (st.profiles || []).find((p: any) => p.id === "examMath");
+    if (m) m.name = "اختبار ساعتان ونصف (الرياضيات والعلوم)";
+    st.cal = (st.cal || []).filter((e: any) => !["c6a", "c6b", "c6c", "c6d"].includes(e.id));
+    st.cal.push({ id: "c6a", title: "اختبار الرياضيات", kind: "exam", from: "2027-01-03", to: "2027-01-03", profile: "examMath" });
+    st.cal.push({ id: "c6b", title: "اختبار لغتي", kind: "exam", from: "2027-01-04", to: "2027-01-04", profile: "exam" });
+    st.cal.push({ id: "c6c", title: "اختبار العلوم", kind: "exam", from: "2027-01-05", to: "2027-01-05", profile: "examMath" });
+    st.cal.push({ id: "c6d", title: "اختبار اللغة الإنجليزية", kind: "exam", from: "2027-01-06", to: "2027-01-06", profile: "exam" });
+    await saveState(JSON.stringify(st));
+    await store.set("mig:exam1448c", "1");
+  } catch (e) { console.error("exam migration c failed", e); }
+}
+
 async function editContent(fn: (l: any[]) => any[]) {
   const st = JSON.parse(stateRaw);
   st.content = fn(Array.isArray(st.content) ? st.content : []);

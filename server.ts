@@ -112,6 +112,16 @@ if (!(await store.get("mig:exam1448c"))) {
   } catch (e) { console.error("exam migration c failed", e); }
 }
 
+// ترقية لمرة واحدة: دخول اللجان يبدأ 7:15
+if (!(await store.get("mig:exam1448d"))) {
+  try {
+    const st = JSON.parse(stateRaw);
+    for (const p of st.profiles || []) if (p.id === "exam" || p.id === "examMath") { const x = (p.periods || []).find((q: any) => q.id === "p0"); if (x) x.start = "07:15"; }
+    await saveState(JSON.stringify(st));
+    await store.set("mig:exam1448d", "1");
+  } catch (e) { console.error("exam migration d failed", e); }
+}
+
 async function editContent(fn: (l: any[]) => any[]) {
   const st = JSON.parse(stateRaw);
   st.content = fn(Array.isArray(st.content) ? st.content : []);

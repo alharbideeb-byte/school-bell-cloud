@@ -77,6 +77,25 @@ if (!(await store.get("mig:exam1448"))) {
   } catch (e) { console.error("exam migration failed", e); }
 }
 
+// ترقية لمرة واحدة: اختبار الرياضيات ساعتان ونصف (الأحد 3 يناير 2027)
+if (!(await store.get("mig:exam1448b"))) {
+  try {
+    const st = JSON.parse(stateRaw);
+    const mk = (id: string, name: string, type: string, start: string, end: string, snd: any) => ({ id, name, type, start, end, snd });
+    st.profiles = (st.profiles || []).filter((p: any) => p.id !== "examMath");
+    st.profiles.push({ id: "examMath", name: "اختبار الرياضيات — ساعتان ونصف", periods: [
+      mk("p0", "دخول الطلاب إلى اللجان", "act", "07:00", "07:30", { start: "tone:triple", end: "", warn: "", warnMin: 0 }),
+      mk("p1", "الاختبار — النصف الأول", "les", "07:30", "08:45", { start: "pack:p1-start", end: "", warn: "", warnMin: 0 }),
+      mk("p2", "الاختبار — النصف الثاني", "les", "08:45", "10:00", { start: "tone:soft", end: "pack:p1-end-short", warn: "tone:short", warnMin: 10 }),
+    ] });
+    st.cal = (st.cal || []).filter((e: any) => e.id !== "c6" && e.id !== "c6a" && e.id !== "c6b");
+    st.cal.push({ id: "c6a", title: "اختبار الرياضيات", kind: "exam", from: "2027-01-03", to: "2027-01-03", profile: "examMath" });
+    st.cal.push({ id: "c6b", title: "اختبارات نهاية الفترة الدراسية الأولى", kind: "exam", from: "2027-01-04", to: "2027-01-06", profile: "exam" });
+    await saveState(JSON.stringify(st));
+    await store.set("mig:exam1448b", "1");
+  } catch (e) { console.error("exam migration b failed", e); }
+}
+
 async function editContent(fn: (l: any[]) => any[]) {
   const st = JSON.parse(stateRaw);
   st.content = fn(Array.isArray(st.content) ? st.content : []);

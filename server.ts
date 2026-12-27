@@ -57,6 +57,26 @@ async function saveState(raw: string): Promise<number> {
   publish("state", JSON.stringify({ version }));
   return version;
 }
+
+// ترقية لمرة واحدة: جدول اختبارات الفترة الأولى 1448 (7:30–9:30 مع نغمة منتصف الوقت)
+if (!(await store.get("mig:exam1448"))) {
+  try {
+    const st = JSON.parse(stateRaw);
+    const mk = (id: string, name: string, type: string, start: string, end: string, snd: any) => ({ id, name, type, start, end, snd });
+    const per = [
+      mk("p0", "دخول الطلاب إلى اللجان", "act", "07:00", "07:30", { start: "tone:triple", end: "", warn: "", warnMin: 0 }),
+      mk("p1", "الاختبار — النصف الأول", "les", "07:30", "08:30", { start: "pack:p1-start", end: "", warn: "", warnMin: 0 }),
+      mk("p2", "الاختبار — النصف الثاني", "les", "08:30", "09:30", { start: "tone:soft", end: "pack:p1-end-short", warn: "tone:short", warnMin: 10 }),
+    ];
+    st.profiles = (st.profiles || []).filter((p: any) => p.id !== "exam");
+    st.profiles.push({ id: "exam", name: "جدول الاختبارات — الفترة الأولى 1448", periods: per });
+    st.cal = (st.cal || []).filter((e: any) => e.id !== "c6");
+    st.cal.push({ id: "c6", title: "اختبارات نهاية الفترة الدراسية الأولى", kind: "exam", from: "2027-01-03", to: "2027-01-06", profile: "exam" });
+    await saveState(JSON.stringify(st));
+    await store.set("mig:exam1448", "1");
+  } catch (e) { console.error("exam migration failed", e); }
+}
+
 async function editContent(fn: (l: any[]) => any[]) {
   const st = JSON.parse(stateRaw);
   st.content = fn(Array.isArray(st.content) ? st.content : []);

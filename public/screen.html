@@ -428,6 +428,7 @@ html[data-skin=royal]{--bg:#150E33;--ink:#F1EEFB;--mute:#B4A9D6;--a:#C4B5FD;--wa
 html[data-skin=sunset]{--bg:#2B120C;--ink:#FBF1EA;--mute:#D6B3A4;--a:#FDBA74;--wa:#FDBA74;--line:rgba(255,255,255,.1)}html[data-skin=sunset] #bg{background:#2B120C}html[data-skin=sunset] #bg.photo:after{background:rgba(43,18,12,.72)}html[data-skin=sunset] .logo{background:#C2410C}html[data-skin=sunset] .card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
 html[data-skin=sand]{--bg:#241C0F;--ink:#FAF4E6;--mute:#CDBF9F;--a:#F0CD73;--wa:#F0CD73;--line:rgba(255,255,255,.1)}html[data-skin=sand] #bg{background:#241C0F}html[data-skin=sand] #bg.photo:after{background:rgba(36,28,15,.72)}html[data-skin=sand] .logo{background:#A16207}html[data-skin=sand] .card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
 html[data-skin=night]{--bg:#070B14;--ink:#EAF1FB;--mute:#9FB0C8;--a:#38BDF8;--wa:#38BDF8;--line:rgba(255,255,255,.1)}html[data-skin=night] #bg{background:#070B14}html[data-skin=night] #bg.photo:after{background:rgba(7,11,20,.72)}html[data-skin=night] .logo{background:#1D4ED8}html[data-skin=night] .card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
+.lj{display:grid;align-content:center;justify-items:center;text-align:center;gap:2.2vh}.ljn{display:block;font-size:clamp(60px,13vw,300px);line-height:1;font-weight:800;color:var(--a)}.ljv{font-size:clamp(36px,6.5vw,150px);font-weight:700;line-height:1.15}.ljv small{display:block;font-size:.34em;font-weight:500;color:var(--mute);margin-bottom:.4vh}.lji{font-size:clamp(22px,3vw,68px);color:var(--mute)}
 </style>
 </head>
 <body>
@@ -536,7 +537,7 @@ function autoSlide(k, d, st) {
   return null;
 }
 function fitOf(m) { return ({ contain: 'contain', cover: 'cover', fill: 'fill' })[m && m.fit] || 'contain' }
-function slideOf(m) { if (!m) return null; const k = m.type === 'event' ? null : m.type; if (!k) return null; return { k: m.type === 'guide' ? 'guide' : m.type === 'tip' ? 'tip' : m.type === 'honor' ? 'honor' : m.type, a: m.color || ({ ach: '#FBBF24', honor: '#FBBF24', value: '#34D399', guide: '#FB7185' })[m.type] || '#38BDF8', m: m.type === 'guide' || m.type === 'tip' || m.type === 'honor' ? [m] : m } }
+function slideOf(m) { if (!m) return null; const k = m.type === 'event' ? null : m.type; if (!k) return null; return { k: m.type === 'guide' ? 'guide' : m.type === 'tip' ? 'tip' : m.type === 'honor' ? 'honor' : m.type, a: m.color || ({ ach: '#FBBF24', honor: '#FBBF24', value: '#34D399', guide: '#FB7185' })[m.type] || '#38BDF8', m: m.type === 'guide' || m.type === 'tip' || m.type === 'honor' || m.type === 'lajna' ? [m] : m } }
 function deck(d, st) {
   const c = Object.assign({}, cfg(), { layout: layoutOf(d) }), sh = c.show, out = [], live = t => S.content.filter(x => x.type === t && itemLive(x, d, ID));
   const P = playlistFor(ID, d), al = wxAlerts(d).map(a => ({ k: 'wxalert', a: WXL[a.level].c, m: a }));
@@ -560,6 +561,7 @@ function deck(d, st) {
   if (sh.cal !== false && S.cal && S.cal.length) out.push({ k: 'cal', a: '#E3C27A' });
   if (sh.now !== false) out.push({ k: 'now', a: '#34D399' });
   if (sh.guide) { const g = live('guide'); if (g.length) out.push({ k: 'guide', a: '#FB7185', m: g }) }
+  if (sh.lajna !== false) live('lajna').forEach(x => out.push({ k: 'lajna', a: x.color || '#818CF8', m: [x] }))
   if (sh.tip) { const t = tipsLive(); if (t.length) out.push({ k: 'tip', m: t }) }
   return out;
 }
@@ -700,6 +702,7 @@ function slideHTML(sl, d, st) {
     case 'cal': return calSlide(d);
     case 'now': return nowSlide(d, st);
     case 'events': return `<div class="sc"><span class="chip" data-st>${I('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>')}أهم الأحداث القادمة</span><div class="lines" style="counter-reset:none">${m.map((e, i) => { const g = dOf(e.date), n = dDiff(ymd(d), e.date); return `<div class="ev" data-st style="--i:${i + 1}"><div class="d"><b class="num">${g.getDate()}</b><small>${esc(F.gs.format(g).replace(/\d+\s*/, ''))}</small></div><div class="t"><b>${esc(e.title)}</b><small>${esc(F.h.format(g))}${e.text ? ' · ' + esc(e.text) : ''}</small></div><span class="r">${e.now || n <= 0 ? 'اليوم' : n === 1 ? 'غداً' : 'بعد ' + n + (n > 10 ? ' يوماً' : ' أيام')}</span></div>` }).join('')}</div></div>`;
+    case 'lajna': { const g = m[0], L = String(g.text || '').split('\n').map(x => x.trim()).filter(Boolean), venue = L[0] || '', notes = L.slice(1, 4); return `<div class="sc lj"><span class="chip" data-st>${I('<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>')}لجنة اختبار</span><b class="ljn" data-st style="--i:1">${esc(g.title)}</b>${venue ? `<div class="ljv" data-st style="--i:2"><small>المقر</small>${esc(venue)}</div>` : ''}${notes.map((x, i) => `<div class="lji" data-st style="--i:${i + 3}">${esc(x)}</div>`).join('')}</div>` }
     case 'guide': { const g = m[(R.guide = (R.guide + 1) % m.length)], items = String(g.text || '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 6); return `<div class="sc"><span class="chip" data-st>${I('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>')}تعليمات وتوجيهات</span><b class="sh" data-st style="--i:1">${esc(g.title)}</b><div class="lines">${items.map((x, i) => `<div class="li" data-st style="--i:${i + 2}">${esc(x)}</div>`).join('')}</div></div>` }
     case 'tip': { const t = m[(R.tip = (R.tip + 1 + Math.floor(Math.random() * 3)) % m.length)], c = TIP_CAT[t.cat] || TIP_CAT.manners; sl.a = c.c; return `<div class="sc"><div class="tip"><div class="ic" data-st>${I(c.i)}</div><div><span class="chip" data-st style="--i:1">${esc(c.l)}</span><b class="sh" data-st style="--i:2">${esc(t.text)}</b></div></div></div>` }
     case 'honor': {

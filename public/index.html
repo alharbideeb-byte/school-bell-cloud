@@ -530,7 +530,7 @@ main{padding:0 32px 48px;max-width:1360px;width:100%;margin:0 auto}
           <input type="file" id="files" accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.avif,.bmp,.svg,.heic,.heif,.mp4,.m4v,.mov,.webm,.mkv,.ogv,.3gp,.avi" multiple hidden></label>
         <div class="up" id="ups" style="margin-top:10px"></div><span class="note" style="display:block;margin:12px 0 6px">أو أنشئ:</span><div class="chips" id="addBtns">
           <button class="chip" data-add="text">إعلان نصي</button><button class="chip" data-add="ach">إنجاز</button><button class="chip" data-add="event">حدث قادم</button>
-          <button class="chip" data-add="guide">تعليمات</button><button class="chip" data-add="value">رسالة اليوم</button><button class="chip" data-add="tip">نصيحة للطلاب</button><button class="chip" data-add="honor">لوحة الشرف</button>
+          <button class="chip" data-add="guide">تعليمات</button><button class="chip" data-add="value">رسالة اليوم</button><button class="chip" data-add="tip">نصيحة للطلاب</button><button class="chip" data-add="honor">لوحة الشرف</button><button class="chip" data-add="lajna">لجنة اختبار</button>
         </div>
       </div>
       <div class="card" data-g="lib"><h2>المكتبة <small id="cCount"></small></h2>
@@ -1023,7 +1023,7 @@ $('pkDlg').onclick = e => { if (e.target.id === 'pkDlg') $('pkDlg').hidden = tru
 $('pkGo').onclick = () => { if (!PK.item) return toast('اختر ما تريد عرضه'); const m = S.content.find(x => x.id === PK.item); if (m && !m.on) { m.on = true; save() } cmd(PK.to, 'show', PK.item, +$('pkSecs').value).then(j => { if (!j) return; $('pkDlg').hidden = true; if (j.targets === 0) return toast('لا توجد شاشة متصلة الآن، لم يصل الأمر'); if (PK.to !== 'all' && j.seq) { toast('أُرسل… بانتظار تأكيد الشاشة'); return waitAck(PK.to, j.seq, 'العرض بدأ') } toast('يُعرض الآن' + (j.targets > 1 ? ' على ' + j.targets + ' شاشات' : '')) }) };
 
 // ===== المحتوى =====
-var CFILT = [['all', 'الكل'], ['ad', 'الإعلانات'], ['ach', 'الإنجازات'], ['honor', 'لوحة الشرف'], ['event', 'الأحداث'], ['guide', 'التعليمات'], ['value', 'رسالة اليوم'], ['tip', 'نصائحي']];
+var CFILT = [['all', 'الكل'], ['ad', 'الإعلانات'], ['ach', 'الإنجازات'], ['honor', 'لوحة الشرف'], ['event', 'الأحداث'], ['guide', 'التعليمات'], ['value', 'رسالة اليوم'], ['tip', 'نصائحي'], ['lajna', 'اللجان']];
 function scrNames(m) { if (m.screens === 'all' || !Array.isArray(m.screens)) return 'كل الشاشات'; const n = m.screens.map(id => (S.screens[id] && S.screens[id].name) || id); return n.length ? n.join('، ') : 'لا شاشة' }
 function sched(m) { const p = []; if (m.from || m.to) p.push((m.from ? F.gs.format(dOf(m.from)) : '…') + ' – ' + (m.to ? F.gs.format(dOf(m.to)) : '…')); if (m.days && m.days.length) p.push(m.days.map(d => DAYS[d].replace('ال', '')).join('، ')); if (m.tFrom || m.tTo) p.push((m.tFrom || '…') + '–' + (m.tTo || '…')); return p.join(' · ') }
 function renderContent() {
@@ -1083,8 +1083,8 @@ function openEditor(id, isNew) {
   if (t === 'value') h += `<div class="seg" data-seg="kind">${Object.entries(VKINDS).map(([k, l]) => `<button data-v="${k}" aria-pressed="${(m.kind || 'value') === k}">${l}</button>`).join('')}</div>`;
   if (t === 'tip') h += `<label class="f">الفئة<select class="in" data-k="cat">${Object.entries(TIP_CAT).map(([k, c]) => `<option value="${k}"${m.cat === k ? ' selected' : ''}>${c.l}</option>`).join('')}</select></label>`;
   if (t === 'honor') h += `<label class="f">الفئة<input class="in" data-k="title" value="${esc(m.title)}" list="honorCats" maxlength="40"></label><datalist id="honorCats"><option>الفصل المثالي</option><option>طالب الأسبوع</option><option>الأكثر انضباطاً</option><option>الفصل الأنظف</option><option>المبادر</option><option>المعلم المتميز</option></datalist>` + f('name', 'الاسم أو الفصل', 'maxlength="50" placeholder="مثل: 2/3، أو اسم الطالب بموافقة وليّ أمره"');
-  else if (t !== 'tip') h += f('title', t === 'image' || t === 'video' ? 'عنوان يظهر أسفل العرض (اختياري)' : 'العنوان', 'maxlength="90"');
-  if (t !== 'image' && t !== 'video') h += `<label class="f">${t === 'guide' || t === 'text' ? 'النص (كل سطر نقطة)' : t === 'tip' ? 'النصيحة' : t === 'honor' ? 'سبب التكريم' : 'التفاصيل'}<textarea class="in" data-k="text" maxlength="500">${esc(m.text)}</textarea></label>`;
+  else if (t !== 'tip') h += f('title', t === 'lajna' ? 'اسم اللجنة (مثل: اللجنة 3)' : t === 'image' || t === 'video' ? 'عنوان يظهر أسفل العرض (اختياري)' : 'العنوان', 'maxlength="90"');
+  if (t !== 'image' && t !== 'video') h += `<label class="f">${t === 'lajna' ? 'المقر في السطر الأول، وبقية الأسطر ملاحظات (مثل الصف وأرقام الجلوس)' : t === 'guide' || t === 'text' ? 'النص (كل سطر نقطة)' : t === 'tip' ? 'النصيحة' : t === 'honor' ? 'سبب التكريم' : 'التفاصيل'}<textarea class="in" data-k="text" maxlength="500">${esc(m.text)}</textarea></label>`;
   if (t === 'ach' || t === 'honor') h += `<div class="row"><label class="btn sm">${m.img ? 'تغيير الصورة' : 'إضافة صورة'}<input type="file" accept="image/*" data-img hidden></label>${m.img ? '<button class="btn sm red" data-noimg>بلا صورة</button>' : ''}${t === 'ach' ? f('date', 'التاريخ', 'type="date"') : ''}</div>`;
   if (t === 'event') h += f('date', 'تاريخ الحدث', 'type="date"');
   if (t === 'text') h += `<label class="f">اللون<input type="color" class="in" data-k="color" value="${m.color || '#38BDF8'}" style="padding:2px;height:40px"></label>`;

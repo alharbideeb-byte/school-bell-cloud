@@ -77,7 +77,7 @@ var TIPS = [
 var CTYPES = {
   image: { l: 'صورة', g: 'ad' }, video: { l: 'فيديو', g: 'ad' }, text: { l: 'إعلان نصي', g: 'ad' },
   ach: { l: 'إنجاز', g: 'ach' }, event: { l: 'حدث', g: 'event' }, guide: { l: 'تعليمات', g: 'guide' },
-  tip: { l: 'نصيحة', g: 'tip' }, value: { l: 'رسالة اليوم', g: 'value' }, honor: { l: 'لوحة الشرف', g: 'honor' }
+  tip: { l: 'نصيحة', g: 'tip' }, value: { l: 'رسالة اليوم', g: 'value' }, honor: { l: 'لوحة الشرف', g: 'honor' }, lajna: { l: 'لجنة اختبار', g: 'lajna' }
 };
 // عناصر تلقائية يمكن وضعها في قوائم العرض
 var NOW_SPOTS = [{ n: 'طريق المدينة', lat: 21.5640, lng: 39.1960, z: 15 }, { n: 'طريق الحرمين', lat: 21.4980, lng: 39.2330, z: 15 }, { n: 'طريق الملك عبدالعزيز', lat: 21.5330, lng: 39.1750, z: 15 }];
@@ -90,7 +90,7 @@ var SHOWS = [['welcome', 'الترحيب والتاريخ'], ['schedule', 'أو�
 var THEMES = [['digital', 'إلكترونية', 'ساعة رقمية كبيرة'], ['analog', 'عقارب', 'ساعة بعقارب كلاسيكية'], ['flip', 'بطاقات', 'أرقام على بطاقات'], ['ring', 'حلقة', 'ساعة رقمية داخل حلقة تقدّم الحصة'], ['split', 'عقارب جانبية', 'ساعة عقارب بجانب بيانات الحصة'], ['aez', 'يا مال العز', 'ملصق «يا مال العز» كاملاً مع ساعة رقمية'], ['aez2', 'يا مال العز (عقارب)', 'ملصق «يا مال العز» كاملاً مع ساعة عقارب']];
 var SKINS = [['emerald', 'زمردي', '#0D6B57', '#E3C27A'], ['ocean', 'محيط', '#0B3C5D', '#7DD3FC'], ['royal', 'ملكي', '#2A1B5E', '#C4B5FD'], ['sunset', 'غروب', '#5A2418', '#FDBA74'], ['sand', 'رمال', '#4A3A22', '#F0CD73'], ['night', 'ليلي', '#0A0F1C', '#38BDF8']];
 var SCREEN_DEF = () => ({ name: '', theme: '', skin: '', layout: 'main', every: 12, trans: 'mix', vol: 0.9, adsEvery: 3, adsWhen: 'breaks',
-  show: { welcome: true, schedule: true, value: true, ad: true, ach: true, honor: true, event: true, cal: true, now: true, exam: true, weather: true, guide: true, tip: true }, slots: [] });
+  show: { welcome: true, schedule: true, value: true, ad: true, ach: true, honor: true, event: true, cal: true, now: true, exam: true, weather: true, guide: true, tip: true, lajna: true }, slots: [] });
 
 // ===== الحالة =====
 var BOOT = window.BELL_SERVER || null;

@@ -46,6 +46,9 @@ const dbUrl = Bun.env.DATABASE_URL || Bun.env.POSTGRES_URL || "";
 const store: Store = dbUrl ? await pgStore(dbUrl) : new MemStore();
 if (!dbUrl) console.warn("تحذير: لا DATABASE_URL، التخزين في الذاكرة فقط");
 
+type Sub = { c: ReadableStreamDefaultController; screen: string; t: any };
+const subs = new Set<Sub>();
+
 // ===== الحالة =====
 const defaultState = await Bun.file(join(PUB, "default-state.json")).text();
 let stateRaw = (await store.get("state")) || defaultState;
@@ -135,6 +138,30 @@ if (!(await store.get("mig:examAd1448"))) {
   } catch (e) { console.error("exam ad migration failed", e); }
 }
 
+// ترقية لمرة واحدة: لجان الاختبارات (17 لجنة، دون أسماء)
+if (!(await store.get("mig:lajan1448"))) {
+  try {
+    const st = JSON.parse(stateRaw);
+    const ar = (n: number | string) => String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+    // [رقم، مقر، أول، ثاني، ثالث، العدد]
+    const rows: [number, string, number, number, number, number][] = [
+      [1, "1 / 1", 11, 9, 11, 31], [2, "1 / 2", 11, 9, 11, 31], [3, "1 / 3", 11, 9, 11, 31], [4, "1 / 4", 11, 9, 11, 31], [5, "1 / 5", 11, 9, 11, 31],
+      [6, "1 / 6", 10, 9, 10, 29], [7, "2 / 1", 10, 9, 10, 29], [8, "2 / 2", 10, 9, 10, 29], [9, "3 / 1", 10, 9, 10, 29],
+      [10, "2 / 4", 10, 10, 10, 30], [11, "2 / 5", 10, 10, 10, 30], [12, "2 / 3", 10, 10, 10, 30],
+      [13, "3 / 2", 10, 10, 10, 30], [14, "3 / 3", 10, 10, 10, 30], [15, "3 / 4", 10, 10, 10, 30], [16, "3 / 5", 10, 10, 10, 30],
+    ];
+    const base = { type: "lajna", on: true, days: [] as number[], from: "2027-01-03", to: "2027-01-06", tFrom: "", tTo: "", screens: "all", dur: 0 };
+    const items: any[] = rows.map(([n, v, a, b, c, tot]) => ({ ...base, id: "lj" + String(n).padStart(2, "0"), title: "اللجنة " + ar(n), color: "#818CF8",
+      text: [ar(v), "أول متوسط " + ar(a) + " · ثاني متوسط " + ar(b) + " · ثالث متوسط " + ar(c), "العدد في اللجنة: " + ar(tot) + " طالباً"].join("\n") }));
+    items.push({ ...base, id: "lj17", title: "اللجنة " + ar(17), color: "#818CF8",
+      text: ["معمل الحاسب", "صعوبات تعلم: أول ١٣ · ثاني ٧ · ثالث ٥", "انتساب: ثاني ١ · ثالث ٢", ].join("\n") });
+    const key = Array.isArray(st.content) ? "content" : "ads";
+    st[key] = (st[key] || []).filter((x: any) => !/^lj\d\d$/.test(x.id)).concat(items);
+    await saveState(JSON.stringify(st));
+    await store.set("mig:lajan1448", "1");
+  } catch (e) { console.error("lajan migration failed", e); }
+}
+
 async function editContent(fn: (l: any[]) => any[]) {
   const st = JSON.parse(stateRaw);
   st.content = fn(Array.isArray(st.content) ? st.content : []);
@@ -180,8 +207,6 @@ function authOf(req: Request, ip: string, u: URL): "admin" | "post" | "" | "lock
 }
 
 // ===== البث =====
-type Sub = { c: ReadableStreamDefaultController; screen: string; t: any };
-const subs = new Set<Sub>();
 function publish(ev: string, data: string) {
   const msg = enc.encode(`event: ${ev}\ndata: ${data}\n\n`);
   for (const s of subs) { try { s.c.enqueue(msg); } catch { subs.delete(s); } }

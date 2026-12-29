@@ -422,6 +422,12 @@ body.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!importan
 body.lite .slide,body.lite .slide [data-st],body.lite #bg i,body.lite .main.fadein{animation-duration:.01s!important;animation-delay:0s!important}body.lite .blur{display:none!important}
 body.lite .now,body.lite .card{box-shadow:none!important}body.lite .anc,body.lite .prg .pg{filter:none!important}
 body.portrait.fullvid .slide.full .media{--fit:contain}
+/* ألوان الشاشة */
+html[data-skin=ocean]{--bg:#06182B;--ink:#EAF4FB;--mute:#9DB8D4;--a:#7DD3FC;--wa:#7DD3FC;--line:rgba(255,255,255,.1)}html[data-skin=ocean] #bg{background:#06182B}html[data-skin=ocean] #bg.photo:after{background:rgba(6,24,43,.72)}html[data-skin=ocean] .logo{background:#0E7490}html[data-skin=ocean] .card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
+html[data-skin=royal]{--bg:#150E33;--ink:#F1EEFB;--mute:#B4A9D6;--a:#C4B5FD;--wa:#C4B5FD;--line:rgba(255,255,255,.1)}html[data-skin=royal] #bg{background:#150E33}html[data-skin=royal] #bg.photo:after{background:rgba(21,14,51,.72)}html[data-skin=royal] .logo{background:#6D28D9}html[data-skin=royal] .card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
+html[data-skin=sunset]{--bg:#2B120C;--ink:#FBF1EA;--mute:#D6B3A4;--a:#FDBA74;--wa:#FDBA74;--line:rgba(255,255,255,.1)}html[data-skin=sunset] #bg{background:#2B120C}html[data-skin=sunset] #bg.photo:after{background:rgba(43,18,12,.72)}html[data-skin=sunset] .logo{background:#C2410C}html[data-skin=sunset] .card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
+html[data-skin=sand]{--bg:#241C0F;--ink:#FAF4E6;--mute:#CDBF9F;--a:#F0CD73;--wa:#F0CD73;--line:rgba(255,255,255,.1)}html[data-skin=sand] #bg{background:#241C0F}html[data-skin=sand] #bg.photo:after{background:rgba(36,28,15,.72)}html[data-skin=sand] .logo{background:#A16207}html[data-skin=sand] .card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
+html[data-skin=night]{--bg:#070B14;--ink:#EAF1FB;--mute:#9FB0C8;--a:#38BDF8;--wa:#38BDF8;--line:rgba(255,255,255,.1)}html[data-skin=night] #bg{background:#070B14}html[data-skin=night] #bg.photo:after{background:rgba(7,11,20,.72)}html[data-skin=night] .logo{background:#1D4ED8}html[data-skin=night] .card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -894,7 +900,7 @@ function renderMain(d, st) {
 // ===== النبضة =====
 function tick() {
   const d = getNow(), st = status(d), c = Object.assign({}, cfg(), { layout: layoutOf(d) }), root = $('screen-root'), PL = playlistFor(ID, d);
-  root.className = 'L-' + (c.layout === 'show' ? 'show' : 'main') + ' T-' + themeOf() + (themeOf() === 'aez2' ? ' T-aez' : '');
+  document.documentElement.setAttribute('data-skin', c.skin || S.skin || 'emerald'); root.className = 'L-' + (c.layout === 'show' ? 'show' : 'main') + ' T-' + themeOf() + (themeOf() === 'aez2' ? ' T-aez' : '');
   $('tSchool').textContent = c.school || S.school; const MT = c.motto || S.motto; const mo = $('tMotto'); mo.classList.toggle('occ', !!(PL && PL.occ)); mo.textContent = PL && PL.occ ? '✨ ' + (PL.occ.title || PL.pl.name) : c.name ? c.name + (MT ? ' · ' + MT : '') : (MT || '');
   $('tTime').textContent = F.t.format(d);
   const wk = weekNo(d), wx = WEATHER && WEATHER.src ? `<span class="wx">${wxIcon(WEATHER.code, WEATHER.cond, wxNight())} ${Math.round(WEATHER.temp)}°</span>` : '';

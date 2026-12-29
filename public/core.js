@@ -88,7 +88,8 @@ var VKINDS = { value: 'قيمة الأسبوع', fact: 'هل تعلم؟', nat: '
 var SHOWS = [['welcome', 'الترحيب والتاريخ'], ['schedule', 'أوقات الحصص'], ['value', 'رسالة اليوم'], ['ad', 'الإعلانات'],
   ['ach', 'الإنجازات'], ['honor', 'لوحة الشرف'], ['event', 'الأحداث'], ['cal', 'التقويم الدراسي'], ['now', 'الساعة والطقس والمرور'], ['exam', 'عدّاد الاختبارات'], ['weather', 'حالة الطقس'], ['guide', 'التعليمات'], ['tip', 'نصائح الطلاب']];
 var THEMES = [['digital', 'إلكترونية', 'ساعة رقمية كبيرة'], ['analog', 'عقارب', 'ساعة بعقارب كلاسيكية'], ['flip', 'بطاقات', 'أرقام على بطاقات'], ['ring', 'حلقة', 'ساعة رقمية داخل حلقة تقدّم الحصة'], ['split', 'عقارب جانبية', 'ساعة عقارب بجانب بيانات الحصة'], ['aez', 'يا مال العز', 'ملصق «يا مال العز» كاملاً مع ساعة رقمية'], ['aez2', 'يا مال العز (عقارب)', 'ملصق «يا مال العز» كاملاً مع ساعة عقارب']];
-var SCREEN_DEF = () => ({ name: '', theme: '', layout: 'main', every: 12, trans: 'mix', vol: 0.9, adsEvery: 3, adsWhen: 'breaks',
+var SKINS = [['emerald', 'زمردي', '#0D6B57', '#E3C27A'], ['ocean', 'محيط', '#0B3C5D', '#7DD3FC'], ['royal', 'ملكي', '#2A1B5E', '#C4B5FD'], ['sunset', 'غروب', '#5A2418', '#FDBA74'], ['sand', 'رمال', '#4A3A22', '#F0CD73'], ['night', 'ليلي', '#0A0F1C', '#38BDF8']];
+var SCREEN_DEF = () => ({ name: '', theme: '', skin: '', layout: 'main', every: 12, trans: 'mix', vol: 0.9, adsEvery: 3, adsWhen: 'breaks',
   show: { welcome: true, schedule: true, value: true, ad: true, ach: true, honor: true, event: true, cal: true, now: true, exam: true, weather: true, guide: true, tip: true }, slots: [] });
 
 // ===== الحالة =====

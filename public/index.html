@@ -544,6 +544,7 @@ main{padding:0 32px 48px;max-width:1360px;width:100%;margin:0 auto}
       <div class="card c6" data-g="look"><h2>مظهر الشاشة الرئيسية</h2>
         <p class="note">اختر شكل الساعة في العرض الرئيسي لكل الشاشات. ويمكن تخصيص مظهر مختلف لشاشة بعينها من «إعدادات العرض على هذه الشاشة».</p>
         <div class="seg" id="themeSeg" style="flex-wrap:wrap"></div><p class="note" id="themeNote"></p>
+        <h3 style="margin:14px 0 6px;font-size:15px">ألوان الشاشة</h3><div class="seg" id="skinSeg" style="flex-wrap:wrap"></div>
       </div>
       <div class="card c6" data-g="look"><h2>شريحة الساعة والطقس والمرور <small>TomTom أو خرائط قوقل</small></h2>
         <div style="display:grid;gap:10px">
@@ -921,7 +922,7 @@ function renderScreens() {
     <div class="row main"><button class="btn sm pri" data-sc="show">اعرض…</button>${s.online && !LOCAL ? '<button class="btn sm" data-sc="preview">معاينة</button>' : ''}<button class="btn sm" data-sc="clear">العرض المعتاد</button><button class="btn sm" data-sc="mm" aria-label="المزيد">⋯</button></div>
     <div class="row more" hidden><button class="btn sm" data-sc="identify">تعريف</button><button class="btn sm" data-sc="reload">تحديث الشاشة</button><button class="btn sm" data-sc="unmute">تفعيل الصوت</button><button class="btn sm red" data-sc="forget">حذف</button></div>
     ${s.online && !LOCAL ? `<div class="mprev" data-prev hidden></div>` : ''}
-    <details class="sopt"><summary>إعدادات العرض على هذه الشاشة</summary><div style="display:grid;gap:12px;margin-top:10px"><label class="f">مظهر الساعة<select class="in" data-f="theme"><option value="">حسب الإعداد العام</option>${THEMES.map(([k, n]) => `<option value="${k}"${c.theme === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label><div class="seg" data-f="layout"><button data-v="main" aria-pressed="${c.layout !== 'show'}">شاشة الحصص</button><button data-v="show" aria-pressed="${c.layout === 'show'}">محطة عرض كاملة</button></div>
+    <details class="sopt"><summary>إعدادات العرض على هذه الشاشة</summary><div style="display:grid;gap:12px;margin-top:10px"><label class="f">ألوان الشاشة<select class="in" data-f="skin"><option value="">حسب الإعداد العام</option>${SKINS.map(([k, n]) => `<option value="${k}"${c.skin === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label class="f">مظهر الساعة<select class="in" data-f="theme"><option value="">حسب الإعداد العام</option>${THEMES.map(([k, n]) => `<option value="${k}"${c.theme === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label><div class="seg" data-f="layout"><button data-v="main" aria-pressed="${c.layout !== 'show'}">شاشة الحصص</button><button data-v="show" aria-pressed="${c.layout === 'show'}">محطة عرض كاملة</button></div>
     <p class="note">${c.layout === 'show' ? 'تعرض الشرائح والإعلانات بالتناوب طوال الوقت، مع الساعة والحصة الحالية.' : 'تعرض الحصة الحالية وعدّادها وجدول اليوم، وتتخللها الإعلانات.'}</p>
     
     <div class="chips">${SHOWS.filter(([k]) => c.layout === 'show' || (k !== 'welcome' && k !== 'schedule')).map(([k, l]) => { const on = k === 'cal' ? c.show[k] !== false : c.show[k]; return `<label class="chip${on ? ' on' : ''}"><input type="checkbox" data-show="${k}"${on ? ' checked' : ''}>${l}</label>` }).join('')}</div>
@@ -1149,7 +1150,9 @@ function renderMore() {
   $('sigOn').checked = S.sig !== false; $('flOn').checked = S.flash.on !== false; $('flAl').checked = S.flash.alarm !== false; $('ver').innerHTML = 'الإصدار ' + esc((BOOT && BOOT.app) || '2.2') + '<br>برمجة وتطوير: عبدالعزيز المستادي'; $('about').textContent = 'الجرس المدرسي ' + ((BOOT && BOOT.app) || '2.0') + ' — جرس خفيف بمدير شاشات. البيانات محفوظة في جهاز الجرس، ونسخة احتياطية يومية لآخر 30 يوماً. برمجة وتطوير: عبدالعزيز المستادي.';
   renderTunnel(); loadLog(); renderNotify(); renderPrayerHeat(); renderWx();
 }
-function renderThemes() { const t = S.theme || 'aez2'; $('themeSeg').innerHTML = THEMES.map(([k, n]) => `<button data-th="${k}" aria-pressed="${k === t}">${n}</button>`).join(''); $('themeNote').textContent = (THEMES.find(x => x[0] === t) || [])[2] || '' }
+function renderThemes() { renderSkins(); const t = S.theme || 'aez2'; $('themeSeg').innerHTML = THEMES.map(([k, n]) => `<button data-th="${k}" aria-pressed="${k === t}">${n}</button>`).join(''); $('themeNote').textContent = (THEMES.find(x => x[0] === t) || [])[2] || '' }
+function renderSkins() { const t = S.skin || 'emerald'; $('skinSeg').innerHTML = SKINS.map(([k, n, c1, c2]) => `<button data-sk="${k}" aria-pressed="${k === t}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,${c1} 50%,${c2} 50%);margin-inline-end:6px;vertical-align:-2px;border:1px solid rgba(128,128,128,.5)"></span>${n}</button>`).join('') }
+$('skinSeg').addEventListener('click', e => { const b = e.target.closest('[data-sk]'); if (!b) return; S.skin = b.dataset.sk; save(); renderSkins() });
 $('themeSeg').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (!b) return; S.theme = b.dataset.th; save(); renderThemes() });
 $('sSchool').oninput = e => { S.school = e.target.value; save(); $('rSchool').textContent = S.school };
 $('sWel').oninput = e => { S.welTitle = e.target.value; save() };

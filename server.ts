@@ -335,6 +335,7 @@ const server = Bun.serve({
         return file("index.html", "text/html; charset=utf-8");
       }
       if (p === "/t" || p === "/1") return new Response(null, { status: 302, headers: { location: "/screen?kiosk=1" } });
+      if (p === "/wall" || p === "/w") return file("wall.html", "text/html; charset=utf-8");
       if (p === "/screen" || p === "/display" || p === "/welcome") return file("screen.html", "text/html; charset=utf-8");
       if (p === "/post") return file("post.html", "text/html; charset=utf-8");
       if (p === "/tv" || p.startsWith("/s/")) return new Response(null, { status: 302, headers: { location: "/screen?kiosk=1" } });

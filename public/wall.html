@@ -121,6 +121,11 @@ function tick() {
 function reload() { return fetch('api/state', { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.state) { S = j.state; normalize(); setBg() } }).catch(() => { }) }
 connect({ weather: w => { WEATHER = w }, state: () => reload() });
 setInterval(reload, 120000);
+// تسجيل الخلفية في قائمة الشاشات (للعرض فقط في لوحة التحكم) برمز ثابت لهذا الجهاز
+var WID = (Q.get('id') || '').replace(/\D/g, '').slice(0, 4); try { if (WID.length !== 4) WID = localStorage.getItem('bellWallId') || '' } catch (e) { }
+if (!/^\d{4}$/.test(WID)) WID = String(1000 + Math.floor(Math.random() * 9000)); try { localStorage.setItem('bellWallId', WID) } catch (e) { }
+function beat() { try { fetch('api/screens/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: WID, kind: 'wall', showing: 'خلفية سطح المكتب', size: innerWidth + '×' + innerHeight }) }) } catch (e) { } }
+setInterval(beat, 20000); setTimeout(beat, 1500);
 setBg(); tick(); setInterval(tick, 1000);
 // الصفحة تعمل أياماً: تحديث هادئ عند منتصف الليل
 setInterval(() => { const d = new Date(); if (d.getHours() === 3 && d.getMinutes() === 0 && d.getSeconds() < 2) location.reload() }, 1000);

@@ -251,18 +251,29 @@ function publish(ev: string, data: string) {
 }
 
 // ===== الشاشات =====
-type Scr = { id: string; ip: string; ua: string; size: string; showing: string; since: number; seen: number; conns: number; ack?: number; live?: boolean; err?: string; caps?: string; cur?: string };
+type Scr = { id: string; ip: string; ua: string; size: string; showing: string; since: number; seen: number; conns: number; ack?: number; live?: boolean; err?: string; caps?: string; cur?: string; kind?: string; saved?: number };
 const screens = new Map<string, Scr>();
 const SID = /^[0-9]{4}$/;
+// القائمة تُحفظ في القاعدة: تبقى الشاشات (غير متصلة) بعد كل تحديث للخادم بدل أن تُمحى
+try {
+  const reg = JSON.parse((await store.get("scrreg")) || "{}");
+  for (const [k, v] of Object.entries<any>(reg)) if (SID.test(k)) screens.set(k, { id: k, ip: String(v.ip || ""), ua: String(v.ua || ""), size: String(v.size || ""), showing: "", since: +v.since || Date.now(), seen: +v.seen || 0, conns: 0, caps: v.caps, kind: v.kind, saved: Date.now() });
+} catch {}
+let regT: any = null;
+function saveReg() {
+  clearTimeout(regT);
+  regT = setTimeout(() => { const o: any = {}; for (const [k, s] of screens) o[k] = { ip: s.ip, ua: s.ua, size: s.size, since: s.since, seen: s.seen, caps: s.caps, kind: s.kind }; store.set("scrreg", JSON.stringify(o)).catch(() => {}); }, 4000);
+}
 function scrTouch(id: string, ip: string, ua: string): Scr {
   let s = screens.get(id);
-  if (!s) { s = { id, ip, ua: ua.slice(0, 160), size: "", showing: "", since: Date.now(), seen: Date.now(), conns: 0 }; screens.set(id, s); }
+  if (!s) { s = { id, ip, ua: ua.slice(0, 160), size: "", showing: "", since: Date.now(), seen: Date.now(), conns: 0 }; screens.set(id, s); saveReg(); }
   s.ip = ip; s.ua = ua.slice(0, 160); s.seen = Date.now();
+  if (!s.saved || s.seen - s.saved > 120000) { s.saved = s.seen; saveReg(); }
   return s;
 }
 const isOn = (s: Scr) => s.conns > 0 || Date.now() - s.seen < 75000;
 function screensJSON() {
-  return JSON.stringify([...screens.values()].map((s) => ({ id: s.id, ip: s.ip, ua: s.ua, size: s.size, showing: s.showing, since: s.since, seen: s.seen, online: isOn(s), ack: s.ack, live: s.live, err: s.err, caps: s.caps, cur: s.cur }))
+  return JSON.stringify([...screens.values()].map((s) => ({ id: s.id, ip: s.ip, ua: s.ua, size: s.size, showing: s.showing, since: s.since, seen: s.seen, kind: s.kind, online: isOn(s), ack: s.ack, live: s.live, err: s.err, caps: s.caps, cur: s.cur }))
     .sort((a, b) => (Number(b.online) - Number(a.online)) || a.id.localeCompare(b.id)));
 }
 type Cmd = { seq: number; to: string; cmd: string; item?: any; secs?: number; at: number };
@@ -485,7 +496,10 @@ const server = Bun.serve({
 
     // ---- الشاشات ----
     if (p === "/api/screens" && m === "GET") return new Response(screensJSON(), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
-    if (p === "/api/screens/recall") return json({});
+    if (p === "/api/screens/recall") {
+      const ua = req.headers.get("user-agent") || "", hits = [...screens.values()].filter((x) => x.ip === ip && x.ua === ua.slice(0, 160) && x.kind !== "wall");
+      return json(hits.length === 1 ? { id: hits[0].id } : {});
+    }
     if (p === "/api/screens/cmd" && m === "POST") {
       const d = need(admin); if (d) return d;
       const b: any = await req.json().catch(() => null);
@@ -498,7 +512,7 @@ const server = Bun.serve({
     if (p === "/api/screens/forget" && m === "POST") {
       const d = need(admin); if (d) return d;
       const id = u.searchParams.get("id") || "";
-      const s = screens.get(id); if (s && !isOn(s)) screens.delete(id);
+      const s = screens.get(id); if (s && !isOn(s)) screens.delete(id); saveReg();
       publish("screens", screensJSON());
       return json({ ok: true });
     }
@@ -507,6 +521,9 @@ const server = Bun.serve({
       if (!b || !SID.test(String(b.id))) return err("تقرير غير صالح");
       const s = scrTouch(b.id, ip, req.headers.get("user-agent") || "");
       s.showing = clip(b.showing, 90); if (b.size) s.size = clip(b.size, 20);
+      if (b.kind === "wall") s.kind = "wall";
+      // نفس الجهاز عاد برقم جديد: نزيل رقمه القديم غير المتصل إن لم يكن مسمّى
+      if (s.size) { const cf = stNow().screens || {}; for (const [k, o] of [...screens]) if (k !== s.id && !isOn(o) && o.ip === s.ip && o.ua === s.ua && o.size === s.size && !cf[k]?.name) { screens.delete(k); saveReg(); } }
       s.cur = clip(b.cur, 40); s.caps = b.caps ? clip(b.caps, 200) : s.caps; s.live = !!b.live; s.err = b.err ? clip(b.err, 120) : undefined;
       const ack = typeof b.ack === "number" ? b.ack : undefined; s.ack = ack;
       const out = ack === undefined ? [] : cmds.filter((c) => c.seq > ack && (c.to === "all" || c.to === s.id) && Date.now() - c.at < 120000);

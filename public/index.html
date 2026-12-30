@@ -412,6 +412,7 @@ main{padding:0 32px 48px;max-width:1360px;width:100%;margin:0 auto}
 .nowt{color:var(--pri);font-weight:700}
 .sr{display:flex;align-items:flex-end;gap:6px}.sr .f{flex:1;min-width:0}.sr .sb{min-height:42px}
 @media(max-width:900px){.perw .sbx{padding-inline-start:12px}#rest .li.bl .sbx{margin-inline-start:0;width:100%;padding-inline-start:56px;flex-wrap:nowrap;gap:5px}#rest .sb{padding:4px 9px 4px 8px;font-size:12px}}
+.scr.wl .sopt,.scr.wl .row.main{display:none}.scr.wl .row.more[hidden]{display:flex}.scr.wl .row.more .btn:not(.red){display:none}
 </style>
 </head>
 <body>
@@ -487,9 +488,10 @@ main{padding:0 32px 48px;max-width:1360px;width:100%;margin:0 auto}
     <section class="pane" data-p="show">
       <div class="sub" data-sub="show"><button data-sg="scr">الشاشات</button><button data-sg="lib">المكتبة</button><button data-sg="prog">البرامج</button><button data-sg="tk">شريط الأخبار</button><button data-sg="look">المظهر والطقس</button></div>
       <div data-g="scr" id="scrWrap" style="grid-column:span 12;display:grid;gap:14px;min-width:0">
+        <div class="note" id="srvNote" style="padding:10px 14px;border-radius:12px;background:rgba(227,194,122,.12);border:1px solid rgba(227,194,122,.35);line-height:1.7"></div>
         <div class="scrbar"><div class="sum"><b id="scrSum">الشاشات</b><span class="note" id="scrSumSub"></span></div>
           <div class="seg" id="scrView"><button data-v="list" aria-pressed="true">الشاشات</button><button data-v="add" aria-pressed="false">＋ إضافة شاشة</button><button data-v="net" aria-pressed="false">أجهزة الشبكة</button></div>
-          <div class="row"><button class="btn sm pri" id="allShow">اعرض على الكل…</button><button class="btn sm" id="allIdent">أظهر الرموز</button></div></div>
+          <div class="row"><button class="btn sm pri" id="allShow">اعرض على الكل…</button><button class="btn sm" id="allIdent">أظهر الرموز</button><button class="btn sm" id="scrClean">تنظيف القديم</button></div></div>
       <div class="card" id="pairBox" style="display:none;border:2px solid var(--gold,#E3C27A)"><h2>شاشات تطلب الربط</h2><div id="pairList" style="display:grid;gap:8px"></div></div>
         <div id="vList"><div class="scrs" id="scrs"></div></div>
         <div id="vAdd" hidden><div class="card" id="addScr"><h2>إضافة شاشة</h2>
@@ -732,7 +734,7 @@ function cmd(to, c, item, secs) {
 // يرسل الأمر ثم يعلن النتيجة: وصل لعدد من الشاشات، أو لا توجد شاشة متصلة
 function diagTxt(s) {
   if (!s.ua && !s.online) return '';
-  const m = /Chrome\/(\d+)/.exec(s.ua || ''), v = m ? +m[1] : 0, br = /Fully/i.test(s.ua) ? 'Fully Kiosk' : /CrKey/.test(s.ua) ? 'Chromecast' : /Android/.test(s.ua) ? 'متصفح أندرويد' : 'متصفح';
+  const m = /Chrome\/(\d+)/.exec(s.ua || ''), v = m ? +m[1] : 0, br = devLabel(s) || 'متصفح';
   const p = [br + (v ? ' (Chrome ' + v + (v < 70 ? ' قديم جداً: حدّث Android System WebView' : '') + ')' : '')];
   if (s.caps) p.push(s.caps);
   if (s.online) p.push(s.live ? 'اتصال مباشر' : 'الأوامر تصل خلال 8 ثوانٍ');
@@ -886,21 +888,40 @@ $('wk').addEventListener('change', e => { const i = +e.target.dataset.wd, v = e.
 $('exam').onchange = e => { S.exam = e.target.checked; save() };
 
 // ===== الشاشات =====
+var GHOST = 0;
+function devLabel(s) {
+  if (s.kind === "wall") return "خلفية سطح المكتب";
+  const u = s.ua || ""; if (!u) return "";
+  if (/Fully/i.test(u)) return "جهاز أندرويد (Fully Kiosk)"; if (/CrKey/.test(u)) return "Chromecast";
+  if (/SMART-?TV|Tizen|Web0S|WebOS|BRAVIA|HbbTV|AFT|Android.*TV/i.test(u)) return "تلفاز";
+  if (/iPhone|iPad/.test(u)) return "آيفون/آيباد"; if (/Android/.test(u)) return "جوال أو جهاز أندرويد";
+  if (/Windows/.test(u)) return "كمبيوتر ويندوز"; if (/Macintosh/.test(u)) return "ماك"; return "متصفح";
+}
 function screensList() {
   const ids = new Set([...SCR.map(s => s.id), ...Object.keys(S.screens)]);
-  return [...ids].map(id => { const c = SCR.find(s => s.id === id) || { id, online: false }, cf = S.screens[id]; return Object.assign({}, c, { name: cf ? cf.name : '', cf }) })
+  GHOST = 0;
+  return [...ids].filter(id => { const g = !LOCAL && !SCR.find(s => s.id === id) && S.screens[id] && !S.screens[id].name; if (g) GHOST++; return !g }).map(id => { const c = SCR.find(s => s.id === id) || { id, online: false }, cf = S.screens[id]; return Object.assign({}, c, { name: cf ? cf.name : '', cf }) })
     .sort((a, b) => (b.online - a.online) || (a.name || 'ي').localeCompare(b.name || 'ي', 'ar'));
 }
 function host() { if (LOCAL) return location.host || 'localhost'; if (!/^(localhost|127\.|\[?::1)/i.test(location.hostname)) return location.host; const u = BOOT.urls && BOOT.urls[0]; return u ? u.replace(/^https?:\/\//, '') : location.host }
 var SVIEW = '';
 function setView(v) { SVIEW = v; [['list', 'vList'], ['add', 'vAdd'], ['net', 'vNet']].forEach(([k, id]) => $(id).hidden = k !== v); document.querySelectorAll('#scrView [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); if (v === 'net' && !NET && !LOCAL && !$('netScan').disabled) $('netScan').click() }
+$('scrClean').onclick = () => {
+  const old = Object.keys(S.screens).filter(id => !(S.screens[id] && S.screens[id].name) && !(SCR.find(x => x.id === id) || {}).online);
+  const offs = SCR.filter(x => !x.online && !(S.screens[x.id] && S.screens[x.id].name)).map(x => x.id);
+  const all = [...new Set([...old, ...offs])];
+  if (!all.length) return toast('لا يوجد شيء للتنظيف');
+  if (!confirm('حذف ' + all.length + ' رمز قديم غير متصل وغير مسمّى؟ الشاشات المسمّاة والمتصلة لا تُمس.')) return;
+  all.forEach(id => { delete S.screens[id]; if (!LOCAL) post('api/screens/forget?id=' + id) }); SCR = SCR.filter(x => !all.includes(x.id)); save(); renderScreens.key = ''; renderScreens(); toast('حُذف ' + all.length);
+};
 $('scrView').onclick = e => { const b = e.target.closest('[data-v]'); if (b) setView(b.dataset.v) };
 document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view) });
 function renderScreens() {
   loadSK();
+  $('srvNote').hidden = LOCAL; if (!LOCAL) $('srvNote').innerHTML = '<b>أنت الآن في النسخة السحابية</b> (<span class="num">' + esc(location.host) + '</span>): تعمل ليلاً ونهاراً دون كمبيوتر المدرسة. الشاشات هنا هي المسجّلة على هذا الرابط فقط؛ أما شاشات برنامج الكمبيوتر فقائمتها منفصلة في لوحته ولا تظهر هنا. لتفادي الازدواج وجّه كل تلفاز وجهاز إلى هذا الرابط فقط.';
   const L0 = screensList(), on0 = L0.filter(s => s.online).length;
   $('scrSum').textContent = L0.length ? on0 + ' من ' + L0.length + (L0.length > 10 ? ' شاشة متصلة' : L0.length > 2 ? ' شاشات متصلة' : ' شاشة متصلة') : 'لا شاشات بعد';
-  $('scrSumSub').textContent = L0.length ? (on0 === L0.length ? 'كلها تعمل' : (L0.length - on0) + ' غير متصلة') : 'أضف أول شاشة من «إضافة شاشة»';
+  $('scrSumSub').textContent = (L0.length ? (on0 === L0.length ? 'كلها تعمل' : (L0.length - on0) + ' غير متصلة') : 'أضف أول شاشة من «إضافة شاشة»') + (GHOST ? ' · ' + GHOST + ' رمز قديم مخفي' : '');
   if (!SVIEW) setView(L0.length ? 'list' : 'add');
   const bx = scrBases(); $('scrTV').textContent = (bx.ext || 'http://' + host()).replace(/^https?:\/\//, '') + '/tv';
   const su = 'http://' + host() + '/tv'; $('scrURL').textContent = su; $('scrOpen').href = LOCAL ? 'screen.html' : 'screen';
@@ -915,8 +936,8 @@ function renderScreens() {
   renderScreens.key = key;
   $('scrs').innerHTML = L.map(s => {
     const c = s.cf || SCREEN_DEF(), named = !!s.cf;
-    return `<div class="scr${s.online ? '' : ' off'}" data-sid="${s.id}">
-    <div class="hd"><span class="dot${s.online ? ' on' : ''}"></span><input class="in nm" data-f="name" value="${esc(c.name)}" placeholder="${named ? '' : 'سمِّ هذه الشاشة: مثل بهو المدخل'}" aria-label="اسم الشاشة"><span class="code num">الرمز ${s.id}</span></div>
+    return `<div class="scr${s.online ? '' : ' off'}${s.kind === 'wall' ? ' wl' : ''}" data-sid="${s.id}">
+    <div class="hd"><span class="dot${s.online ? ' on' : ''}"></span><input class="in nm" data-f="name" value="${esc(c.name)}" placeholder="${named ? '' : 'سمِّ هذه الشاشة: مثل بهو المدخل'}" aria-label="اسم الشاشة"><span class="code num">${s.kind === 'wall' ? '🖥 ' : ''}الرمز ${s.id}</span></div>
     <div class="showing">${s.online ? 'يعرض الآن: ' + esc(s.showing || '—') : 'غير متصلة' + (s.seen ? ' منذ ' + new Date(s.seen).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) : '')}${s.ip ? ' · ' + esc(s.ip) : ''}${s.size ? ' · ' + esc(s.size) : ''}</div>
     <div class="note sdiag">${diagTxt(s)}</div>
     <div class="row main"><button class="btn sm pri" data-sc="show">اعرض…</button>${s.online && !LOCAL ? '<button class="btn sm" data-sc="preview">معاينة</button>' : ''}<button class="btn sm" data-sc="clear">العرض المعتاد</button><button class="btn sm" data-sc="mm" aria-label="المزيد">⋯</button></div>

@@ -200,6 +200,17 @@ if (!(await store.get("mig:lajan1448c"))) {
   } catch (e) { console.error("lajan migration c failed", e); }
 }
 
+// ترقية لمرة واحدة: عرض شرائح اللجان من اليوم (30 ديسمبر 2026) بدل بداية الاختبارات
+if (!(await store.get("mig:lajan1448d"))) {
+  try {
+    const st = JSON.parse(stateRaw);
+    const key = Array.isArray(st.content) ? "content" : "ads";
+    for (const x of st[key] || []) if (/^lj\d\d$/.test(x.id || "")) x.from = "2026-12-30";
+    await saveState(JSON.stringify(st));
+    await store.set("mig:lajan1448d", "1");
+  } catch (e) { console.error("lajan migration d failed", e); }
+}
+
 async function editContent(fn: (l: any[]) => any[]) {
   const st = JSON.parse(stateRaw);
   st.content = fn(Array.isArray(st.content) ? st.content : []);

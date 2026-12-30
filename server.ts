@@ -182,6 +182,24 @@ if (!(await store.get("mig:lajan1448b"))) {
   } catch (e) { console.error("lajan migration b failed", e); }
 }
 
+// ترقية لمرة واحدة: المقر بالكلمات (أولى / أول)
+if (!(await store.get("mig:lajan1448c"))) {
+  try {
+    const st = JSON.parse(stateRaw);
+    const key = Array.isArray(st.content) ? "content" : "ads";
+    const venues = ["1 / 1", "1 / 2", "1 / 3", "1 / 4", "1 / 5", "1 / 6", "2 / 1", "2 / 2", "3 / 1", "2 / 4", "2 / 5", "2 / 3", "3 / 2", "3 / 3", "3 / 4", "3 / 5"];
+    const G = ["", "أولى", "ثانية", "ثالثة"], C = ["", "أول", "ثاني", "ثالث", "رابع", "خامس", "سادس"];
+    for (const x of st[key] || []) {
+      const m = /^lj(\d\d)$/.exec(x.id || ""); if (!m) continue;
+      const n = Number(m[1]); if (n < 1 || n > 16) continue;
+      const [g, c] = venues[n - 1].split(" / ");
+      const L = String(x.text || "").split("\n"); L[0] = G[Number(g)] + " / " + C[Number(c)]; x.text = L.join("\n");
+    }
+    await saveState(JSON.stringify(st));
+    await store.set("mig:lajan1448c", "1");
+  } catch (e) { console.error("lajan migration c failed", e); }
+}
+
 async function editContent(fn: (l: any[]) => any[]) {
   const st = JSON.parse(stateRaw);
   st.content = fn(Array.isArray(st.content) ? st.content : []);

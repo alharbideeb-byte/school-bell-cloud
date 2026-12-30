@@ -211,6 +211,24 @@ if (!(await store.get("mig:lajan1448d"))) {
   } catch (e) { console.error("lajan migration d failed", e); }
 }
 
+// ترقية لمرة واحدة: لغتي ساعتان ونصف، والعلوم ساعتان
+if (!(await store.get("mig:exam1448e"))) {
+  try {
+    const st = JSON.parse(stateRaw);
+    const key = Array.isArray(st.content) ? "content" : "ads";
+    for (const e of st.cal || []) { if (e.id === "c6b") e.profile = "examMath"; if (e.id === "c6c") e.profile = "exam"; }
+    for (const p of st.profiles || []) {
+      if (p.id === "examMath") p.name = "اختبار ساعتان ونصف (الرياضيات ولغتي)";
+      if (p.id === "exam") p.name = "اختبار ساعتان (العلوم والإنجليزي)";
+    }
+    for (const x of st[key] || []) if (x.id === "adExam1448" && typeof x.text === "string") {
+      x.text = x.text.replace(/الاثنين ٢٦\/٧ — لغتي — [^\n]*/, "الاثنين ٢٦/٧ — لغتي — ٧:٣٠ إلى ١٠:٠٠").replace(/الثلاثاء ٢٧\/٧ — علوم — [^\n]*/, "الثلاثاء ٢٧/٧ — علوم — ٧:٣٠ إلى ٩:٣٠");
+    }
+    await saveState(JSON.stringify(st));
+    await store.set("mig:exam1448e", "1");
+  } catch (e) { console.error("exam migration e failed", e); }
+}
+
 async function editContent(fn: (l: any[]) => any[]) {
   const st = JSON.parse(stateRaw);
   st.content = fn(Array.isArray(st.content) ? st.content : []);
